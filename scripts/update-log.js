@@ -8,8 +8,8 @@
  * - Skips the run when today's heading already holds 5 or more entries.
  * - Picks a random topic from the high-demand list and one of three keyless
  *   public sources: dev.to articles, YouTube channel feeds, GitHub repos.
- * - Appends the first item whose URL is not already in README.md, stamped
- *   with the current Manila time.
+ * - Appends the first item whose normalized URL and lowercased title are both
+ *   new to README.md, stamped with the current Manila time.
  */
 
 const fs = require('node:fs');
@@ -147,6 +147,60 @@ function formatEntry({ time, category, topic, item }) {
 }
 
 /**
+ * Canonical form of a URL for duplicate detection. Query parameters (tracking
+ * tags, pagination, share IDs) and trailing slashes are dropped. YouTube watch
+ * URLs are the one exception: their `v` parameter identifies the video, so it
+ * is kept while every other parameter is stripped.
+ */
+function normalizeUrl(value) {
+  const raw = clean(value);
+  if (!raw) return '';
+
+  let url;
+  try {
+    url = new URL(raw);
+  } catch {
+    return raw.replace(/[?#].*$/, '').replace(/\/+$/, '');
+  }
+
+  const isYouTubeWatch = /(^|\.)youtube\.com$/i.test(url.hostname) && url.pathname === '/watch';
+  const videoId = isYouTubeWatch ? url.searchParams.get('v') : null;
+  const pathname = url.pathname.replace(/\/+$/, '');
+  return `${url.protocol}//${url.host}${pathname}${videoId ? `?v=${videoId}` : ''}`;
+}
+
+/** Canonical form of an entry title: unescaped, whitespace-collapsed, lowercased. */
+function normalizeTitle(value) {
+  return clean(String(value ?? '').replace(/\\([\[\]])/g, '$1')).toLowerCase();
+}
+
+// Matches entries written by formatEntry(), e.g.
+// - **[08:00 PHT]** [Article | #ai]: [Title](https://example.com/post)
+const ENTRY_PATTERN = /^-\s+\*\*\[[^\]]*\]\*\*\s+\[[^\]]*\]:\s+\[(.+)\]\((\S+)\)\s*$/;
+
+/** Collects the normalized URLs and titles of every entry already in README.md. */
+function collectLoggedEntries(readme) {
+  const urls = new Set();
+  const titles = new Set();
+
+  for (const line of readme.split(/\r?\n/)) {
+    const match = ENTRY_PATTERN.exec(line.trim());
+    if (!match) continue;
+
+    const [, title, url] = match;
+    urls.add(normalizeUrl(url));
+    titles.add(normalizeTitle(title));
+  }
+
+  return { urls, titles };
+}
+
+/** True when either the normalized URL or the lowercased title is already logged. */
+function isDuplicate(item, seen) {
+  return seen.urls.has(normalizeUrl(item.url)) || seen.titles.has(normalizeTitle(item.title));
+}
+
+/**
  * Returns the line range of today's heading and how many bullets sit under it.
  * The section ends at the next heading or at end of file.
  */
@@ -200,6 +254,7 @@ async function main() {
 
   const topic = pickRandom(TOPICS);
   const failures = [];
+  const seen = collectLoggedEntries(readme);
 
   // Try the randomly ordered sources in turn so a source that is rate limited,
   // down, or already fully quoted in README.md cannot stall the daily commit.
@@ -213,7 +268,7 @@ async function main() {
       continue;
     }
 
-    const fresh = items.find((item) => !readme.includes(item.url));
+    const fresh = items.find((item) => !isDuplicate(item, seen));
     if (!fresh) {
       console.log(`No unseen item from ${source.label} for #${topic}; trying another source.`);
       continue;
