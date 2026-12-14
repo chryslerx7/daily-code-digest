@@ -3,12 +3,12 @@ name: Daily Dev Digest
 on:
   schedule:
     # Five staggered runs so each day collects up to five resources.
-    # 01:15, 04:45, 08:30, 12:10 and 15:40 UTC.
-    - cron: '15 1 * * *'
-    - cron: '45 4 * * *'
-    - cron: '30 8 * * *'
-    - cron: '10 12 * * *'
-    - cron: '40 15 * * *'
+    # 00:15, 03:45, 07:30, 11:10 and 14:40 UTC.
+    - cron: '15 0 * * *'
+    - cron: '45 3 * * *'
+    - cron: '30 7 * * *'
+    - cron: '10 11 * * *'
+    - cron: '40 14 * * *'
   workflow_dispatch:
 
 permissions:
@@ -23,12 +23,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
-      - name: Set up Node.js 20
-        uses: actions/setup-node@v4
+      - name: Set up Node.js 24
+        uses: actions/setup-node@v5
         with:
-          node-version: 20
+          node-version: '24'
 
       - name: Append today's digest entry
         run: node scripts/update-log.js
