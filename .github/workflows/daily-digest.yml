@@ -42,5 +42,5 @@ jobs:
             echo "README.md unchanged; nothing to commit."
             exit 0
           fi
-          git commit -m "chore(digest): add $(date -u +%F) entry"
+          git commit -m "chore(digest): add $(TZ='Asia/Manila' date +%F) entry"
           git push

@@ -63,22 +63,20 @@ function decodeEntities(value) {
     .replace(/&apos;/g, "'");
 }
 
-/** Today's date and time in Asia/Manila, independent of the host clock's zone. */
+/**
+ * Today's date and time in Asia/Manila, independent of the host clock's zone.
+ * `en-CA` renders ISO-style YYYY-MM-DD, so the heading never falls back to the
+ * UTC date (which lags Manila by eight hours and mislabels pre-08:00 runs).
+ */
 function manilaNow(date = new Date()) {
-  const parts = new Intl.DateTimeFormat('en-US', {
-    timeZone: TIME_ZONE,
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit',
-    hour: '2-digit',
-    minute: '2-digit',
-    hourCycle: 'h23',
-  }).formatToParts(date);
-
-  const part = (type) => parts.find((entry) => entry.type === type)?.value ?? '';
   return {
-    date: `${part('year')}-${part('month')}-${part('day')}`,
-    time: `${part('hour')}:${part('minute')}`,
+    date: date.toLocaleDateString('en-CA', { timeZone: TIME_ZONE }),
+    time: date.toLocaleTimeString('en-GB', {
+      timeZone: TIME_ZONE,
+      hour: '2-digit',
+      minute: '2-digit',
+      hourCycle: 'h23',
+    }),
   };
 }
 
