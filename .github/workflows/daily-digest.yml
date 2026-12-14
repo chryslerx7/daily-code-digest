@@ -1,0 +1,40 @@
+name: Daily Dev Digest
+
+on:
+  schedule:
+    - cron: '30 0 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-digest
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Append today's digest entry
+        run: node scripts/update-log.js
+
+      - name: Commit and push README
+        run: |
+          git config user.name "Jhed Sarmiento"
+          git config user.email "chryslrosrmnt@gmail.com"
+          git add README.md
+          if git diff --cached --quiet; then
+            echo "README.md unchanged; nothing to commit."
+            exit 0
+          fi
+          git commit -m "chore(digest): add $(date -u +%F) entry"
+          git push
