@@ -2,12 +2,14 @@
 'use strict';
 
 /**
- * Appends one curated learning resource to README.md per run.
+ * Appends one curated learning resource to README.md per run, up to five per
+ * day, grouped under a `### YYYY-MM-DD` heading (Asia/Manila calendar).
  *
- * - Skips the run entirely when today's UTC date is already in README.md.
+ * - Skips the run when today's heading already holds 5 or more entries.
  * - Picks a random topic from the high-demand list and one of three keyless
  *   public sources: dev.to articles, YouTube channel feeds, GitHub repos.
- * - Appends the first item whose URL is not already in README.md.
+ * - Appends the first item whose URL is not already in README.md, stamped
+ *   with the current Manila time.
  */
 
 const fs = require('node:fs');
@@ -16,6 +18,8 @@ const path = require('node:path');
 const README = path.join(__dirname, '..', 'README.md');
 const USER_AGENT = 'daily-dev-digest';
 const REQUEST_TIMEOUT_MS = 20_000;
+const TIME_ZONE = 'Asia/Manila';
+const MAX_ENTRIES_PER_DAY = 5;
 
 const TOPICS = ['ai', 'typescript', 'nextjs', 'node', 'python', 'devops'];
 
@@ -36,7 +40,6 @@ const SOURCES = [
   { category: 'Repo', label: 'GitHub repositories', fetchItems: fetchRepos },
 ];
 
-const utcToday = () => new Date().toISOString().slice(0, 10);
 const pickRandom = (list) => list[Math.floor(Math.random() * list.length)];
 
 function shuffle(list) {
@@ -60,6 +63,25 @@ function decodeEntities(value) {
     .replace(/&apos;/g, "'");
 }
 
+/** Today's date and time in Asia/Manila, independent of the host clock's zone. */
+function manilaNow(date = new Date()) {
+  const parts = new Intl.DateTimeFormat('en-US', {
+    timeZone: TIME_ZONE,
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    hourCycle: 'h23',
+  }).formatToParts(date);
+
+  const part = (type) => parts.find((entry) => entry.type === type)?.value ?? '';
+  return {
+    date: `${part('year')}-${part('month')}-${part('day')}`,
+    time: `${part('hour')}:${part('minute')}`,
+  };
+}
+
 async function get(url, headers) {
   const res = await fetch(url, {
     headers: { 'User-Agent': USER_AGENT, ...headers },
@@ -70,7 +92,7 @@ async function get(url, headers) {
 }
 
 async function fetchArticles(topic) {
-  const url = `https://dev.to/api/articles?tag=${encodeURIComponent(topic)}&top=7&per_page=15`;
+  const url = `https://dev.to/api/articles?tag=${encodeURIComponent(topic)}&top=7&per_page=20`;
   const data = await (await get(url, { Accept: 'application/json' })).json();
   if (!Array.isArray(data)) throw new Error('unexpected dev.to payload');
 
@@ -99,7 +121,7 @@ async function fetchVideos(topic) {
 
 async function fetchRepos(topic) {
   const query = encodeURIComponent(`topic:${topic} stars:>500`);
-  const url = `https://api.github.com/search/repositories?q=${query}&sort=updated&per_page=15`;
+  const url = `https://api.github.com/search/repositories?q=${query}&sort=updated&per_page=20`;
   const data = await (await get(url, { Accept: 'application/vnd.github+json' })).json();
   if (!Array.isArray(data.items)) throw new Error('unexpected GitHub payload');
 
@@ -119,22 +141,60 @@ async function fetchRepos(topic) {
     .filter((item) => item.title && item.url);
 }
 
-function formatEntry({ date, category, topic, item }) {
+function formatEntry({ time, category, topic, item }) {
   const title = item.title.replace(/([\[\]])/g, '\\$1');
-  return `- **${date}** [${category} | #${topic}]: [${title}](${item.url})`;
+  return `- **[${time} PHT]** [${category} | #${topic}]: [${title}](${item.url})`;
 }
 
-function appendToReadme(readme, entry) {
+/**
+ * Returns the line range of today's heading and how many bullets sit under it.
+ * The section ends at the next heading or at end of file.
+ */
+function findTodaysSection(lines, date) {
+  const heading = `### ${date}`;
+  const start = lines.findIndex((line) => line.trim() === heading);
+  if (start === -1) return null;
+
+  let end = lines.length;
+  for (let i = start + 1; i < lines.length; i += 1) {
+    if (/^#{1,6}\s/.test(lines[i])) {
+      end = i;
+      break;
+    }
+  }
+
+  const bullets = lines.slice(start + 1, end).filter((line) => /^-\s/.test(line.trim())).length;
+  return { start, end, bullets };
+}
+
+function readmeWithDateHeading(readme, date) {
   const body = readme.replace(/\s+$/, '');
-  fs.writeFileSync(README, `${body}\n\n${entry}\n`, 'utf8');
+  return `${body}\n\n### ${date}\n`;
+}
+
+function addEntry(line, readme, date) {
+  const lines = readme.replace(/\s+$/, '').split(/\r?\n/);
+  const section = findTodaysSection(lines, date);
+  if (!section) return `${readme.replace(/\s+$/, '')}\n\n### ${date}\n${line}\n`;
+
+  lines.splice(section.end, 0, line);
+  return `${lines.join('\n')}\n`;
 }
 
 async function main() {
-  const date = utcToday();
-  const readme = fs.readFileSync(README, 'utf8');
+  const { date, time } = manilaNow();
+  let readme = fs.readFileSync(README, 'utf8');
 
-  if (readme.includes(date)) {
-    console.log(`README.md already has an entry for ${date}; nothing to do.`);
+  let section = findTodaysSection(readme.split(/\r?\n/), date);
+  if (!section) {
+    readme = readmeWithDateHeading(readme, date);
+    fs.writeFileSync(README, readme, 'utf8');
+    console.log(`Added heading "### ${date}".`);
+    section = findTodaysSection(readme.split(/\r?\n/), date);
+  }
+
+  if (section.bullets >= MAX_ENTRIES_PER_DAY) {
+    console.log(`${date} already has ${section.bullets} entries; nothing to do.`);
     return 0;
   }
 
@@ -159,9 +219,9 @@ async function main() {
       continue;
     }
 
-    const entry = formatEntry({ date, category: source.category, topic, item: fresh });
-    appendToReadme(readme, entry);
-    console.log(`Appended ${source.category} | #${topic}: ${fresh.title}`);
+    const entry = formatEntry({ time, category: source.category, topic, item: fresh });
+    fs.writeFileSync(README, addEntry(entry, readme, date), 'utf8');
+    console.log(`Appended ${source.category} | #${topic} at ${time} PHT: ${fresh.title}`);
     console.log(entry);
     return 0;
   }
