@@ -12,3 +12,4 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 ### 2026-12-16
 - **[03:30 PHT]** [Article | #devops]: [Our Product Hunt Demo Took Blender, Claude, Four Laptops and a Farm of Strangers](https://dev.to/lovestaco/our-product-hunt-demo-took-blender-claude-four-laptops-and-a-farm-of-strangers-2j30)
+- **[07:53 PHT]** [Video | #ai]: [How I use LLMs](https://www.youtube.com/watch?v=EWvNQjAaOHw)
