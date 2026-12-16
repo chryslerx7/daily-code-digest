@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-16",
+    "time": "15:09",
+    "category": "Article",
+    "topic": "ai",
+    "title": "You don't have to want to be a developer to build something anymore 🛠️",
+    "url": "https://dev.to/codenewbie/you-dont-have-to-want-to-be-a-developer-to-build-something-anymore-10ac",
+    "image": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F8jgz9j5rng5zraajot38.png",
+    "videoUrl": "",
+    "sourceId": "5206200",
+    "summary": "Hi friends! A few weeks ago, I shared that the podcast I learned to code with is back."
+  },
+  {
+    "date": "2026-12-16",
     "time": "12:59",
     "category": "Video",
     "topic": "devops",
