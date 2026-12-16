@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-16",
+    "time": "12:59",
+    "category": "Video",
+    "topic": "devops",
+    "title": "One Commit Made Claude Code Leak My Secrets. OpenAPPA Blocked It.",
+    "url": "https://www.youtube.com/watch?v=jwaZ_eBeIII",
+    "image": "https://i3.ytimg.com/vi/jwaZ_eBeIII/hqdefault.jpg",
+    "videoUrl": "https://www.youtube.com/watch?v=jwaZ_eBeIII",
+    "sourceId": "jwaZ_eBeIII",
+    "summary": "One sentence in a Git commit message was enough to make Claude Code leak secrets: its auto mode pasted a file of credentials into a public GitHub issue, after blocking the same request a minute earlier. This video puts the two ways of keeping AI..."
+  },
+  {
+    "date": "2026-12-16",
     "time": "11:02",
     "category": "Repo",
     "topic": "python",

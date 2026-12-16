@@ -1,8 +1,8 @@
 # Daily Dev Digest
 
-Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [https://dailydev-digest.netlify.app/](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
+Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [Learning Hub](https://chryslerx7.github.io/daily-code-digest/) — no API keys, no duplicates.
 
-**5 curated resources · 3 active days · up to 5 per day** · top topic: Python · timestamps in Asia/Manila (PHT).
+**6 curated resources · 3 active days · up to 5 per day** · top topic: Python · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -26,3 +26,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[11:02 PHT]** [Repo | #python]: [jumpserver/jumpserver](https://github.com/jumpserver/jumpserver)
   > JumpServer is an Open-source Privileged Access Management (PAM) platform with AI-powered capabilities, providing DevOps and IT teams a unified workspace to securely access SSH, RDP, Kubernetes, databases, websites, RemoteApp, VirtualApp, and more.
+
+- **[12:59 PHT]** [Video | #devops]: [One Commit Made Claude Code Leak My Secrets. OpenAPPA Blocked It.](https://www.youtube.com/watch?v=jwaZ_eBeIII)
+  > One sentence in a Git commit message was enough to make Claude Code leak secrets: its auto mode pasted a file of credentials into a public GitHub issue, after blocking the same request a minute earlier. This video puts the two ways of keeping AI...
