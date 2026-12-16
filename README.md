@@ -1,6 +1,6 @@
 # Daily Dev Digest
 
-Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [Learning Hub](https://chryslerx7.github.io/daily-code-digest/) — no API keys, no duplicates.
+Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [https://dailydev-digest.netlify.app/](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
 **5 curated resources · 3 active days · up to 5 per day** · top topic: Python · timestamps in Asia/Manila (PHT).
 
