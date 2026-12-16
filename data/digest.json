@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-17",
+    "time": "04:14",
+    "category": "Video",
+    "topic": "nextjs",
+    "title": "The Last Model Tier List of 2026 (I hope)",
+    "url": "https://www.youtube.com/watch?v=B8VvqTBBnYE",
+    "image": "https://i3.ytimg.com/vi/B8VvqTBBnYE/hqdefault.jpg",
+    "videoUrl": "https://www.youtube.com/watch?v=B8VvqTBBnYE",
+    "sourceId": "B8VvqTBBnYE",
+    "summary": "It's December so it's time for another round of \"which model should you actually be using today\" so lets get into it, cause Astra 6. 3 shook things up a bunch."
+  },
+  {
+    "date": "2026-12-17",
     "time": "02:10",
     "category": "Repo",
     "topic": "typescript",
