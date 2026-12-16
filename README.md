@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [Learning Hub](https://chryslerx7.github.io/daily-code-digest/) — no API keys, no duplicates.
 
-**2 curated resources · 2 active days · up to 5 per day** · top topic: Node.js · timestamps in Asia/Manila (PHT).
+**4 curated resources · 3 active days · up to 5 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -15,3 +15,11 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[05:43 PHT]** [Repo | #python]: [vacanza/holidays](https://github.com/vacanza/holidays)
   > A Python library that generates public holiday calendars for more than 200 countries and regions. A dependable building block for scheduling, payroll and localization logic.
+
+### 2026-12-16
+
+- **[03:30 PHT]** [Article | #devops]: [Our Product Hunt Demo Took Blender, Claude, Four Laptops and a Farm of Strangers](https://dev.to/lovestaco/our-product-hunt-demo-took-blender-claude-four-laptops-and-a-farm-of-strangers-2j30)
+  > The story behind LiveReview, a blast-radius-aware AI code review tool, and the scrappy Product Hunt demo built with Blender, Claude and a crew of strangers. A candid look at shipping an AI developer tool in public.
+
+- **[07:53 PHT]** [Video | #ai]: [How I use LLMs](https://www.youtube.com/watch?v=EWvNQjAaOHw)
+  > Andrej Karpathy's example-driven, practical walkthrough of large language models and their growing list of related features. Aimed at a general audience, it focuses on how to actually use LLMs day to day.

@@ -1,5 +1,23 @@
 [
   {
+    "date": "2026-12-16",
+    "time": "07:53",
+    "category": "Video",
+    "topic": "ai",
+    "title": "How I use LLMs",
+    "url": "https://www.youtube.com/watch?v=EWvNQjAaOHw",
+    "summary": "Andrej Karpathy's example-driven, practical walkthrough of large language models and their growing list of related features. Aimed at a general audience, it focuses on how to actually use LLMs day to day."
+  },
+  {
+    "date": "2026-12-16",
+    "time": "03:30",
+    "category": "Article",
+    "topic": "devops",
+    "title": "Our Product Hunt Demo Took Blender, Claude, Four Laptops and a Farm of Strangers",
+    "url": "https://dev.to/lovestaco/our-product-hunt-demo-took-blender-claude-four-laptops-and-a-farm-of-strangers-2j30",
+    "summary": "The story behind LiveReview, a blast-radius-aware AI code review tool, and the scrappy Product Hunt demo built with Blender, Claude and a crew of strangers. A candid look at shipping an AI developer tool in public."
+  },
+  {
     "date": "2026-12-15",
     "time": "05:43",
     "category": "Repo",
