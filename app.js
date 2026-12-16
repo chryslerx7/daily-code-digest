@@ -66,6 +66,8 @@ const state = {
   topic: 'All',
   savedOnly: false,
   saved: new Set(),
+  activeVideo: null,
+  lastFocused: null,
 };
 
 const el = {
@@ -85,6 +87,16 @@ const el = {
   savedCount: document.getElementById('savedCount'),
   toast: document.getElementById('toast'),
   toastText: document.getElementById('toastText'),
+  videoModal: document.getElementById('videoModal'),
+  videoModalBackdrop: document.getElementById('videoModalBackdrop'),
+  videoModalPanel: document.getElementById('videoModalPanel'),
+  videoModalTopic: document.getElementById('videoModalTopic'),
+  videoModalTitle: document.getElementById('videoModalTitle'),
+  videoModalClose: document.getElementById('videoModalClose'),
+  videoModalPlayer: document.getElementById('videoModalPlayer'),
+  videoModalLink: document.getElementById('videoModalLink'),
+  videoModalBookmark: document.getElementById('videoModalBookmark'),
+  videoModalBookmarkLabel: document.getElementById('videoModalBookmarkLabel'),
 };
 
 let toastTimer = null;
@@ -220,6 +232,7 @@ function normalizeEntries(rawEntries) {
         title: clean(entry.title),
         url: clean(entry.url),
         image: clean(entry.image),
+        videoUrl: clean(entry.videoUrl),
         summary: clean(entry.summary),
       };
     })
@@ -324,12 +337,71 @@ function githubPreview(url) {
 function youtubeId(url) {
   try {
     const parsed = new URL(clean(url));
-    if (/(^|\.)youtube\.com$/i.test(parsed.hostname)) return parsed.searchParams.get('v') || '';
-    if (/(^|\.)youtu\.be$/i.test(parsed.hostname)) return parsed.pathname.replace(/^\/+/, '');
+    const host = parsed.hostname.replace(/^www\./i, '');
+    if (/^youtu\.be$/i.test(host)) return parsed.pathname.replace(/^\/+/, '').split('/')[0] || '';
+    if (!/(^|\.)(youtube\.com|youtube-nocookie\.com)$/i.test(host)) return '';
+
+    const queryId = parsed.searchParams.get('v');
+    if (queryId) return queryId;
+
+    const match = /^\/(?:embed|shorts|live|v)\/([\w-]+)/.exec(parsed.pathname);
+    return match ? match[1] : '';
   } catch {
     /* Not a URL we can parse: no thumbnail. */
   }
   return '';
+}
+
+function vimeoId(url) {
+  try {
+    const parsed = new URL(clean(url));
+    if (!/(^|\.)vimeo\.com$/i.test(parsed.hostname)) return '';
+    return parsed.pathname.split('/').filter(Boolean).find((segment) => /^\d+$/.test(segment)) || '';
+  } catch {
+    return '';
+  }
+}
+
+/**
+ * Maps a stored video URL to an embeddable player. Returns null when the URL
+ * cannot be safely played in place, so callers fall back to the original post.
+ */
+function videoPlayer(entry) {
+  const source = clean(entry.videoUrl);
+  if (!source) return null;
+
+  let parsed;
+  try {
+    parsed = new URL(source);
+  } catch {
+    return null;
+  }
+
+  const embedId = youtubeId(source);
+  if (embedId) {
+    return {
+      type: 'iframe',
+      src: `https://www.youtube-nocookie.com/embed/${embedId}?autoplay=1&rel=0&modestbranding=1&playsinline=1`,
+    };
+  }
+
+  const vimeo = vimeoId(source);
+  if (vimeo) {
+    return {
+      type: 'iframe',
+      src: `https://player.vimeo.com/video/${vimeo}?autoplay=1&title=0&byline=0&portrait=0`,
+    };
+  }
+
+  const host = parsed.hostname.replace(/^www\./i, '');
+  const isDirectFile = /\.(mp4|webm|ogv|ogg|mov|m3u8|mpd)(?:$|[?#])/i.test(`${parsed.pathname}${parsed.search}`);
+  const isDevtoVideo = /(^|\.)dev\.to$/i.test(host) && /^\/(?:video|media)\//i.test(parsed.pathname);
+
+  if (isDirectFile || isDevtoVideo) {
+    return { type: 'video', src: source };
+  }
+
+  return null;
 }
 
 /** Ordered list of candidate images, tried in turn so a dead link never shows. */
@@ -363,8 +435,16 @@ function mediaBlock(entry, { priority = false, large = false, frameClass = '' } 
   const playSize = large ? 'h-14 w-14' : 'h-12 w-12';
   const playIcon = large ? 'h-6 w-6' : 'h-5 w-5';
 
+  // Video thumbnails double as the "watch" trigger; other formats stay inert.
+  const open = isVideo
+    ? `<button type="button" data-action="watch" data-url="${escapeHtml(entry.url)}"
+        aria-label="Watch video: ${escapeHtml(entry.title)}"
+        class="relative block aspect-video w-full cursor-pointer overflow-hidden bg-zinc-950 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-indigo-400/70 ${topic.gradient} ${frameClass}">`
+    : `<div class="relative aspect-video w-full overflow-hidden bg-zinc-950 ${topic.gradient} ${frameClass}">`;
+  const close = isVideo ? '</button>' : '</div>';
+
   return `
-    <div class="relative aspect-video w-full overflow-hidden bg-zinc-950 ${topic.gradient} ${frameClass}">
+    ${open}
       <div class="absolute inset-0 flex flex-col items-center justify-center gap-2">
         <span class="grid ${large ? 'h-12 w-12' : 'h-11 w-11'} place-items-center rounded-xl border ${topic.badge} bg-black/25 backdrop-blur-sm">
           <i data-lucide="${format.icon}" class="${large ? 'h-5 w-5' : 'h-4 w-4'}"></i>
@@ -394,7 +474,7 @@ function mediaBlock(entry, { priority = false, large = false, frameClass = '' } 
             </div>`
           : ''
       }
-    </div>`;
+    ${close}`;
 }
 
 function badges(entry) {
@@ -431,6 +511,18 @@ function copyButton(entry) {
     aria-label="Copy URL" title="Copy URL"
     class="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-zinc-800 bg-zinc-900/60 text-zinc-500 transition hover:border-zinc-700 hover:text-zinc-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400/70">
     <i data-lucide="copy" class="h-3.5 w-3.5"></i>
+  </button>`;
+}
+
+/** "Watch" affordance for video cards; plays in the modal when a source exists. */
+function watchButton(entry, { large = false } = {}) {
+  if (entry.category !== 'Video') return '';
+  const sizing = large ? 'rounded-xl px-4 py-2 text-xs' : 'rounded-lg px-2.5 py-1.5 text-[11px]';
+
+  return `<button type="button" data-action="watch" data-url="${escapeHtml(entry.url)}"
+    aria-label="Watch video: ${escapeHtml(entry.title)}"
+    class="inline-flex items-center gap-1.5 border border-indigo-400/30 bg-indigo-500/15 font-bold text-indigo-200 transition hover:border-indigo-400/50 hover:bg-indigo-500/25 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400/70 ${sizing}">
+    <i data-lucide="play" class="h-3.5 w-3.5 fill-current"></i> ${large ? 'Watch video' : 'Watch'}
   </button>`;
 }
 
@@ -479,6 +571,7 @@ function renderSpotlight() {
 
           <div class="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2">
             ${bookmarkButton(entry, 'lg')}
+            ${watchButton(entry, { large: true })}
             <a href="${escapeHtml(entry.url)}" target="_blank" rel="noopener noreferrer"
               class="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2 text-xs font-bold text-zinc-900 transition hover:bg-indigo-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400/70">
               Open resource<i data-lucide="arrow-up-right" class="h-4 w-4"></i>
@@ -553,6 +646,7 @@ function renderGrid() {
               <i data-lucide="calendar-clock" class="h-3.5 w-3.5"></i>${escapeHtml(formatDate(entry.date, { withYear: false }))} · ${escapeHtml(entry.time || '—')} PHT
             </span>
             <div class="flex items-center gap-1.5">
+              ${watchButton(entry)}
               ${copyButton(entry)}
               ${openLink(entry)}
             </div>
@@ -639,6 +733,85 @@ function toggleBookmark(url) {
   renderSpotlight();
   renderGrid();
   refreshIcons();
+  if (state.activeVideo) syncModalBookmark(state.activeVideo);
+}
+
+/* -------------------------------------------------------------------------- */
+/* Video modal                                                                */
+/* -------------------------------------------------------------------------- */
+
+function findEntry(url) {
+  return state.entries.find((entry) => entry.url === url) || null;
+}
+
+/** Mirrors the saved state onto the modal footer button. */
+function syncModalBookmark(entry) {
+  const saved = isSaved(entry);
+  el.videoModalBookmark.setAttribute('aria-pressed', String(saved));
+  el.videoModalBookmark.setAttribute('aria-label', saved ? 'Remove bookmark' : 'Save resource');
+  el.videoModalBookmarkLabel.textContent = saved ? 'Saved' : 'Save';
+
+  const icon = el.videoModalBookmark.querySelector('[data-lucide="star"], svg.lucide-star');
+  if (icon) icon.classList.toggle('fill-amber-300/90', saved);
+}
+
+function openVideoModal(entry) {
+  if (!entry) return;
+
+  const player = videoPlayer(entry);
+
+  // Entries saved before `videoUrl` existed cannot play in place: hand off.
+  if (!player) {
+    showToast('No in-page source — opening the original post');
+    window.open(entry.url, '_blank', 'noopener,noreferrer');
+    return;
+  }
+
+  state.activeVideo = entry;
+  state.lastFocused = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+
+  const topic = topicMeta(entry.topic);
+  el.videoModalTopic.className = `inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.08em] ${topic.badge}`;
+  el.videoModalTopic.innerHTML = `<span class="h-1.5 w-1.5 rounded-full ${topic.dot}"></span>#${escapeHtml(topic.label)}`;
+  el.videoModalTitle.textContent = entry.title;
+  el.videoModalLink.href = entry.url;
+
+  el.videoModalPlayer.innerHTML =
+    player.type === 'iframe'
+      ? `<iframe src="${escapeHtml(player.src)}" title="${escapeHtml(entry.title)}"
+          class="h-full w-full border-0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+          allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`
+      : `<video src="${escapeHtml(player.src)}" controls autoplay playsinline
+          class="w-full h-full rounded-lg bg-black" title="${escapeHtml(entry.title)}"></video>`;
+
+  syncModalBookmark(entry);
+  el.videoModal.classList.remove('hidden');
+  el.videoModal.setAttribute('aria-hidden', 'false');
+  document.body.classList.add('overflow-hidden');
+  refreshIcons();
+  el.videoModalClose.focus({ preventScroll: true });
+}
+
+function closeVideoModal() {
+  if (!el.videoModal || el.videoModal.classList.contains('hidden')) return;
+
+  // Tear the player down so audio stops the instant the modal closes.
+  el.videoModalPlayer.querySelectorAll('video').forEach((video) => {
+    video.pause();
+    video.removeAttribute('src');
+    video.load();
+  });
+  el.videoModalPlayer.innerHTML = '';
+
+  el.videoModal.classList.add('hidden');
+  el.videoModal.setAttribute('aria-hidden', 'true');
+  document.body.classList.remove('overflow-hidden');
+
+  const restore = state.lastFocused;
+  state.activeVideo = null;
+  state.lastFocused = null;
+  if (restore && document.contains(restore)) restore.focus({ preventScroll: true });
 }
 
 /** Tries each candidate cover in turn, then falls back to the painted placeholder. */
@@ -676,10 +849,13 @@ function handleActionClick(event) {
   const url = trigger.getAttribute('data-url');
   if (!url) return;
 
-  if (trigger.getAttribute('data-action') === 'copy') {
+  const action = trigger.getAttribute('data-action');
+  if (action === 'copy') {
     copyUrl(url);
-  } else if (trigger.getAttribute('data-action') === 'bookmark') {
+  } else if (action === 'bookmark') {
     toggleBookmark(url);
+  } else if (action === 'watch') {
+    openVideoModal(findEntry(url));
   }
 }
 
@@ -764,11 +940,29 @@ function bindEvents() {
   el.savedToggle.addEventListener('click', () => setSavedOnly(!state.savedOnly));
   el.reset.addEventListener('click', resetFilters);
 
+  el.videoModalClose.addEventListener('click', closeVideoModal);
+  el.videoModalBackdrop.addEventListener('click', (event) => {
+    // Clicking the dark area around the player closes the modal.
+    if (!el.videoModalPanel.contains(event.target)) closeVideoModal();
+  });
+  el.videoModalBookmark.addEventListener('click', () => {
+    if (state.activeVideo) toggleBookmark(state.activeVideo.url);
+  });
+
   document.addEventListener('keydown', (event) => {
     const target = event.target;
     const typing =
       target instanceof HTMLElement &&
       (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable);
+
+    if (event.key === 'Escape' && state.activeVideo) {
+      event.preventDefault();
+      closeVideoModal();
+      return;
+    }
+
+    // The modal owns the keyboard while it is open.
+    if (state.activeVideo) return;
 
     if (event.key === '/' && !typing && !event.metaKey && !event.ctrlKey && !event.altKey) {
       event.preventDefault();

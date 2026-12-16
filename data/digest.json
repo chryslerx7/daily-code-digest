@@ -7,6 +7,7 @@
     "title": "How I use LLMs",
     "url": "https://www.youtube.com/watch?v=EWvNQjAaOHw",
     "image": "https://i.ytimg.com/vi/EWvNQjAaOHw/maxresdefault.jpg",
+    "videoUrl": "https://www.youtube.com/watch?v=EWvNQjAaOHw",
     "summary": "Andrej Karpathy's example-driven, practical walkthrough of large language models and their growing list of related features. Aimed at a general audience, it focuses on how to actually use LLMs day to day."
   },
   {
@@ -17,6 +18,7 @@
     "title": "Our Product Hunt Demo Took Blender, Claude, Four Laptops and a Farm of Strangers",
     "url": "https://dev.to/lovestaco/our-product-hunt-demo-took-blender-claude-four-laptops-and-a-farm-of-strangers-2j30",
     "image": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fraw.githubusercontent.com%2Flovestaco%2Fblog-images%2Fmain%2Fph_demo_video%2Fcover-devto-1000x420.jpg",
+    "videoUrl": "",
     "summary": "The story behind LiveReview, a blast-radius-aware AI code review tool, and the scrappy Product Hunt demo built with Blender, Claude and a crew of strangers. A candid look at shipping an AI developer tool in public."
   },
   {
@@ -27,6 +29,7 @@
     "title": "vacanza/holidays",
     "url": "https://github.com/vacanza/holidays",
     "image": "https://opengraph.githubassets.com/1/vacanza/holidays",
+    "videoUrl": "",
     "summary": "A Python library that generates public holiday calendars for more than 200 countries and regions. A dependable building block for scheduling, payroll and localization logic."
   },
   {
@@ -37,6 +40,7 @@
     "title": "Switching a Node script to ES modules cost more than I expected",
     "url": "https://dev.to/alexgeorgiev17/switching-a-node-script-to-es-modules-cost-more-than-i-expected-358c",
     "image": "https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F4zgxhntui9o454v5tew5.png",
+    "videoUrl": "",
     "summary": "Converting a small Node app from CommonJS to ES modules raised startup time from roughly 32ms to 52ms and added 4.4MB of resident memory. The author walks through the four places the migration genuinely broke something."
   }
 ]

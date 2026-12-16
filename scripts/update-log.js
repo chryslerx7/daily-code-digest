@@ -161,18 +161,45 @@ function inferImage(entry) {
   return isGithubUrl(entry.url) ? githubPreviewUrl(entry.url) : '';
 }
 
+function youtubeIdFromUrl(value) {
+  try {
+    const url = new URL(clean(value));
+    const host = url.hostname.replace(/^www\./i, '');
+    if (/^youtu\.be$/i.test(host)) return url.pathname.replace(/^\/+/, '').split('/')[0] || '';
+    if (!/(^|\.)youtube\.com$/i.test(host)) return '';
+    const fromQuery = url.searchParams.get('v');
+    if (fromQuery) return fromQuery;
+    const match = /^\/(?:embed|shorts|live|v)\/([\w-]+)/.exec(url.pathname);
+    return match ? match[1] : '';
+  } catch {
+    return '';
+  }
+}
+
 /**
- * Fills in the `image` field for entries saved before thumbnails existed:
- * GitHub links get their generated preview card, everything else gets ''.
+ * Playable source for an entry. YouTube entries already store the canonical
+ * watch URL, so older video rows become watchable without a migration.
  */
-function backfillImages(entries) {
+function inferVideoUrl(entry) {
+  if (clean(entry.videoUrl)) return clean(entry.videoUrl);
+  if (clean(entry.category) === 'Video' && youtubeIdFromUrl(entry.url)) return clean(entry.url);
+  return '';
+}
+
+/**
+ * Fills in `image` and `videoUrl` for entries saved before those fields
+ * existed: GitHub links get their preview card, video links get their source,
+ * everything else defaults to ''.
+ */
+function backfillMedia(entries) {
   let changed = false;
 
   const next = entries.map((entry) => {
     const image = inferImage(entry);
-    if (image !== entry.image) {
+    const videoUrl = inferVideoUrl(entry);
+    if (image !== entry.image || videoUrl !== entry.videoUrl) {
       changed = true;
-      return { ...entry, image };
+      return { ...entry, image, videoUrl };
     }
     return entry;
   });
@@ -180,19 +207,105 @@ function backfillImages(entries) {
   return { entries: next, changed };
 }
 
+/**
+ * DEV.to keeps uploaded-video metadata on a separate endpoint that the article
+ * list payload omits. One request builds an id → embed URL index per run.
+ */
+let devtoVideoIndexPromise = null;
+
+function loadDevtoVideoIndex() {
+  if (!devtoVideoIndexPromise) {
+    devtoVideoIndexPromise = get('https://dev.to/api/videos', { Accept: 'application/json' })
+      .then((res) => res.json())
+      .then((data) => {
+        const index = new Map();
+        if (Array.isArray(data)) {
+          for (const video of data) {
+            const embed = clean(video.video_source_url || video.video || video.cloudinary_video_url);
+            if (video.id && embed) index.set(Number(video.id), embed);
+          }
+        }
+        return index;
+      })
+      .catch(() => new Map());
+  }
+  return devtoVideoIndexPromise;
+}
+
+/** Pulls a playable URL out of a DEV.to article page. */
+function extractVideoFromHtml(html) {
+  const patterns = [
+    /"video_source_url"\s*:\s*"([^"]+)"/i,
+    /<meta[^>]+property="og:video:url"[^>]+content="([^"]+)"/i,
+    /<meta[^>]+property="og:video"[^>]+content="([^"]+)"/i,
+    /<iframe[^>]+src="([^"]+)"/i,
+    /<video[^>]+src="([^"]+)"/i,
+  ];
+
+  for (const pattern of patterns) {
+    const match = pattern.exec(String(html ?? ''));
+    if (match) return decodeEntities(match[1]);
+  }
+
+  return '';
+}
+
+/**
+ * Resolves the playable URL for a DEV.to post: the list field first, then the
+ * site's video index, then the article page itself (the only detail endpoint
+ * that actually exposes embedded video).
+ */
+async function resolveDevtoVideoUrl(article) {
+  const direct = clean(article.video_source_url);
+  if (direct) return direct;
+
+  const index = await loadDevtoVideoIndex();
+  if (article.id && index.has(Number(article.id))) return index.get(Number(article.id));
+
+  const pageUrl = clean(article.path) ? `https://dev.to${clean(article.path)}` : clean(article.url);
+  if (!pageUrl) return '';
+
+  try {
+    const html = await (await get(pageUrl, { Accept: 'text/html' })).text();
+    return extractVideoFromHtml(html);
+  } catch (error) {
+    console.warn(`DEV.to video lookup failed for ${pageUrl}: ${error.message}`);
+    return '';
+  }
+}
+
 async function fetchArticles(topic) {
   const url = `https://dev.to/api/articles?tag=${encodeURIComponent(topic)}&top=7&per_page=20`;
   const data = await (await get(url, { Accept: 'application/json' })).json();
   if (!Array.isArray(data)) throw new Error('unexpected dev.to payload');
 
-  return data
-    .map((article) => ({
-      title: clean(article.title),
-      url: clean(article.url || article.canonical_url),
-      image: clean(article.cover_image || article.social_image || ''),
-      summary: summarize(article.description, `A practical #${topic} article from the dev.to community.`),
-    }))
-    .filter((item) => item.title && item.url);
+  const videoIndex = await loadDevtoVideoIndex();
+  const items = data.map((article) => ({
+    title: clean(article.title),
+    url: clean(article.url || article.canonical_url),
+    image: clean(article.cover_image || article.social_image || ''),
+    summary: summarize(article.description, `A practical #${topic} article from the dev.to community.`),
+    videoUrl: clean(article.video_source_url) || videoIndex.get(Number(article.id)) || '',
+    article,
+  }));
+
+  // Only a few DEV.to posts are videos; spend detail requests on those.
+  const videoPosts = items.filter((item) => {
+    if (item.videoUrl || !item.title || !item.url) return false;
+    const tags = String(item.article.tag_list || '')
+      .toLowerCase()
+      .split(',')
+      .map((tag) => tag.trim());
+    return tags.includes('video') || /video/i.test(clean(item.article.type_of));
+  });
+
+  await Promise.all(
+    videoPosts.slice(0, 3).map(async (item) => {
+      item.videoUrl = await resolveDevtoVideoUrl(item.article);
+    }),
+  );
+
+  return items.filter((item) => item.title && item.url).map(({ article, ...item }) => item);
 }
 
 async function fetchVideos(topic) {
@@ -212,6 +325,7 @@ async function fetchVideos(topic) {
         title: decodeEntities((entry.match(/<title>([\s\S]*?)<\/title>/) || [])[1]),
         url: videoUrl,
         image: thumbnail || (videoId ? `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg` : ''),
+        videoUrl,
         summary: summarize(
           (entry.match(/<media:description>([\s\S]*?)<\/media:description>/) || [])[1],
           `A recent #${topic} video from a hand-picked developer channel.`,
@@ -236,6 +350,7 @@ async function fetchRepos(topic) {
         title: clean(repo.full_name),
         url: clean(repo.html_url),
         image: githubPreviewUrl(repo.full_name),
+        videoUrl: '',
         summary: summarize(repo.description, fallback),
       };
     })
@@ -297,6 +412,7 @@ function normalizeEntry(entry) {
     title: clean(entry.title),
     url: clean(entry.url),
     image: clean(entry.image),
+    videoUrl: clean(entry.videoUrl),
     summary: clean(entry.summary),
   };
 }
@@ -449,18 +565,19 @@ function buildEntry({ date, time, category, topic, item }) {
     title: clean(item.title),
     url: clean(item.url),
     image: clean(item.image),
+    videoUrl: clean(item.videoUrl),
     summary: clean(item.summary),
   };
 }
 
 async function main() {
   const { date, time } = manilaNow();
-  const backfilled = backfillImages(readDigest());
+  const backfilled = backfillMedia(readDigest());
 
   const entries = backfilled.entries;
   if (backfilled.changed) {
     writeDigest(entries);
-    console.log('Backfilled missing image fields in data/digest.json.');
+    console.log('Backfilled missing image/videoUrl fields in data/digest.json.');
   }
 
   // Keep the markdown mirror in sync even when there is nothing new to add.
@@ -532,9 +649,11 @@ if (require.main === module) {
 module.exports = {
   MAX_ENTRIES_PER_DAY,
   TOPICS,
-  backfillImages,
+  backfillMedia,
+  extractVideoFromHtml,
   githubPreviewUrl,
   inferImage,
+  inferVideoUrl,
   isDuplicate,
   isGithubUrl,
   manilaNow,
@@ -542,6 +661,7 @@ module.exports = {
   parseLegacyReadme,
   readDigest,
   renderReadme,
+  resolveDevtoVideoUrl,
   rotationOrder,
   summarize,
   syncReadme,
