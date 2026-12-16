@@ -66,7 +66,8 @@ const state = {
   topic: 'All',
   savedOnly: false,
   saved: new Set(),
-  activeVideo: null,
+  activeEntry: null,
+  previewToken: 0,
   lastFocused: null,
 };
 
@@ -90,11 +91,15 @@ const el = {
   videoModal: document.getElementById('videoModal'),
   videoModalBackdrop: document.getElementById('videoModalBackdrop'),
   videoModalPanel: document.getElementById('videoModalPanel'),
+  videoModalKind: document.getElementById('videoModalKind'),
   videoModalTopic: document.getElementById('videoModalTopic'),
   videoModalTitle: document.getElementById('videoModalTitle'),
   videoModalClose: document.getElementById('videoModalClose'),
+  videoModalMedia: document.getElementById('videoModalMedia'),
   videoModalPlayer: document.getElementById('videoModalPlayer'),
+  videoModalContent: document.getElementById('videoModalContent'),
   videoModalLink: document.getElementById('videoModalLink'),
+  videoModalLinkLabel: document.getElementById('videoModalLinkLabel'),
   videoModalBookmark: document.getElementById('videoModalBookmark'),
   videoModalBookmarkLabel: document.getElementById('videoModalBookmarkLabel'),
 };
@@ -233,6 +238,7 @@ function normalizeEntries(rawEntries) {
         url: clean(entry.url),
         image: clean(entry.image),
         videoUrl: clean(entry.videoUrl),
+        sourceId: clean(entry.sourceId),
         summary: clean(entry.summary),
       };
     })
@@ -435,13 +441,16 @@ function mediaBlock(entry, { priority = false, large = false, frameClass = '' } 
   const playSize = large ? 'h-14 w-14' : 'h-12 w-12';
   const playIcon = large ? 'h-6 w-6' : 'h-5 w-5';
 
-  // Video thumbnails double as the "watch" trigger; other formats stay inert.
-  const open = isVideo
-    ? `<button type="button" data-action="watch" data-url="${escapeHtml(entry.url)}"
-        aria-label="Watch video: ${escapeHtml(entry.title)}"
-        class="relative block aspect-video w-full cursor-pointer overflow-hidden bg-zinc-950 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-indigo-400/70 ${topic.gradient} ${frameClass}">`
-    : `<div class="relative aspect-video w-full overflow-hidden bg-zinc-950 ${topic.gradient} ${frameClass}">`;
-  const close = isVideo ? '</button>' : '</div>';
+  // Every thumbnail is a preview trigger: videos play, articles/repos open the reader.
+  const action = isVideo ? 'watch' : 'preview';
+  const actionLabel = isVideo
+    ? `Watch video: ${entry.title}`
+    : entry.category === 'Repo'
+      ? `Preview repository: ${entry.title}`
+      : `Read article: ${entry.title}`;
+  const open = `<button type="button" data-action="${action}" data-url="${escapeHtml(entry.url)}"
+        aria-label="${escapeHtml(actionLabel)}"
+        class="relative block aspect-video w-full cursor-pointer overflow-hidden bg-zinc-950 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-indigo-400/70 ${topic.gradient} ${frameClass}">`;
 
   return `
     ${open}
@@ -474,7 +483,7 @@ function mediaBlock(entry, { priority = false, large = false, frameClass = '' } 
             </div>`
           : ''
       }
-    ${close}`;
+    </button>`;
 }
 
 function badges(entry) {
@@ -526,6 +535,22 @@ function watchButton(entry, { large = false } = {}) {
   </button>`;
 }
 
+/** "Read Article" / "Inspect Repo" affordance for the preview modal. */
+function readButton(entry, { large = false } = {}) {
+  if (entry.category === 'Video') return '';
+
+  const isRepo = entry.category === 'Repo';
+  const label = isRepo ? 'Inspect Repo' : 'Read Article';
+  const icon = isRepo ? 'git-branch' : 'book-open';
+  const sizing = large ? 'rounded-xl px-4 py-2 text-xs' : 'rounded-lg px-2.5 py-1.5 text-[11px]';
+
+  return `<button type="button" data-action="preview" data-url="${escapeHtml(entry.url)}"
+    aria-label="${label}: ${escapeHtml(entry.title)}"
+    class="inline-flex items-center gap-1.5 border ${isRepo ? 'border-emerald-400/30 bg-emerald-500/15 text-emerald-200 hover:border-emerald-400/50 hover:bg-emerald-500/25' : 'border-sky-400/30 bg-sky-500/15 text-sky-200 hover:border-sky-400/50 hover:bg-sky-500/25'} font-bold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400/70 ${sizing}">
+    <i data-lucide="${icon}" class="h-3.5 w-3.5"></i> ${label}
+  </button>`;
+}
+
 function openLink(entry, label = 'Open') {
   return `<a href="${escapeHtml(entry.url)}" target="_blank" rel="noopener noreferrer"
     class="inline-flex items-center gap-1.5 rounded-lg bg-zinc-100 px-3 py-1.5 text-[11px] font-bold text-zinc-900 transition hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400/70">
@@ -542,7 +567,7 @@ function renderSpotlight() {
 
   const query = state.query;
   el.spotlight.innerHTML = `
-    <article class="group relative overflow-hidden rounded-2xl border border-zinc-800/80 bg-gradient-to-br from-indigo-500/[0.10] via-zinc-900/50 to-cyan-500/[0.06] shadow-[0_30px_80px_-50px_rgba(99,102,241,0.8)]">
+    <article data-entry="${escapeHtml(entry.url)}" class="group relative overflow-hidden rounded-2xl border border-zinc-800/80 bg-gradient-to-br from-indigo-500/[0.10] via-zinc-900/50 to-cyan-500/[0.06] shadow-[0_30px_80px_-50px_rgba(99,102,241,0.8)]">
       <div class="pointer-events-none absolute -right-24 -top-28 h-72 w-72 rounded-full bg-indigo-500/20 blur-3xl"></div>
       <div class="pointer-events-none absolute inset-x-0 top-0 z-10 h-px bg-gradient-to-r from-transparent via-indigo-400/40 to-transparent"></div>
 
@@ -572,6 +597,7 @@ function renderSpotlight() {
           <div class="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2">
             ${bookmarkButton(entry, 'lg')}
             ${watchButton(entry, { large: true })}
+            ${readButton(entry, { large: true })}
             <a href="${escapeHtml(entry.url)}" target="_blank" rel="noopener noreferrer"
               class="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2 text-xs font-bold text-zinc-900 transition hover:bg-indigo-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400/70">
               Open resource<i data-lucide="arrow-up-right" class="h-4 w-4"></i>
@@ -623,7 +649,7 @@ function renderGrid() {
   el.grid.innerHTML = filtered
     .map(
       (entry) => `
-      <article class="group relative flex flex-col overflow-hidden rounded-2xl border border-zinc-800/80 bg-zinc-900/40 transition duration-300 hover:-translate-y-0.5 hover:border-zinc-700 hover:bg-zinc-900/70 hover:shadow-[0_24px_50px_-30px_rgba(99,102,241,0.55)]">
+      <article data-entry="${escapeHtml(entry.url)}" class="group relative flex flex-col overflow-hidden rounded-2xl border border-zinc-800/80 bg-zinc-900/40 transition duration-300 hover:-translate-y-0.5 hover:border-zinc-700 hover:bg-zinc-900/70 hover:shadow-[0_24px_50px_-30px_rgba(99,102,241,0.55)] ${entry.category === 'Video' ? '' : 'cursor-pointer'}">
         ${mediaBlock(entry)}
 
         <div class="flex flex-1 flex-col p-5">
@@ -641,12 +667,13 @@ function renderGrid() {
             ${highlight(entry.summary || 'A hand-picked resource from the daily digest.', state.query)}
           </p>
 
-          <div class="mt-auto flex items-center justify-between gap-2 border-t border-zinc-800/60 pt-3.5">
+          <div class="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-zinc-800/60 pt-3.5">
             <span class="inline-flex items-center gap-1.5 font-mono text-[10.5px] text-zinc-500">
               <i data-lucide="calendar-clock" class="h-3.5 w-3.5"></i>${escapeHtml(formatDate(entry.date, { withYear: false }))} · ${escapeHtml(entry.time || '—')} PHT
             </span>
             <div class="flex items-center gap-1.5">
               ${watchButton(entry)}
+              ${readButton(entry)}
               ${copyButton(entry)}
               ${openLink(entry)}
             </div>
@@ -733,12 +760,33 @@ function toggleBookmark(url) {
   renderSpotlight();
   renderGrid();
   refreshIcons();
-  if (state.activeVideo) syncModalBookmark(state.activeVideo);
+  if (state.activeEntry) syncModalBookmark(state.activeEntry);
 }
 
 /* -------------------------------------------------------------------------- */
-/* Video modal                                                                */
+/* Preview modal (video, article, repo)                                       */
 /* -------------------------------------------------------------------------- */
+
+const MODAL_KINDS = {
+  video: {
+    label: 'Now playing',
+    icon: 'play',
+    fill: 'fill-current',
+    tone: 'border-indigo-400/30 bg-indigo-400/10 text-indigo-300',
+  },
+  article: {
+    label: 'Article reader',
+    icon: 'book-open',
+    fill: '',
+    tone: 'border-sky-400/30 bg-sky-400/10 text-sky-300',
+  },
+  repo: {
+    label: 'Repository preview',
+    icon: 'git-branch',
+    fill: '',
+    tone: 'border-emerald-400/30 bg-emerald-400/10 text-emerald-300',
+  },
+};
 
 function findEntry(url) {
   return state.entries.find((entry) => entry.url === url) || null;
@@ -755,6 +803,35 @@ function syncModalBookmark(entry) {
   if (icon) icon.classList.toggle('fill-amber-300/90', saved);
 }
 
+/** Paints the shared chrome (kind badge, topic, title, footer link). */
+function showModal(entry, kind) {
+  const meta = MODAL_KINDS[kind] || MODAL_KINDS.article;
+
+  state.activeEntry = entry;
+  state.previewToken += 1;
+  state.lastFocused = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+
+  const topic = topicMeta(entry.topic);
+  el.videoModalKind.className = `inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.16em] ${meta.tone}`;
+  el.videoModalKind.innerHTML = `<i data-lucide="${meta.icon}" class="h-3 w-3 ${meta.fill}"></i> ${escapeHtml(meta.label)}`;
+
+  el.videoModalTopic.className = `inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.08em] ${topic.badge}`;
+  el.videoModalTopic.innerHTML = `<span class="h-1.5 w-1.5 rounded-full ${topic.dot}"></span>#${escapeHtml(topic.label)}`;
+
+  el.videoModalTitle.textContent = entry.title;
+  el.videoModalLink.href = entry.url;
+  el.videoModalLinkLabel.textContent = kind === 'video' ? 'Open Original Post' : 'Open Original Source';
+
+  syncModalBookmark(entry);
+  el.videoModal.classList.remove('hidden');
+  el.videoModal.setAttribute('aria-hidden', 'false');
+  document.body.classList.add('overflow-hidden');
+  refreshIcons();
+  el.videoModalClose.focus({ preventScroll: true });
+
+  return state.previewToken;
+}
+
 function openVideoModal(entry) {
   if (!entry) return;
 
@@ -767,14 +844,10 @@ function openVideoModal(entry) {
     return;
   }
 
-  state.activeVideo = entry;
-  state.lastFocused = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-
-  const topic = topicMeta(entry.topic);
-  el.videoModalTopic.className = `inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.08em] ${topic.badge}`;
-  el.videoModalTopic.innerHTML = `<span class="h-1.5 w-1.5 rounded-full ${topic.dot}"></span>#${escapeHtml(topic.label)}`;
-  el.videoModalTitle.textContent = entry.title;
-  el.videoModalLink.href = entry.url;
+  showModal(entry, 'video');
+  el.videoModalContent.classList.add('hidden');
+  el.videoModalContent.innerHTML = '';
+  el.videoModalMedia.classList.remove('hidden');
 
   el.videoModalPlayer.innerHTML =
     player.type === 'iframe'
@@ -784,34 +857,263 @@ function openVideoModal(entry) {
           allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`
       : `<video src="${escapeHtml(player.src)}" controls autoplay playsinline
           class="w-full h-full rounded-lg bg-black" title="${escapeHtml(entry.title)}"></video>`;
-
-  syncModalBookmark(entry);
-  el.videoModal.classList.remove('hidden');
-  el.videoModal.setAttribute('aria-hidden', 'false');
-  document.body.classList.add('overflow-hidden');
-  refreshIcons();
-  el.videoModalClose.focus({ preventScroll: true });
 }
 
-function closeVideoModal() {
+function closeModal() {
   if (!el.videoModal || el.videoModal.classList.contains('hidden')) return;
 
-  // Tear the player down so audio stops the instant the modal closes.
+  // Invalidate any in-flight preview fetch, then tear the player down so audio
+  // stops the instant the modal closes.
+  state.previewToken += 1;
+
   el.videoModalPlayer.querySelectorAll('video').forEach((video) => {
     video.pause();
     video.removeAttribute('src');
     video.load();
   });
   el.videoModalPlayer.innerHTML = '';
+  el.videoModalContent.innerHTML = '';
+  el.videoModalContent.classList.add('hidden');
+  el.videoModalMedia.classList.add('hidden');
 
   el.videoModal.classList.add('hidden');
   el.videoModal.setAttribute('aria-hidden', 'true');
   document.body.classList.remove('overflow-hidden');
 
   const restore = state.lastFocused;
-  state.activeVideo = null;
+  state.activeEntry = null;
   state.lastFocused = null;
   if (restore && document.contains(restore)) restore.focus({ preventScroll: true });
+}
+
+/* -------------------------------------------------------------------------- */
+/* Preview sources, sanitising and markup                                     */
+/* -------------------------------------------------------------------------- */
+
+/**
+ * Strips scripts, inline handlers and javascript: URLs out of third-party HTML
+ * before it is injected into the reader. Image data URIs are left intact.
+ */
+function sanitizeHtml(html) {
+  const template = document.createElement('template');
+  template.innerHTML = String(html ?? '');
+
+  template.content.querySelectorAll('script, style, link, meta, form, input, button, object, embed').forEach((node) => node.remove());
+  template.content.querySelectorAll('*').forEach((node) => {
+    for (const attribute of [...node.attributes]) {
+      const name = attribute.name.toLowerCase();
+      const value = attribute.value.trim();
+
+      if (name.startsWith('on')) {
+        node.removeAttribute(attribute.name);
+      } else if ((name === 'href' || name === 'src') && /^javascript:/i.test(value)) {
+        node.removeAttribute(attribute.name);
+      } else if (name === 'src' && /^data:/i.test(value) && !/^data:image\//i.test(value)) {
+        node.removeAttribute(attribute.name);
+      }
+    }
+
+    if (node.tagName === 'A' && node.getAttribute('href')) {
+      node.setAttribute('target', '_blank');
+      node.setAttribute('rel', 'noopener noreferrer');
+    }
+    if (node.tagName === 'IMG') {
+      node.setAttribute('loading', 'lazy');
+      node.setAttribute('decoding', 'async');
+    }
+  });
+
+  return template.innerHTML;
+}
+
+/** Dev.to REST path for an entry: numeric sourceId, else username/slug from the URL. */
+function devtoArticlePath(entry) {
+  const sourceId = clean(entry.sourceId);
+  if (/^\d+$/.test(sourceId)) return `/api/articles/${sourceId}`;
+
+  try {
+    const url = new URL(clean(entry.url));
+    if (!/(^|\.)dev\.to$/i.test(url.hostname)) return '';
+
+    const [username, slug] = url.pathname.replace(/^\/+/, '').split('/');
+    if (!username || !slug) return '';
+
+    return `/api/articles/${encodeURIComponent(username)}/${encodeURIComponent(slug)}`;
+  } catch {
+    return '';
+  }
+}
+
+/** `owner/repo` for a GitHub entry, from sourceId first and the URL second. */
+function repoSlug(entry) {
+  const sourceId = clean(entry.sourceId);
+  if (/^[\w.-]+\/[\w.-]+$/.test(sourceId)) return sourceId;
+
+  try {
+    const url = new URL(clean(entry.url));
+    if (!/(^|\.)github\.com$/i.test(url.hostname)) return '';
+
+    const [owner, repo] = url.pathname.replace(/^\/+/, '').split('/');
+    return owner && repo ? `${owner}/${repo.replace(/\.git$/i, '')}` : '';
+  } catch {
+    return '';
+  }
+}
+
+function previewLoadingMarkup(label) {
+  return `<div class="flex min-h-[240px] flex-col items-center justify-center gap-3 py-10 text-center">
+    <span class="h-8 w-8 animate-spin rounded-full border-2 border-zinc-700 border-t-indigo-400"></span>
+    <p class="text-xs font-medium text-zinc-400">${escapeHtml(label)}</p>
+  </div>`;
+}
+
+function previewErrorMarkup(entry, error) {
+  return `<div class="rounded-xl border border-amber-500/30 bg-amber-500/10 p-4 sm:p-5">
+    <p class="flex items-center gap-2 text-sm font-semibold text-amber-200">
+      <i data-lucide="triangle-alert" class="h-4 w-4"></i> Could not load the full preview
+    </p>
+    <p class="mt-1.5 text-[12.5px] leading-relaxed text-amber-100/80">${escapeHtml(error.message || 'The upstream request failed.')}</p>
+    <p class="mt-3 text-[13px] leading-relaxed text-zinc-300">${escapeHtml(entry.summary || 'Open the original source to keep reading.')}</p>
+    <a href="${escapeHtml(entry.url)}" target="_blank" rel="noopener noreferrer"
+      class="mt-4 inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2 text-xs font-bold text-zinc-900 transition hover:bg-amber-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400/70">
+      Open Original Source<i data-lucide="arrow-up-right" class="h-4 w-4"></i>
+    </a>
+  </div>`;
+}
+
+function setModalContent(html) {
+  el.videoModalContent.innerHTML = html;
+  el.videoModalContent.scrollTop = 0;
+  refreshIcons();
+}
+
+async function renderArticlePreview(entry, token) {
+  const path = devtoArticlePath(entry);
+  if (!path) throw new Error('This entry does not point at a readable dev.to article.');
+
+  const response = await fetch(`https://dev.to${path}`, { headers: { Accept: 'application/json' } });
+  if (!response.ok) throw new Error(`dev.to responded with HTTP ${response.status}.`);
+
+  const article = await response.json();
+  if (token !== state.previewToken) return;
+
+  const body = sanitizeHtml(article.body_html || '');
+  if (!body) throw new Error('dev.to returned an empty article body.');
+
+  const meta = [
+    article.user && article.user.name ? `by ${article.user.name}` : '',
+    article.reading_time_minutes ? `${article.reading_time_minutes} min read` : '',
+    Number.isFinite(article.public_reactions_count) ? `${article.public_reactions_count} reactions` : '',
+    Number.isFinite(article.comments_count) ? `${article.comments_count} comments` : '',
+  ].filter(Boolean);
+
+  const tags = Array.isArray(article.tag_list) ? article.tag_list.slice(0, 6) : [];
+
+  setModalContent(`
+    <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] font-medium text-zinc-500">
+      ${meta.map((item) => `<span>${escapeHtml(item)}</span>`).join('<span class="text-zinc-700">·</span>')}
+    </div>
+    ${
+      tags.length
+        ? `<div class="mt-2.5 flex flex-wrap gap-1.5">${tags
+            .map(
+              (tag) =>
+                `<span class="rounded-full border border-zinc-800 bg-zinc-900/70 px-2 py-0.5 font-mono text-[10px] text-zinc-400">#${escapeHtml(String(tag))}</span>`,
+            )
+            .join('')}</div>`
+        : ''
+    }
+    <article class="prose prose-invert prose-sm mt-5 max-w-none prose-headings:font-semibold prose-headings:text-zinc-100 prose-p:text-zinc-300 prose-li:text-zinc-300 prose-strong:text-zinc-100 prose-a:text-sky-300 prose-code:text-amber-200 prose-pre:border prose-pre:border-zinc-800 prose-pre:bg-zinc-900 prose-pre:text-zinc-200 prose-blockquote:border-l-zinc-700 prose-blockquote:text-zinc-400 sm:prose-base">
+      ${body}
+    </article>`);
+}
+
+async function renderRepoPreview(entry, token) {
+  const slug = repoSlug(entry);
+  if (!slug) throw new Error('Could not work out which GitHub repository this is.');
+
+  const [repoResponse, readmeResponse] = await Promise.all([
+    fetch(`https://api.github.com/repos/${slug}`, { headers: { Accept: 'application/vnd.github+json' } }),
+    fetch(`https://api.github.com/repos/${slug}/readme`, {
+      headers: { Accept: 'application/vnd.github.html+json' },
+    }).catch(() => null),
+  ]);
+
+  if (!repoResponse.ok) {
+    const remaining = repoResponse.headers.get('x-ratelimit-remaining');
+    if (repoResponse.status === 429 || (repoResponse.status === 403 && remaining === '0')) {
+      throw new Error('The GitHub API rate limit is exhausted. Try again in a little while.');
+    }
+    throw new Error(`GitHub responded with HTTP ${repoResponse.status}.`);
+  }
+
+  const repo = await repoResponse.json();
+  if (token !== state.previewToken) return;
+
+  let readme = '';
+  let readmeNote = '';
+  if (readmeResponse && readmeResponse.ok) {
+    readme = sanitizeHtml(await readmeResponse.text());
+  } else if (readmeResponse && readmeResponse.status === 404) {
+    readmeNote = 'This repository does not have a README to preview.';
+  } else {
+    readmeNote = 'The README could not be loaded right now.';
+  }
+  if (token !== state.previewToken) return;
+
+  const stat = (icon, label, value) => `
+    <div class="flex items-center gap-2.5 rounded-xl border border-zinc-800 bg-zinc-900/60 px-3 py-2.5">
+      <span class="grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-zinc-700/70 bg-zinc-800/60 text-zinc-300">
+        <i data-lucide="${icon}" class="h-4 w-4"></i>
+      </span>
+      <span class="min-w-0">
+        <span class="block font-mono text-[10px] uppercase tracking-[0.12em] text-zinc-500">${label}</span>
+        <span class="block truncate text-sm font-semibold text-zinc-100">${escapeHtml(String(value ?? '—'))}</span>
+      </span>
+    </div>`;
+
+  setModalContent(`
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <p class="font-mono text-xs text-zinc-400">${escapeHtml(repo.full_name || slug)}</p>
+      ${repo.private ? '<span class="rounded-full border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 text-[10px] font-semibold text-amber-300">Private</span>' : ''}
+    </div>
+    ${repo.description ? `<p class="mt-1.5 text-[13px] leading-relaxed text-zinc-400">${escapeHtml(repo.description)}</p>` : ''}
+
+    <div class="mt-4 grid gap-2 sm:grid-cols-3">
+      ${stat('star', 'Stars', Number(repo.stargazers_count || 0).toLocaleString('en-US'))}
+      ${stat('git-fork', 'Forks', Number(repo.forks_count || 0).toLocaleString('en-US'))}
+      ${stat('code', 'Language', repo.language || '—')}
+    </div>
+
+    <div class="mt-5 flex items-center gap-2 border-t border-zinc-800/80 pt-4">
+      <i data-lucide="file-text" class="h-3.5 w-3.5 text-zinc-500"></i>
+      <h3 class="font-mono text-[10px] uppercase tracking-[0.16em] text-zinc-500">README.md</h3>
+    </div>
+    ${
+      readme
+        ? `<article class="prose prose-invert prose-sm mt-3 max-w-none prose-headings:font-semibold prose-headings:text-zinc-100 prose-p:text-zinc-300 prose-li:text-zinc-300 prose-strong:text-zinc-100 prose-a:text-emerald-300 prose-code:text-amber-200 prose-pre:border prose-pre:border-zinc-800 prose-pre:bg-zinc-900 prose-pre:text-zinc-200 prose-blockquote:border-l-zinc-700 prose-blockquote:text-zinc-400 sm:prose-base">${readme}</article>`
+        : `<p class="mt-3 text-[13px] text-zinc-400">${escapeHtml(readmeNote)}</p>`
+    }`);
+}
+
+async function openContentModal(entry) {
+  if (!entry) return;
+
+  const kind = entry.category === 'Repo' ? 'repo' : 'article';
+  const token = showModal(entry, kind);
+
+  el.videoModalPlayer.innerHTML = '';
+  el.videoModalMedia.classList.add('hidden');
+  el.videoModalContent.classList.remove('hidden');
+  setModalContent(previewLoadingMarkup(kind === 'repo' ? 'Fetching repository details…' : 'Fetching the full article…'));
+
+  try {
+    if (kind === 'repo') await renderRepoPreview(entry, token);
+    else await renderArticlePreview(entry, token);
+  } catch (error) {
+    if (token !== state.previewToken) return;
+    setModalContent(previewErrorMarkup(entry, error));
+  }
 }
 
 /** Tries each candidate cover in turn, then falls back to the painted placeholder. */
@@ -856,7 +1158,25 @@ function handleActionClick(event) {
     toggleBookmark(url);
   } else if (action === 'watch') {
     openVideoModal(findEntry(url));
+  } else if (action === 'preview') {
+    openContentModal(findEntry(url));
   }
+}
+
+/**
+ * Clicking anywhere on an article/repo card opens the preview; clicks on real
+ * links and buttons keep their own behaviour.
+ */
+function handleCardClick(event) {
+  if (event.target.closest('a, button')) return;
+
+  const card = event.target.closest('[data-entry]');
+  if (!card) return;
+
+  const entry = findEntry(card.getAttribute('data-entry'));
+  if (!entry || entry.category === 'Video') return;
+
+  openContentModal(entry);
 }
 
 function setFormat(format) {
@@ -910,6 +1230,8 @@ function bindEvents() {
 
   el.grid.addEventListener('click', handleActionClick);
   el.spotlight.addEventListener('click', handleActionClick);
+  el.grid.addEventListener('click', handleCardClick);
+  el.spotlight.addEventListener('click', handleCardClick);
 
   el.search.addEventListener('input', (event) => {
     state.query = event.target.value;
@@ -940,13 +1262,13 @@ function bindEvents() {
   el.savedToggle.addEventListener('click', () => setSavedOnly(!state.savedOnly));
   el.reset.addEventListener('click', resetFilters);
 
-  el.videoModalClose.addEventListener('click', closeVideoModal);
+  el.videoModalClose.addEventListener('click', closeModal);
   el.videoModalBackdrop.addEventListener('click', (event) => {
-    // Clicking the dark area around the player closes the modal.
-    if (!el.videoModalPanel.contains(event.target)) closeVideoModal();
+    // Clicking the dark area around the panel closes the modal.
+    if (!el.videoModalPanel.contains(event.target)) closeModal();
   });
   el.videoModalBookmark.addEventListener('click', () => {
-    if (state.activeVideo) toggleBookmark(state.activeVideo.url);
+    if (state.activeEntry) toggleBookmark(state.activeEntry.url);
   });
 
   document.addEventListener('keydown', (event) => {
@@ -955,14 +1277,14 @@ function bindEvents() {
       target instanceof HTMLElement &&
       (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable);
 
-    if (event.key === 'Escape' && state.activeVideo) {
+    if (event.key === 'Escape' && state.activeEntry) {
       event.preventDefault();
-      closeVideoModal();
+      closeModal();
       return;
     }
 
     // The modal owns the keyboard while it is open.
-    if (state.activeVideo) return;
+    if (state.activeEntry) return;
 
     if (event.key === '/' && !typing && !event.metaKey && !event.ctrlKey && !event.altKey) {
       event.preventDefault();

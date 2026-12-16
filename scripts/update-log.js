@@ -155,6 +155,18 @@ function isGithubUrl(value) {
   }
 }
 
+/** `owner/repo` from a github.com URL, ignoring deeper paths. */
+function githubSlugFromUrl(value) {
+  try {
+    const url = new URL(clean(value));
+    if (!/(^|\.)github\.com$/i.test(url.hostname)) return '';
+    const [owner, repo] = url.pathname.replace(/^\/+/, '').split('/');
+    return owner && repo ? `${owner}/${repo.replace(/\.git$/i, '')}` : '';
+  } catch {
+    return '';
+  }
+}
+
 /** The best automatic preview image we can infer for an entry without fetching. */
 function inferImage(entry) {
   if (clean(entry.image)) return clean(entry.image);
@@ -187,9 +199,21 @@ function inferVideoUrl(entry) {
 }
 
 /**
- * Fills in `image` and `videoUrl` for entries saved before those fields
- * existed: GitHub links get their preview card, video links get their source,
- * everything else defaults to ''.
+ * Stable upstream identifier used for in-app previews: GitHub's `owner/repo`,
+ * a YouTube video id, or the numeric DEV.to article id. DEV.to URLs only carry
+ * a slug suffix (not the id), so older articles stay '' and the front end
+ * resolves them by username/slug instead.
+ */
+function inferSourceId(entry) {
+  if (clean(entry.sourceId)) return clean(entry.sourceId);
+  if (isGithubUrl(entry.url)) return githubSlugFromUrl(entry.url);
+  return youtubeIdFromUrl(entry.url);
+}
+
+/**
+ * Fills in `image`, `videoUrl` and `sourceId` for entries saved before those
+ * fields existed: GitHub links get their preview card and slug, video links
+ * get their source, everything else defaults to ''.
  */
 function backfillMedia(entries) {
   let changed = false;
@@ -197,9 +221,10 @@ function backfillMedia(entries) {
   const next = entries.map((entry) => {
     const image = inferImage(entry);
     const videoUrl = inferVideoUrl(entry);
-    if (image !== entry.image || videoUrl !== entry.videoUrl) {
+    const sourceId = inferSourceId(entry);
+    if (image !== entry.image || videoUrl !== entry.videoUrl || sourceId !== entry.sourceId) {
       changed = true;
-      return { ...entry, image, videoUrl };
+      return { ...entry, image, videoUrl, sourceId };
     }
     return entry;
   });
@@ -286,6 +311,7 @@ async function fetchArticles(topic) {
     image: clean(article.cover_image || article.social_image || ''),
     summary: summarize(article.description, `A practical #${topic} article from the dev.to community.`),
     videoUrl: clean(article.video_source_url) || videoIndex.get(Number(article.id)) || '',
+    sourceId: article.id ? String(article.id) : '',
     article,
   }));
 
@@ -326,6 +352,7 @@ async function fetchVideos(topic) {
         url: videoUrl,
         image: thumbnail || (videoId ? `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg` : ''),
         videoUrl,
+        sourceId: videoId || '',
         summary: summarize(
           (entry.match(/<media:description>([\s\S]*?)<\/media:description>/) || [])[1],
           `A recent #${topic} video from a hand-picked developer channel.`,
@@ -351,6 +378,7 @@ async function fetchRepos(topic) {
         url: clean(repo.html_url),
         image: githubPreviewUrl(repo.full_name),
         videoUrl: '',
+        sourceId: clean(repo.full_name),
         summary: summarize(repo.description, fallback),
       };
     })
@@ -413,6 +441,7 @@ function normalizeEntry(entry) {
     url: clean(entry.url),
     image: clean(entry.image),
     videoUrl: clean(entry.videoUrl),
+    sourceId: clean(entry.sourceId),
     summary: clean(entry.summary),
   };
 }
@@ -566,6 +595,7 @@ function buildEntry({ date, time, category, topic, item }) {
     url: clean(item.url),
     image: clean(item.image),
     videoUrl: clean(item.videoUrl),
+    sourceId: clean(item.sourceId),
     summary: clean(item.summary),
   };
 }
@@ -577,7 +607,7 @@ async function main() {
   const entries = backfilled.entries;
   if (backfilled.changed) {
     writeDigest(entries);
-    console.log('Backfilled missing image/videoUrl fields in data/digest.json.');
+    console.log('Backfilled missing image/videoUrl/sourceId fields in data/digest.json.');
   }
 
   // Keep the markdown mirror in sync even when there is nothing new to add.
@@ -653,6 +683,7 @@ module.exports = {
   extractVideoFromHtml,
   githubPreviewUrl,
   inferImage,
+  inferSourceId,
   inferVideoUrl,
   isDuplicate,
   isGithubUrl,
