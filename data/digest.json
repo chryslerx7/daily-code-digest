@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-17",
+    "time": "06:20",
+    "category": "Video",
+    "topic": "node",
+    "title": "What If AI Breaks RSA-2048 Encryption? – Post-Quantum Encryption Explained",
+    "url": "https://www.youtube.com/watch?v=paUPGVfRgb4",
+    "image": "https://i1.ytimg.com/vi/paUPGVfRgb4/hqdefault.jpg",
+    "videoUrl": "https://www.youtube.com/watch?v=paUPGVfRgb4",
+    "sourceId": "paUPGVfRgb4",
+    "summary": "Would actually happen if AI cracked RSA-2048 encryption? This video examines the real-world fallout of migrating to post-quantum cryptography."
+  },
+  {
+    "date": "2026-12-17",
     "time": "04:14",
     "category": "Video",
     "topic": "nextjs",

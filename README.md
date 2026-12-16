@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [Learning Hub](https://chryslerx7.github.io/daily-code-digest/) — no API keys, no duplicates.
 
-**9 curated resources · 4 active days · up to 5 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
+**10 curated resources · 4 active days · up to 5 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -40,3 +40,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[04:14 PHT]** [Video | #nextjs]: [The Last Model Tier List of 2026 (I hope)](https://www.youtube.com/watch?v=B8VvqTBBnYE)
   > It's December so it's time for another round of "which model should you actually be using today" so lets get into it, cause Astra 6. 3 shook things up a bunch.
+
+- **[06:20 PHT]** [Video | #node]: [What If AI Breaks RSA-2048 Encryption? – Post-Quantum Encryption Explained](https://www.youtube.com/watch?v=paUPGVfRgb4)
+  > Would actually happen if AI cracked RSA-2048 encryption? This video examines the real-world fallout of migrating to post-quantum cryptography.
