@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-16",
+    "time": "11:02",
+    "category": "Repo",
+    "topic": "python",
+    "title": "jumpserver/jumpserver",
+    "url": "https://github.com/jumpserver/jumpserver",
+    "image": "https://opengraph.githubassets.com/1/jumpserver/jumpserver",
+    "videoUrl": "",
+    "sourceId": "jumpserver/jumpserver",
+    "summary": "JumpServer is an Open-source Privileged Access Management (PAM) platform with AI-powered capabilities, providing DevOps and IT teams a unified workspace to securely access SSH, RDP, Kubernetes, databases, websites, RemoteApp, VirtualApp, and more."
+  },
+  {
+    "date": "2026-12-16",
     "time": "07:53",
     "category": "Video",
     "topic": "ai",

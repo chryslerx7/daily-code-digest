@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [Learning Hub](https://chryslerx7.github.io/daily-code-digest/) — no API keys, no duplicates.
 
-**4 curated resources · 3 active days · up to 5 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
+**5 curated resources · 3 active days · up to 5 per day** · top topic: Python · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -23,3 +23,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[07:53 PHT]** [Video | #ai]: [How I use LLMs](https://www.youtube.com/watch?v=EWvNQjAaOHw)
   > Andrej Karpathy's example-driven, practical walkthrough of large language models and their growing list of related features. Aimed at a general audience, it focuses on how to actually use LLMs day to day.
+
+- **[11:02 PHT]** [Repo | #python]: [jumpserver/jumpserver](https://github.com/jumpserver/jumpserver)
+  > JumpServer is an Open-source Privileged Access Management (PAM) platform with AI-powered capabilities, providing DevOps and IT teams a unified workspace to securely access SSH, RDP, Kubernetes, databases, websites, RemoteApp, VirtualApp, and more.
