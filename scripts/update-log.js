@@ -129,6 +129,57 @@ function summarize(text, fallback = '') {
   return summary;
 }
 
+/**
+ * GitHub's automatic OpenGraph preview card for a repository. Accepts either a
+ * `owner/repo` slug or a full github.com URL.
+ *
+ * Note: `githubassets.com` is not a resolvable host — GitHub serves these
+ * previews from `opengraph.githubassets.com`, and the leading `1` is a cache
+ * key that keeps the generated card stable.
+ */
+function githubPreviewUrl(repository) {
+  const raw = clean(repository)
+    .replace(/^https?:\/\/(www\.)?github\.com\//i, '')
+    .replace(/\.git$/i, '')
+    .replace(/\/+$/, '');
+  const [owner, repo] = raw.split('/');
+  if (!owner || !repo) return '';
+  return `https://opengraph.githubassets.com/1/${owner}/${repo}`;
+}
+
+function isGithubUrl(value) {
+  try {
+    return /(^|\.)github\.com$/i.test(new URL(clean(value)).hostname);
+  } catch {
+    return false;
+  }
+}
+
+/** The best automatic preview image we can infer for an entry without fetching. */
+function inferImage(entry) {
+  if (clean(entry.image)) return clean(entry.image);
+  return isGithubUrl(entry.url) ? githubPreviewUrl(entry.url) : '';
+}
+
+/**
+ * Fills in the `image` field for entries saved before thumbnails existed:
+ * GitHub links get their generated preview card, everything else gets ''.
+ */
+function backfillImages(entries) {
+  let changed = false;
+
+  const next = entries.map((entry) => {
+    const image = inferImage(entry);
+    if (image !== entry.image) {
+      changed = true;
+      return { ...entry, image };
+    }
+    return entry;
+  });
+
+  return { entries: next, changed };
+}
+
 async function fetchArticles(topic) {
   const url = `https://dev.to/api/articles?tag=${encodeURIComponent(topic)}&top=7&per_page=20`;
   const data = await (await get(url, { Accept: 'application/json' })).json();
@@ -138,6 +189,7 @@ async function fetchArticles(topic) {
     .map((article) => ({
       title: clean(article.title),
       url: clean(article.url || article.canonical_url),
+      image: clean(article.cover_image || article.social_image || ''),
       summary: summarize(article.description, `A practical #${topic} article from the dev.to community.`),
     }))
     .filter((item) => item.title && item.url);
@@ -151,14 +203,21 @@ async function fetchVideos(topic) {
   const xml = await (await get(url, { Accept: 'application/xml' })).text();
 
   return [...xml.matchAll(/<entry>([\s\S]*?)<\/entry>/g)]
-    .map(([, entry]) => ({
-      title: decodeEntities((entry.match(/<title>([\s\S]*?)<\/title>/) || [])[1]),
-      url: clean((entry.match(/<link rel="alternate" href="([^"]+)"/) || [])[1]),
-      summary: summarize(
-        (entry.match(/<media:description>([\s\S]*?)<\/media:description>/) || [])[1],
-        `A recent #${topic} video from a hand-picked developer channel.`,
-      ),
-    }))
+    .map(([, entry]) => {
+      const videoUrl = clean((entry.match(/<link rel="alternate" href="([^"]+)"/) || [])[1]);
+      const thumbnail = clean((entry.match(/<media:thumbnail url="([^"]+)"/) || [])[1]);
+      const videoId = (/[?&]v=([\w-]+)/.exec(videoUrl) || [])[1];
+
+      return {
+        title: decodeEntities((entry.match(/<title>([\s\S]*?)<\/title>/) || [])[1]),
+        url: videoUrl,
+        image: thumbnail || (videoId ? `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg` : ''),
+        summary: summarize(
+          (entry.match(/<media:description>([\s\S]*?)<\/media:description>/) || [])[1],
+          `A recent #${topic} video from a hand-picked developer channel.`,
+        ),
+      };
+    })
     .filter((item) => item.title && /^https:\/\/www\.youtube\.com\/watch\?v=/.test(item.url));
 }
 
@@ -176,6 +235,7 @@ async function fetchRepos(topic) {
       return {
         title: clean(repo.full_name),
         url: clean(repo.html_url),
+        image: githubPreviewUrl(repo.full_name),
         summary: summarize(repo.description, fallback),
       };
     })
@@ -236,6 +296,7 @@ function normalizeEntry(entry) {
     topic: clean(entry.topic).toLowerCase(),
     title: clean(entry.title),
     url: clean(entry.url),
+    image: clean(entry.image),
     summary: clean(entry.summary),
   };
 }
@@ -387,13 +448,20 @@ function buildEntry({ date, time, category, topic, item }) {
     topic,
     title: clean(item.title),
     url: clean(item.url),
+    image: clean(item.image),
     summary: clean(item.summary),
   };
 }
 
 async function main() {
   const { date, time } = manilaNow();
-  const entries = readDigest();
+  const backfilled = backfillImages(readDigest());
+
+  const entries = backfilled.entries;
+  if (backfilled.changed) {
+    writeDigest(entries);
+    console.log('Backfilled missing image fields in data/digest.json.');
+  }
 
   // Keep the markdown mirror in sync even when there is nothing new to add.
   if (syncReadme(entries)) console.log('Regenerated README.md from data/digest.json.');
@@ -464,7 +532,11 @@ if (require.main === module) {
 module.exports = {
   MAX_ENTRIES_PER_DAY,
   TOPICS,
+  backfillImages,
+  githubPreviewUrl,
+  inferImage,
   isDuplicate,
+  isGithubUrl,
   manilaNow,
   normalizeUrl,
   parseLegacyReadme,

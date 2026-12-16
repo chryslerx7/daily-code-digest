@@ -19,38 +19,44 @@ const TOPIC_META = {
     label: 'AI',
     badge: 'border-violet-500/30 bg-violet-500/10 text-violet-300',
     dot: 'bg-violet-400',
+    gradient: 'bg-gradient-to-br from-violet-500/30 via-zinc-900 to-zinc-950',
   },
   typescript: {
     label: 'TypeScript',
     badge: 'border-sky-500/30 bg-sky-500/10 text-sky-300',
     dot: 'bg-sky-400',
+    gradient: 'bg-gradient-to-br from-sky-500/30 via-zinc-900 to-zinc-950',
   },
   nextjs: {
     label: 'Next.js',
     badge: 'border-zinc-400/25 bg-zinc-400/10 text-zinc-200',
     dot: 'bg-zinc-300',
+    gradient: 'bg-gradient-to-br from-zinc-400/20 via-zinc-900 to-zinc-950',
   },
   node: {
     label: 'Node.js',
     badge: 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300',
     dot: 'bg-emerald-400',
+    gradient: 'bg-gradient-to-br from-emerald-500/25 via-zinc-900 to-zinc-950',
   },
   python: {
     label: 'Python',
     badge: 'border-amber-500/30 bg-amber-500/10 text-amber-300',
     dot: 'bg-amber-400',
+    gradient: 'bg-gradient-to-br from-amber-500/25 via-zinc-900 to-zinc-950',
   },
   devops: {
     label: 'DevOps',
     badge: 'border-rose-500/30 bg-rose-500/10 text-rose-300',
     dot: 'bg-rose-400',
+    gradient: 'bg-gradient-to-br from-rose-500/25 via-zinc-900 to-zinc-950',
   },
 };
 
 const FORMAT_META = {
   Article: { icon: 'file-text', label: 'Article' },
   Video: { icon: 'play', label: 'Video' },
-  Repo: { icon: 'github', label: 'Repo' },
+  Repo: { icon: 'git-branch', label: 'Repo' },
 };
 
 const state = {
@@ -112,6 +118,7 @@ function topicMeta(topic) {
       label: topic ? topic.charAt(0).toUpperCase() + topic.slice(1) : 'General',
       badge: 'border-zinc-500/30 bg-zinc-500/10 text-zinc-300',
       dot: 'bg-zinc-400',
+      gradient: 'bg-gradient-to-br from-zinc-500/20 via-zinc-900 to-zinc-950',
     }
   );
 }
@@ -212,6 +219,7 @@ function normalizeEntries(rawEntries) {
         topic: clean(entry.topic).toLowerCase(),
         title: clean(entry.title),
         url: clean(entry.url),
+        image: clean(entry.image),
         summary: clean(entry.summary),
       };
     })
@@ -288,6 +296,107 @@ function renderStats() {
     .join('');
 }
 
+/* -------------------------------------------------------------------------- */
+/* Cover art                                                                  */
+/* -------------------------------------------------------------------------- */
+
+/** `owner/repo` for a github.com URL, or '' for anything else. */
+function githubSlug(url) {
+  try {
+    const parsed = new URL(clean(url));
+    if (!/(^|\.)github\.com$/i.test(parsed.hostname)) return '';
+    const [owner, repo] = parsed.pathname.replace(/^\/+/, '').split('/');
+    return owner && repo ? `${owner}/${repo.replace(/\.git$/i, '')}` : '';
+  } catch {
+    return '';
+  }
+}
+
+/**
+ * GitHub's generated OpenGraph preview card. `githubassets.com` does not
+ * resolve, so the working endpoint is opengraph.githubassets.com.
+ */
+function githubPreview(url) {
+  const slug = githubSlug(url);
+  return slug ? `https://opengraph.githubassets.com/1/${slug}` : '';
+}
+
+function youtubeId(url) {
+  try {
+    const parsed = new URL(clean(url));
+    if (/(^|\.)youtube\.com$/i.test(parsed.hostname)) return parsed.searchParams.get('v') || '';
+    if (/(^|\.)youtu\.be$/i.test(parsed.hostname)) return parsed.pathname.replace(/^\/+/, '');
+  } catch {
+    /* Not a URL we can parse: no thumbnail. */
+  }
+  return '';
+}
+
+/** Ordered list of candidate images, tried in turn so a dead link never shows. */
+function imageSources(entry) {
+  const sources = [];
+  if (entry.image) sources.push(entry.image);
+
+  const preview = githubPreview(entry.url);
+  if (preview) sources.push(preview);
+
+  const videoId = youtubeId(entry.url);
+  if (videoId) {
+    sources.push(`https://i.ytimg.com/vi/${videoId}/maxresdefault.jpg`);
+    sources.push(`https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`);
+  }
+
+  return [...new Set(sources)];
+}
+
+/**
+ * 16:9 media header: cover image over a stylised gradient placeholder. The
+ * placeholder is always painted underneath, so a failed image simply reveals it
+ * instead of a broken-image icon.
+ */
+function mediaBlock(entry, { priority = false, large = false, frameClass = '' } = {}) {
+  const topic = topicMeta(entry.topic);
+  const format = formatMeta(entry.category);
+  const sources = imageSources(entry);
+  const cover = sources[0] || '';
+  const isVideo = entry.category === 'Video';
+  const playSize = large ? 'h-14 w-14' : 'h-12 w-12';
+  const playIcon = large ? 'h-6 w-6' : 'h-5 w-5';
+
+  return `
+    <div class="relative aspect-video w-full overflow-hidden bg-zinc-950 ${topic.gradient} ${frameClass}">
+      <div class="absolute inset-0 flex flex-col items-center justify-center gap-2">
+        <span class="grid ${large ? 'h-12 w-12' : 'h-11 w-11'} place-items-center rounded-xl border ${topic.badge} bg-black/25 backdrop-blur-sm">
+          <i data-lucide="${format.icon}" class="${large ? 'h-5 w-5' : 'h-4 w-4'}"></i>
+        </span>
+        <span class="inline-flex items-center gap-1.5 rounded-full border ${topic.badge} bg-black/30 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.1em]">
+          <span class="h-1.5 w-1.5 rounded-full ${topic.dot}"></span>#${escapeHtml(topic.label)}
+        </span>
+      </div>
+
+      ${
+        cover
+          ? `<img src="${escapeHtml(cover)}" alt="${escapeHtml(entry.title)}"
+              data-sources="${escapeHtml(JSON.stringify(sources))}" data-source-index="0"
+              loading="${priority ? 'eager' : 'lazy'}" decoding="async" fetchpriority="${priority ? 'high' : 'auto'}"
+              class="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-105" />`
+          : ''
+      }
+
+      <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-zinc-950/70 via-zinc-950/5 to-transparent"></div>
+
+      ${
+        isVideo
+          ? `<div class="pointer-events-none absolute inset-0 grid place-items-center">
+              <span class="grid ${playSize} place-items-center rounded-full border border-white/40 bg-black/60 text-white shadow-xl shadow-black/60 backdrop-blur-sm transition duration-300 group-hover:scale-110 group-hover:bg-black/75">
+                <i data-lucide="play" class="${playIcon} ml-0.5 fill-current"></i>
+              </span>
+            </div>`
+          : ''
+      }
+    </div>`;
+}
+
 function badges(entry) {
   const topic = topicMeta(entry.topic);
   const format = formatMeta(entry.category);
@@ -341,30 +450,41 @@ function renderSpotlight() {
 
   const query = state.query;
   el.spotlight.innerHTML = `
-    <article class="group relative overflow-hidden rounded-2xl border border-zinc-800/80 bg-gradient-to-br from-indigo-500/[0.10] via-zinc-900/50 to-cyan-500/[0.06] p-5 shadow-[0_30px_80px_-50px_rgba(99,102,241,0.8)] sm:p-6">
-      <div class="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full bg-indigo-500/20 blur-3xl"></div>
-      <div class="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-indigo-400/40 to-transparent"></div>
-      <div class="relative flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
-        <div class="min-w-0">
+    <article class="group relative overflow-hidden rounded-2xl border border-zinc-800/80 bg-gradient-to-br from-indigo-500/[0.10] via-zinc-900/50 to-cyan-500/[0.06] shadow-[0_30px_80px_-50px_rgba(99,102,241,0.8)]">
+      <div class="pointer-events-none absolute -right-24 -top-28 h-72 w-72 rounded-full bg-indigo-500/20 blur-3xl"></div>
+      <div class="pointer-events-none absolute inset-x-0 top-0 z-10 h-px bg-gradient-to-r from-transparent via-indigo-400/40 to-transparent"></div>
+
+      <div class="relative flex flex-col md:flex-row">
+        ${mediaBlock(entry, {
+          priority: true,
+          large: true,
+          frameClass:
+            'border-b border-zinc-800/70 md:aspect-auto md:min-h-[260px] md:w-[42%] md:shrink-0 md:self-stretch md:border-b-0 md:border-r',
+        })}
+
+        <div class="flex min-w-0 flex-1 flex-col justify-center p-5 sm:p-6">
           <div class="flex flex-wrap items-center gap-2">
             <span class="inline-flex items-center gap-1.5 rounded-full border border-indigo-400/30 bg-indigo-400/10 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.16em] text-indigo-300">
               <i data-lucide="flame" class="h-3 w-3"></i> Latest spotlight
             </span>
             ${badges(entry)}
-            <span class="font-mono text-[10.5px] text-zinc-500">${escapeHtml(formatDate(entry.date))} · ${escapeHtml(entry.time || '—')} PHT</span>
           </div>
-          <h2 class="mt-3 max-w-3xl text-lg font-bold leading-snug text-white sm:text-2xl">
+
+          <h2 class="mt-3 max-w-2xl text-lg font-bold leading-snug text-white sm:text-2xl">
             <a href="${escapeHtml(entry.url)}" target="_blank" rel="noopener noreferrer"
               class="transition hover:text-indigo-200 focus:outline-none focus-visible:underline">${highlight(entry.title, query)}</a>
           </h2>
-          ${entry.summary ? `<p class="mt-2 max-w-3xl text-[13px] leading-relaxed text-zinc-400 sm:text-sm">${highlight(entry.summary, query)}</p>` : ''}
-        </div>
-        <div class="flex shrink-0 items-center gap-2">
-          ${bookmarkButton(entry, 'lg')}
-          <a href="${escapeHtml(entry.url)}" target="_blank" rel="noopener noreferrer"
-            class="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2 text-xs font-bold text-zinc-900 transition hover:bg-indigo-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400/70">
-            Open resource<i data-lucide="arrow-up-right" class="h-4 w-4"></i>
-          </a>
+
+          ${entry.summary ? `<p class="mt-2 max-w-2xl text-[13px] leading-relaxed text-zinc-400 sm:text-sm">${highlight(entry.summary, query)}</p>` : ''}
+
+          <div class="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2">
+            ${bookmarkButton(entry, 'lg')}
+            <a href="${escapeHtml(entry.url)}" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2 text-xs font-bold text-zinc-900 transition hover:bg-indigo-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400/70">
+              Open resource<i data-lucide="arrow-up-right" class="h-4 w-4"></i>
+            </a>
+            <span class="font-mono text-[10.5px] text-zinc-500">${escapeHtml(formatDate(entry.date))} · ${escapeHtml(entry.time || '—')} PHT</span>
+          </div>
         </div>
       </div>
     </article>`;
@@ -410,28 +530,32 @@ function renderGrid() {
   el.grid.innerHTML = filtered
     .map(
       (entry) => `
-      <article class="group relative flex flex-col rounded-2xl border border-zinc-800/80 bg-zinc-900/40 p-5 transition duration-300 hover:-translate-y-0.5 hover:border-zinc-700 hover:bg-zinc-900/70 hover:shadow-[0_24px_50px_-30px_rgba(99,102,241,0.55)]">
-        <div class="flex items-start justify-between gap-2">
-          <div class="flex flex-wrap items-center gap-1.5 pr-1">${badges(entry)}</div>
-          ${bookmarkButton(entry)}
-        </div>
+      <article class="group relative flex flex-col overflow-hidden rounded-2xl border border-zinc-800/80 bg-zinc-900/40 transition duration-300 hover:-translate-y-0.5 hover:border-zinc-700 hover:bg-zinc-900/70 hover:shadow-[0_24px_50px_-30px_rgba(99,102,241,0.55)]">
+        ${mediaBlock(entry)}
 
-        <h3 class="mt-3 line-clamp-2 text-[14.5px] font-semibold leading-snug text-zinc-100">
-          <a href="${escapeHtml(entry.url)}" target="_blank" rel="noopener noreferrer"
-            class="transition group-hover:text-white focus:outline-none focus-visible:underline">${highlight(entry.title, state.query)}</a>
-        </h3>
+        <div class="flex flex-1 flex-col p-5">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-1.5 pr-1">${badges(entry)}</div>
+            ${bookmarkButton(entry)}
+          </div>
 
-        <p class="mt-2 line-clamp-2 min-h-[2.6rem] text-[12.5px] leading-relaxed text-zinc-400">
-          ${highlight(entry.summary || 'A hand-picked resource from the daily digest.', state.query)}
-        </p>
+          <h3 class="mt-3 line-clamp-2 text-[14.5px] font-semibold leading-snug text-zinc-100">
+            <a href="${escapeHtml(entry.url)}" target="_blank" rel="noopener noreferrer"
+              class="transition group-hover:text-white focus:outline-none focus-visible:underline">${highlight(entry.title, state.query)}</a>
+          </h3>
 
-        <div class="mt-auto flex items-center justify-between gap-2 border-t border-zinc-800/60 pt-3.5">
-          <span class="inline-flex items-center gap-1.5 font-mono text-[10.5px] text-zinc-500">
-            <i data-lucide="calendar-clock" class="h-3.5 w-3.5"></i>${escapeHtml(formatDate(entry.date, { withYear: false }))} · ${escapeHtml(entry.time || '—')} PHT
-          </span>
-          <div class="flex items-center gap-1.5">
-            ${copyButton(entry)}
-            ${openLink(entry)}
+          <p class="mt-2 line-clamp-2 min-h-[2.6rem] text-[12.5px] leading-relaxed text-zinc-400">
+            ${highlight(entry.summary || 'A hand-picked resource from the daily digest.', state.query)}
+          </p>
+
+          <div class="mt-auto flex items-center justify-between gap-2 border-t border-zinc-800/60 pt-3.5">
+            <span class="inline-flex items-center gap-1.5 font-mono text-[10.5px] text-zinc-500">
+              <i data-lucide="calendar-clock" class="h-3.5 w-3.5"></i>${escapeHtml(formatDate(entry.date, { withYear: false }))} · ${escapeHtml(entry.time || '—')} PHT
+            </span>
+            <div class="flex items-center gap-1.5">
+              ${copyButton(entry)}
+              ${openLink(entry)}
+            </div>
           </div>
         </div>
       </article>`,
@@ -517,6 +641,34 @@ function toggleBookmark(url) {
   refreshIcons();
 }
 
+/** Tries each candidate cover in turn, then falls back to the painted placeholder. */
+function handleImageError(event) {
+  const img = event.target;
+  if (!(img instanceof HTMLImageElement)) return;
+
+  const raw = img.getAttribute('data-sources');
+  if (!raw) return;
+
+  let sources;
+  try {
+    sources = JSON.parse(raw);
+  } catch {
+    return;
+  }
+
+  if (!Array.isArray(sources) || sources.length === 0) return;
+
+  const nextIndex = Number(img.dataset.sourceIndex || '0') + 1;
+  if (nextIndex < sources.length) {
+    img.dataset.sourceIndex = String(nextIndex);
+    img.src = sources[nextIndex];
+    return;
+  }
+
+  // Every candidate failed: reveal the gradient placeholder underneath.
+  img.style.display = 'none';
+}
+
 function handleActionClick(event) {
   const trigger = event.target.closest('[data-action]');
   if (!trigger) return;
@@ -578,6 +730,8 @@ function resetFilters() {
 }
 
 function bindEvents() {
+  window.addEventListener('error', handleImageError, true);
+
   el.grid.addEventListener('click', handleActionClick);
   el.spotlight.addEventListener('click', handleActionClick);
 
