@@ -1,11 +1,17 @@
 # Daily Dev Digest
 
-Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks one fresh article, video, or repository from keyless public sources and appends it to the log below — no API keys, no duplicates.
+Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [Learning Hub](https://chryslerx7.github.io/daily-code-digest/) — no API keys, no duplicates.
+
+**2 curated resources · 2 active days · up to 5 per day** · top topic: Node.js · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
 ### 2026-12-14
+
 - **[18:50 PHT]** [Article | #node]: [Switching a Node script to ES modules cost more than I expected](https://dev.to/alexgeorgiev17/switching-a-node-script-to-es-modules-cost-more-than-i-expected-358c)
+  > Converting a small Node app from CommonJS to ES modules raised startup time from roughly 32ms to 52ms and added 4.4MB of resident memory. The author walks through the four places the migration genuinely broke something.
 
 ### 2026-12-15
-- **[05:43 PHT]** [Repo | #python]: [vacanza/holidays — Open World Holidays Framework](https://github.com/vacanza/holidays)
+
+- **[05:43 PHT]** [Repo | #python]: [vacanza/holidays](https://github.com/vacanza/holidays)
+  > A Python library that generates public holiday calendars for more than 200 countries and regions. A dependable building block for scheduling, payroll and localization logic.

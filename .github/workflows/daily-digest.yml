@@ -33,13 +33,13 @@ jobs:
       - name: Append today's digest entry
         run: node scripts/update-log.js
 
-      - name: Commit and push README
+      - name: Commit and push digest data and README
         run: |
           git config user.name "Jhed Sarmiento"
           git config user.email "chryslrosrmnt@gmail.com"
-          git add README.md
+          git add data/digest.json README.md
           if git diff --cached --quiet; then
-            echo "README.md unchanged; nothing to commit."
+            echo "data/digest.json and README.md unchanged; nothing to commit."
             exit 0
           fi
           git commit -m "chore(digest): add $(TZ='Asia/Manila' date +%F) entry"

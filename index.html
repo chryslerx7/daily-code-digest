@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Daily Dev Digest — A daily-curated developer learning hub</title>
+    <meta
+      name="description"
+      content="A high-signal learning hub for AI, TypeScript, Next.js, Node.js, Python and DevOps. Fresh articles, videos and repositories curated every day, synced straight to the open web."
+    />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#09090b" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236366f1'/%3E%3Cpath d='M10 20l4-8 4 8M11.5 17h5M22 12v8' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E"
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+              mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+            },
+            keyframes: {
+              'fade-up': {
+                '0%': { opacity: '0', transform: 'translateY(10px)' },
+                '100%': { opacity: '1', transform: 'none' },
+              },
+              'pulse-ring': {
+                '0%': { transform: 'scale(0.85)', opacity: '0.7' },
+                '100%': { transform: 'scale(2.4)', opacity: '0' },
+              },
+              'toast-in': {
+                '0%': { opacity: '0', transform: 'translateY(12px) scale(0.98)' },
+                '100%': { opacity: '1', transform: 'none' },
+              },
+            },
+            animation: {
+              'fade-up': 'fade-up 0.55s cubic-bezier(0.16, 1, 0.3, 1) both',
+              'pulse-ring': 'pulse-ring 2.4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+              'toast-in': 'toast-in 0.25s cubic-bezier(0.16, 1, 0.3, 1) both',
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      ::selection {
+        background: rgba(99, 102, 241, 0.35);
+        color: #fff;
+      }
+
+      html {
+        background-color: #09090b;
+      }
+
+      /* Subtle custom scrollbar so the dark canvas stays uninterrupted. */
+      * {
+        scrollbar-width: thin;
+        scrollbar-color: #3f3f46 transparent;
+      }
+      *::-webkit-scrollbar {
+        height: 8px;
+        width: 8px;
+      }
+      *::-webkit-scrollbar-thumb {
+        background: #3f3f46;
+        border-radius: 9999px;
+      }
+      *::-webkit-scrollbar-track {
+        background: transparent;
+      }
+
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+
+  <body class="min-h-screen bg-[#09090b] font-sans text-zinc-100 antialiased">
+    <!-- Ambient background: radial indigo/cyan glow over a faint hairline grid. -->
+    <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden="true">
+      <div
+        class="absolute -top-56 left-1/2 h-[620px] w-[1100px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(99,102,241,0.24),transparent)] blur-2xl"
+      ></div>
+      <div
+        class="absolute -top-32 right-[-14%] h-[460px] w-[560px] rounded-full bg-[radial-gradient(closest-side,rgba(34,211,238,0.16),transparent)] blur-2xl"
+      ></div>
+      <div
+        class="absolute inset-0 bg-[linear-gradient(to_right,rgba(63,63,70,0.16)_1px,transparent_1px),linear-gradient(to_bottom,rgba(63,63,70,0.16)_1px,transparent_1px)] bg-[size:64px_64px] [mask-image:radial-gradient(ellipse_at_top,black,transparent_72%)]"
+      ></div>
+    </div>
+
+    <!-- ============================== HEADER ============================== -->
+    <header
+      class="sticky top-0 z-40 border-b border-zinc-800/80 bg-[#09090b]/70 backdrop-blur-md supports-[backdrop-filter]:bg-[#09090b]/55"
+    >
+      <div class="mx-auto flex h-16 w-full max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+        <a href="./" class="group flex items-center gap-3 rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400/70">
+          <span
+            class="relative grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-indigo-500 via-indigo-500 to-cyan-400 shadow-lg shadow-indigo-500/25 ring-1 ring-white/10"
+          >
+            <i data-lucide="terminal-square" class="h-5 w-5 text-white"></i>
+          </span>
+          <span class="flex flex-col leading-tight">
+            <span class="text-[15px] font-bold tracking-tight text-white">Daily Dev Digest</span>
+            <span class="font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-500">Learning Hub</span>
+          </span>
+        </a>
+
+        <div class="flex items-center gap-2 sm:gap-3">
+          <span
+            class="hidden items-center gap-2 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-3 py-1.5 text-[11px] font-semibold text-emerald-300 sm:inline-flex"
+            title="A GitHub Actions job curates new resources every day"
+          >
+            <span class="relative flex h-1.5 w-1.5">
+              <span class="absolute inline-flex h-full w-full animate-pulse-ring rounded-full bg-emerald-400"></span>
+              <span class="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+            </span>
+            Auto-Synced Daily
+          </span>
+
+          <a
+            href="https://github.com/chryslerx7/daily-code-digest"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 rounded-xl border border-zinc-800 bg-zinc-900/60 px-3 py-2 text-xs font-semibold text-zinc-300 transition hover:border-zinc-700 hover:bg-zinc-800/70 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400/70"
+            aria-label="View the daily-code-digest repository on GitHub"
+          >
+            <i data-lucide="github" class="h-4 w-4"></i>
+            <span class="hidden sm:inline">Source</span>
+            <i data-lucide="arrow-up-right" class="h-3.5 w-3.5 text-zinc-500"></i>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="mx-auto w-full max-w-7xl px-4 pb-24 sm:px-6 lg:px-8">
+      <!-- =============================== HERO =============================== -->
+      <section class="animate-fade-up pt-12 sm:pt-16">
+        <div
+          class="inline-flex items-center gap-2 rounded-full border border-zinc-800/80 bg-zinc-900/50 px-3 py-1 text-[11px] font-medium text-zinc-400"
+        >
+          <i data-lucide="sparkles" class="h-3.5 w-3.5 text-indigo-400"></i>
+          Hand-reviewed signal · zero API keys · no duplicates
+        </div>
+
+        <h1 class="mt-5 max-w-3xl text-4xl font-extrabold leading-[1.08] tracking-tight text-white sm:text-5xl">
+          Sharper learning,
+          <span class="bg-gradient-to-r from-indigo-300 via-indigo-400 to-cyan-300 bg-clip-text text-transparent">
+            curated every single day.
+          </span>
+        </h1>
+
+        <p class="mt-4 max-w-2xl text-[15px] leading-relaxed text-zinc-400">
+          A living archive of the articles, videos, and repositories worth your time across AI,
+          TypeScript, Next.js, Node.js, Python, and DevOps. Bookmark what matters — your saved list
+          lives in this browser.
+        </p>
+      </section>
+
+      <!-- ============================ BENTO STATS ============================ -->
+      <section
+        id="stats"
+        aria-label="Digest statistics"
+        class="mt-8 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4"
+      >
+        <div class="rounded-2xl border border-zinc-800/80 bg-zinc-900/40 p-4 sm:p-5">
+          <div class="flex items-center gap-2">
+            <div class="h-8 w-8 rounded-lg bg-zinc-800"></div>
+            <div class="h-3 w-20 rounded bg-zinc-800"></div>
+          </div>
+          <div class="mt-4 h-7 w-16 rounded bg-zinc-800"></div>
+          <div class="mt-2 h-3 w-24 rounded bg-zinc-800/70"></div>
+        </div>
+        <div class="rounded-2xl border border-zinc-800/80 bg-zinc-900/40 p-4 sm:p-5">
+          <div class="flex items-center gap-2">
+            <div class="h-8 w-8 rounded-lg bg-zinc-800"></div>
+            <div class="h-3 w-20 rounded bg-zinc-800"></div>
+          </div>
+          <div class="mt-4 h-7 w-16 rounded bg-zinc-800"></div>
+          <div class="mt-2 h-3 w-24 rounded bg-zinc-800/70"></div>
+        </div>
+        <div class="rounded-2xl border border-zinc-800/80 bg-zinc-900/40 p-4 sm:p-5">
+          <div class="flex items-center gap-2">
+            <div class="h-8 w-8 rounded-lg bg-zinc-800"></div>
+            <div class="h-3 w-20 rounded bg-zinc-800"></div>
+          </div>
+          <div class="mt-4 h-7 w-16 rounded bg-zinc-800"></div>
+          <div class="mt-2 h-3 w-24 rounded bg-zinc-800/70"></div>
+        </div>
+        <div class="rounded-2xl border border-zinc-800/80 bg-zinc-900/40 p-4 sm:p-5">
+          <div class="flex items-center gap-2">
+            <div class="h-8 w-8 rounded-lg bg-zinc-800"></div>
+            <div class="h-3 w-20 rounded bg-zinc-800"></div>
+          </div>
+          <div class="mt-4 h-7 w-16 rounded bg-zinc-800"></div>
+          <div class="mt-2 h-3 w-24 rounded bg-zinc-800/70"></div>
+        </div>
+      </section>
+
+      <!-- ============================= SPOTLIGHT ============================= -->
+      <section id="spotlight" aria-label="Latest spotlight" class="mt-4">
+        <div class="h-40 animate-pulse rounded-2xl border border-zinc-800/80 bg-zinc-900/40"></div>
+      </section>
+
+      <!-- ============================== TOOLBAR ============================== -->
+      <section
+        aria-label="Search and filters"
+        class="sticky top-16 z-30 mt-8 rounded-2xl border border-zinc-800/80 bg-[#09090b]/85 p-3 shadow-lg shadow-black/20 backdrop-blur-md sm:p-4"
+      >
+        <div class="flex flex-col gap-3 lg:flex-row lg:items-center">
+          <div class="relative flex-1">
+            <i
+              data-lucide="search"
+              class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500"
+            ></i>
+            <input
+              id="searchInput"
+              type="search"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="Search titles, summaries, topics…"
+              aria-label="Search curated resources"
+              class="h-11 w-full rounded-xl border border-zinc-800 bg-zinc-900/60 pl-10 pr-16 text-sm text-zinc-100 placeholder:text-zinc-500 transition focus:border-indigo-500/60 focus:bg-zinc-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 [&::-webkit-search-cancel-button]:hidden"
+            />
+            <button
+              id="clearSearch"
+              type="button"
+              class="absolute right-12 top-1/2 hidden h-6 w-6 -translate-y-1/2 place-items-center rounded-md text-zinc-500 transition hover:bg-zinc-800 hover:text-zinc-200"
+              aria-label="Clear search"
+            >
+              <i data-lucide="x" class="h-3.5 w-3.5"></i>
+            </button>
+            <kbd
+              class="pointer-events-none absolute right-3 top-1/2 hidden -translate-y-1/2 rounded-md border border-zinc-700/70 bg-zinc-800/80 px-1.5 py-0.5 font-mono text-[10px] text-zinc-400 sm:block"
+              >/</kbd
+            >
+          </div>
+
+          <div class="flex items-center gap-2">
+            <div
+              class="flex rounded-xl border border-zinc-800 bg-zinc-900/60 p-1"
+              role="tablist"
+              aria-label="Filter by format"
+            >
+              <button
+                type="button"
+                role="tab"
+                data-format="All"
+                aria-selected="true"
+                class="rounded-lg px-3 py-1.5 text-xs font-semibold text-zinc-300 transition hover:text-white aria-selected:bg-zinc-800 aria-selected:text-white"
+                >All</button
+              >
+              <button
+                type="button"
+                role="tab"
+                data-format="Article"
+                aria-selected="false"
+                class="rounded-lg px-3 py-1.5 text-xs font-semibold text-zinc-400 transition hover:text-white aria-selected:bg-zinc-800 aria-selected:text-white"
+                >Article</button
+              >
+              <button
+                type="button"
+                role="tab"
+                data-format="Video"
+                aria-selected="false"
+                class="rounded-lg px-3 py-1.5 text-xs font-semibold text-zinc-400 transition hover:text-white aria-selected:bg-zinc-800 aria-selected:text-white"
+                >Video</button
+              >
+              <button
+                type="button"
+                role="tab"
+                data-format="Repo"
+                aria-selected="false"
+                class="rounded-lg px-3 py-1.5 text-xs font-semibold text-zinc-400 transition hover:text-white aria-selected:bg-zinc-800 aria-selected:text-white"
+                >Repo</button
+              >
+            </div>
+
+            <button
+              id="savedToggle"
+              type="button"
+              aria-pressed="false"
+              class="inline-flex h-[42px] items-center gap-2 rounded-xl border border-zinc-800 bg-zinc-900/60 px-3.5 text-xs font-semibold text-zinc-300 transition hover:border-amber-400/40 hover:text-amber-200 aria-pressed:border-amber-400/50 aria-pressed:bg-amber-400/10 aria-pressed:text-amber-200"
+            >
+              <i data-lucide="star" class="h-4 w-4"></i>
+              <span>Saved</span>
+              <span
+                id="savedCount"
+                class="rounded-md bg-zinc-800 px-1.5 py-0.5 font-mono text-[10px] text-zinc-300"
+                >0</span
+              >
+            </button>
+          </div>
+        </div>
+
+        <div class="mt-3 flex items-center gap-2 overflow-x-auto pb-0.5 no-scrollbar" id="topicPills" role="group" aria-label="Filter by topic">
+          <!-- Topic pills are rendered by app.js so counts stay in sync with the data. -->
+        </div>
+      </section>
+
+      <!-- ============================== ARCHIVE ============================== -->
+      <section aria-label="Curated resources" class="mt-8">
+        <div class="flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <h2 class="text-lg font-bold tracking-tight text-white">The archive</h2>
+            <p id="resultSummary" class="mt-1 text-xs text-zinc-500">Loading the latest digest…</p>
+          </div>
+          <div class="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-zinc-600">
+            <i data-lucide="database" class="h-3.5 w-3.5"></i>
+            data/digest.json
+          </div>
+        </div>
+
+        <div id="grid" class="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3" aria-live="polite">
+          <!-- Card skeletons, replaced by app.js once the data resolves. -->
+          <div class="rounded-2xl border border-zinc-800/80 bg-zinc-900/40 p-5">
+            <div class="flex items-center gap-2">
+              <div class="h-5 w-16 animate-pulse rounded-full bg-zinc-800"></div>
+              <div class="h-5 w-14 animate-pulse rounded-full bg-zinc-800"></div>
+            </div>
+            <div class="mt-4 h-4 w-11/12 animate-pulse rounded bg-zinc-800"></div>
+            <div class="mt-2 h-4 w-3/5 animate-pulse rounded bg-zinc-800/70"></div>
+            <div class="mt-4 h-3 w-full animate-pulse rounded bg-zinc-800/50"></div>
+            <div class="mt-2 h-3 w-4/5 animate-pulse rounded bg-zinc-800/50"></div>
+            <div class="mt-6 flex items-center justify-between border-t border-zinc-800/60 pt-4">
+              <div class="h-3 w-24 animate-pulse rounded bg-zinc-800"></div>
+              <div class="h-7 w-20 animate-pulse rounded-lg bg-zinc-800"></div>
+            </div>
+          </div>
+          <div class="rounded-2xl border border-zinc-800/80 bg-zinc-900/40 p-5">
+            <div class="flex items-center gap-2">
+              <div class="h-5 w-16 animate-pulse rounded-full bg-zinc-800"></div>
+              <div class="h-5 w-14 animate-pulse rounded-full bg-zinc-800"></div>
+            </div>
+            <div class="mt-4 h-4 w-11/12 animate-pulse rounded bg-zinc-800"></div>
+            <div class="mt-2 h-4 w-3/5 animate-pulse rounded bg-zinc-800/70"></div>
+            <div class="mt-4 h-3 w-full animate-pulse rounded bg-zinc-800/50"></div>
+            <div class="mt-2 h-3 w-4/5 animate-pulse rounded bg-zinc-800/50"></div>
+            <div class="mt-6 flex items-center justify-between border-t border-zinc-800/60 pt-4">
+              <div class="h-3 w-24 animate-pulse rounded bg-zinc-800"></div>
+              <div class="h-7 w-20 animate-pulse rounded-lg bg-zinc-800"></div>
+            </div>
+          </div>
+          <div class="rounded-2xl border border-zinc-800/80 bg-zinc-900/40 p-5">
+            <div class="flex items-center gap-2">
+              <div class="h-5 w-16 animate-pulse rounded-full bg-zinc-800"></div>
+              <div class="h-5 w-14 animate-pulse rounded-full bg-zinc-800"></div>
+            </div>
+            <div class="mt-4 h-4 w-11/12 animate-pulse rounded bg-zinc-800"></div>
+            <div class="mt-2 h-4 w-3/5 animate-pulse rounded bg-zinc-800/70"></div>
+            <div class="mt-4 h-3 w-full animate-pulse rounded bg-zinc-800/50"></div>
+            <div class="mt-2 h-3 w-4/5 animate-pulse rounded bg-zinc-800/50"></div>
+            <div class="mt-6 flex items-center justify-between border-t border-zinc-800/60 pt-4">
+              <div class="h-3 w-24 animate-pulse rounded bg-zinc-800"></div>
+              <div class="h-7 w-20 animate-pulse rounded-lg bg-zinc-800"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="emptyState" class="hidden rounded-2xl border border-dashed border-zinc-800 bg-zinc-900/30 px-6 py-16 text-center">
+          <div class="mx-auto grid h-12 w-12 place-items-center rounded-2xl border border-zinc-800 bg-zinc-900 text-zinc-500">
+            <i data-lucide="search-x" class="h-6 w-6"></i>
+          </div>
+          <h3 id="emptyTitle" class="mt-4 text-base font-semibold text-zinc-200">No resources match those filters</h3>
+          <p id="emptyText" class="mx-auto mt-2 max-w-sm text-sm text-zinc-500">
+            Try a broader search term, another topic, or clear the saved-only view.
+          </p>
+          <button
+            id="resetFilters"
+            type="button"
+            class="mt-5 inline-flex items-center gap-2 rounded-xl border border-zinc-700 bg-zinc-800/80 px-4 py-2 text-xs font-semibold text-zinc-200 transition hover:border-zinc-600 hover:bg-zinc-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400/70"
+          >
+            <i data-lucide="rotate-ccw" class="h-3.5 w-3.5"></i>
+            Reset filters
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- =============================== FOOTER =============================== -->
+    <footer class="border-t border-zinc-800/80 bg-[#09090b]/60">
+      <div
+        class="mx-auto flex w-full max-w-7xl flex-col items-center justify-between gap-4 px-4 py-8 text-xs text-zinc-500 sm:flex-row sm:px-6 lg:px-8"
+      >
+        <p class="flex items-center gap-2">
+          <i data-lucide="terminal-square" class="h-4 w-4 text-indigo-400"></i>
+          <span>Daily Dev Digest · curated in Asia/Manila · <span id="year">2026</span></span>
+        </p>
+        <div class="flex items-center gap-4">
+          <a
+            href="https://github.com/chryslerx7/daily-code-digest"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 transition hover:text-zinc-200"
+          >
+            <i data-lucide="github" class="h-3.5 w-3.5"></i> Repository
+          </a>
+          <a
+            href="https://github.com/chryslerx7/daily-code-digest/blob/main/README.md"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 transition hover:text-zinc-200"
+          >
+            <i data-lucide="book-open" class="h-3.5 w-3.5"></i> Markdown log
+          </a>
+          <span class="font-mono text-[10px] uppercase tracking-[0.16em] text-zinc-600">Vanilla JS · Tailwind</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Bottom-right toast -->
+    <div
+      id="toast"
+      role="status"
+      aria-live="polite"
+      class="pointer-events-none fixed bottom-5 right-5 z-50 flex translate-y-3 items-center gap-2.5 rounded-xl border border-zinc-700/80 bg-zinc-900/95 px-4 py-3 text-sm text-zinc-100 opacity-0 shadow-2xl shadow-black/60 backdrop-blur transition duration-300"
+    >
+      <i data-lucide="check-circle-2" class="h-4 w-4 text-emerald-400"></i>
+      <span id="toastText">Copied</span>
+    </div>
+
+    <noscript>
+      <div class="fixed inset-x-0 bottom-0 z-50 border-t border-amber-500/30 bg-amber-500/10 px-4 py-3 text-center text-sm text-amber-200">
+        This hub filters and renders <code>data/digest.json</code> with JavaScript. Enable it to browse the archive.
+      </div>
+    </noscript>
+
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    <script src="app.js" defer></script>
+  </body>
+</html>

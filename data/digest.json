@@ -1,0 +1,20 @@
+[
+  {
+    "date": "2026-12-15",
+    "time": "05:43",
+    "category": "Repo",
+    "topic": "python",
+    "title": "vacanza/holidays",
+    "url": "https://github.com/vacanza/holidays",
+    "summary": "A Python library that generates public holiday calendars for more than 200 countries and regions. A dependable building block for scheduling, payroll and localization logic."
+  },
+  {
+    "date": "2026-12-14",
+    "time": "18:50",
+    "category": "Article",
+    "topic": "node",
+    "title": "Switching a Node script to ES modules cost more than I expected",
+    "url": "https://dev.to/alexgeorgiev17/switching-a-node-script-to-es-modules-cost-more-than-i-expected-358c",
+    "summary": "Converting a small Node app from CommonJS to ES modules raised startup time from roughly 32ms to 52ms and added 4.4MB of resident memory. The author walks through the four places the migration genuinely broke something."
+  }
+]

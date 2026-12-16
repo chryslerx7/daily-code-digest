@@ -2,26 +2,42 @@
 'use strict';
 
 /**
- * Appends one curated learning resource to README.md per run, up to five per
- * day, grouped under a `### YYYY-MM-DD` heading (Asia/Manila calendar).
+ * Daily Dev Digest updater.
  *
- * - Skips the run when today's heading already holds 5 or more entries.
- * - Picks a random topic from the high-demand list and one of three keyless
- *   public sources: dev.to articles, YouTube channel feeds, GitHub repos.
- * - Appends the first item whose normalized URL and lowercased title are both
- *   new to README.md, stamped with the current Manila time.
+ * Appends at most five curated learning resources per Manila calendar day to
+ * `data/digest.json`, then regenerates `README.md` from that file so the log and
+ * the Learning Hub site can never drift apart.
+ *
+ * - Every entry is `{ date, time, category, topic, title, url, summary }`.
+ * - Topics rotate through the high-demand list instead of being fully random,
+ *   so consecutive runs spread coverage across AI, TypeScript, Next.js, Node.js,
+ *   Python and DevOps.
+ * - Duplicates are rejected when either the normalized URL or the lowercased
+ *   title already exists in `data/digest.json`.
  */
 
 const fs = require('node:fs');
 const path = require('node:path');
 
-const README = path.join(__dirname, '..', 'README.md');
+const ROOT = path.join(__dirname, '..');
+const README = path.join(ROOT, 'README.md');
+const DIGEST = path.join(ROOT, 'data', 'digest.json');
 const USER_AGENT = 'daily-dev-digest';
 const REQUEST_TIMEOUT_MS = 20_000;
 const TIME_ZONE = 'Asia/Manila';
 const MAX_ENTRIES_PER_DAY = 5;
+const MAX_FETCH_ATTEMPTS = 9;
 
 const TOPICS = ['ai', 'typescript', 'nextjs', 'node', 'python', 'devops'];
+
+const TOPIC_LABELS = {
+  ai: 'AI',
+  typescript: 'TypeScript',
+  nextjs: 'Next.js',
+  node: 'Node.js',
+  python: 'Python',
+  devops: 'DevOps',
+};
 
 // Verified public channel IDs, grouped by topic. YouTube's RSS feeds are
 // keyless and expose each channel's ~15 most recent uploads.
@@ -89,6 +105,30 @@ async function get(url, headers) {
   return res;
 }
 
+/**
+ * Condenses a description into one or two clean sentences. Markdown/HTML tags,
+ * entities and dangling whitespace are stripped before the sentence split, and
+ * overly long text is cut at a word boundary.
+ */
+function summarize(text, fallback = '') {
+  const plain = decodeEntities(String(text ?? '').replace(/<[^>]*>/g, ' '))
+    .replace(/[`*_#>]+/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+  if (!plain) return fallback;
+
+  const sentences = plain.match(/[^.!?]+[.!?]+/g);
+  let summary = sentences && sentences.length ? sentences.slice(0, 2).join(' ').trim() : plain;
+
+  if (summary.length > 260) {
+    const cutAt = summary.lastIndexOf(' ', 250);
+    summary = `${summary.slice(0, cutAt > 120 ? cutAt : 250).trimEnd()}...`;
+  }
+
+  return summary;
+}
+
 async function fetchArticles(topic) {
   const url = `https://dev.to/api/articles?tag=${encodeURIComponent(topic)}&top=7&per_page=20`;
   const data = await (await get(url, { Accept: 'application/json' })).json();
@@ -98,6 +138,7 @@ async function fetchArticles(topic) {
     .map((article) => ({
       title: clean(article.title),
       url: clean(article.url || article.canonical_url),
+      summary: summarize(article.description, `A practical #${topic} article from the dev.to community.`),
     }))
     .filter((item) => item.title && item.url);
 }
@@ -113,6 +154,10 @@ async function fetchVideos(topic) {
     .map(([, entry]) => ({
       title: decodeEntities((entry.match(/<title>([\s\S]*?)<\/title>/) || [])[1]),
       url: clean((entry.match(/<link rel="alternate" href="([^"]+)"/) || [])[1]),
+      summary: summarize(
+        (entry.match(/<media:description>([\s\S]*?)<\/media:description>/) || [])[1],
+        `A recent #${topic} video from a hand-picked developer channel.`,
+      ),
     }))
     .filter((item) => item.title && /^https:\/\/www\.youtube\.com\/watch\?v=/.test(item.url));
 }
@@ -125,23 +170,16 @@ async function fetchRepos(topic) {
 
   return data.items
     .map((repo) => {
-      const description = clean(repo.description);
-      const cutAt = description.lastIndexOf(' ', 87);
-      const shortDescription =
-        description.length > 90
-          ? `${description.slice(0, cutAt > 40 ? cutAt : 87).trimEnd()}...`
-          : description;
+      const fallback = `A widely used ${clean(repo.language) || topic} repository with ${Number(
+        repo.stargazers_count || 0,
+      ).toLocaleString('en-US')} GitHub stars.`;
       return {
-        title: shortDescription ? `${clean(repo.full_name)} — ${shortDescription}` : clean(repo.full_name),
+        title: clean(repo.full_name),
         url: clean(repo.html_url),
+        summary: summarize(repo.description, fallback),
       };
     })
     .filter((item) => item.title && item.url);
-}
-
-function formatEntry({ time, category, topic, item }) {
-  const title = item.title.replace(/([\[\]])/g, '\\$1');
-  return `- **[${time} PHT]** [${category} | #${topic}]: [${title}](${item.url})`;
 }
 
 /**
@@ -172,22 +210,14 @@ function normalizeTitle(value) {
   return clean(String(value ?? '').replace(/\\([\[\]])/g, '$1')).toLowerCase();
 }
 
-// Matches entries written by formatEntry(), e.g.
-// - **[08:00 PHT]** [Article | #ai]: [Title](https://example.com/post)
-const ENTRY_PATTERN = /^-\s+\*\*\[[^\]]*\]\*\*\s+\[[^\]]*\]:\s+\[(.+)\]\((\S+)\)\s*$/;
-
-/** Collects the normalized URLs and titles of every entry already in README.md. */
-function collectLoggedEntries(readme) {
+/** Normalized URLs and titles of every entry already curated. */
+function collectSeen(entries) {
   const urls = new Set();
   const titles = new Set();
 
-  for (const line of readme.split(/\r?\n/)) {
-    const match = ENTRY_PATTERN.exec(line.trim());
-    if (!match) continue;
-
-    const [, title, url] = match;
-    urls.add(normalizeUrl(url));
-    titles.add(normalizeTitle(title));
+  for (const entry of entries) {
+    urls.add(normalizeUrl(entry.url));
+    titles.add(normalizeTitle(entry.title));
   }
 
   return { urls, titles };
@@ -198,88 +228,221 @@ function isDuplicate(item, seen) {
   return seen.urls.has(normalizeUrl(item.url)) || seen.titles.has(normalizeTitle(item.title));
 }
 
-/**
- * Returns the line range of today's heading and how many bullets sit under it.
- * The section ends at the next heading or at end of file.
- */
-function findTodaysSection(lines, date) {
-  const heading = `### ${date}`;
-  const start = lines.findIndex((line) => line.trim() === heading);
-  if (start === -1) return null;
+function normalizeEntry(entry) {
+  return {
+    date: clean(entry.date),
+    time: clean(entry.time),
+    category: clean(entry.category) || 'Article',
+    topic: clean(entry.topic).toLowerCase(),
+    title: clean(entry.title),
+    url: clean(entry.url),
+    summary: clean(entry.summary),
+  };
+}
 
-  let end = lines.length;
-  for (let i = start + 1; i < lines.length; i += 1) {
-    if (/^#{1,6}\s/.test(lines[i])) {
-      end = i;
-      break;
+const isValidEntry = (entry) =>
+  Boolean(entry && typeof entry === 'object' && clean(entry.date) && clean(entry.title) && clean(entry.url));
+
+/**
+ * Legacy README bullets, kept so a fresh clone can rebuild `data/digest.json`
+ * from the log if the data file is ever missing:
+ * - **[08:00 PHT]** [Article | #ai]: [Title](https://example.com/post)
+ */
+const LEGACY_ENTRY_PATTERN =
+  /^-\s+\*\*\[(\d{1,2}:\d{2})\s+PHT\]\*\*\s+\[([^|\]]+?)\s*\|\s*#([\w-]+)\]:\s+\[(.+)\]\((\S+)\)\s*$/;
+
+function parseLegacyReadme(readme) {
+  const entries = [];
+  let currentDate = '';
+
+  for (const line of readme.split(/\r?\n/)) {
+    const heading = /^###\s+(\d{4}-\d{2}-\d{2})\s*$/.exec(line.trim());
+    if (heading) {
+      currentDate = heading[1];
+      continue;
     }
+
+    const match = LEGACY_ENTRY_PATTERN.exec(line.trim());
+    if (!match || !currentDate) continue;
+
+    const [, time, category, topic, title, url] = match;
+    entries.push(
+      normalizeEntry({
+        date: currentDate,
+        time,
+        category,
+        topic,
+        title,
+        url,
+        summary: '',
+      }),
+    );
   }
 
-  const bullets = lines.slice(start + 1, end).filter((line) => /^-\s/.test(line.trim())).length;
-  return { start, end, bullets };
+  return entries;
 }
 
-function readmeWithDateHeading(readme, date) {
-  const body = readme.replace(/\s+$/, '');
-  return `${body}\n\n### ${date}\n`;
+/** Reads data/digest.json, falling back to a one-time import from README.md. */
+function readDigest() {
+  try {
+    const parsed = JSON.parse(fs.readFileSync(DIGEST, 'utf8'));
+    if (!Array.isArray(parsed)) throw new Error('expected a JSON array');
+    return parsed.filter(isValidEntry).map(normalizeEntry);
+  } catch (error) {
+    if (error.code !== 'ENOENT') {
+      throw new Error(`data/digest.json could not be read: ${error.message}`);
+    }
+
+    // One-time migration: rebuild the data file from the existing markdown log
+    // so a fresh clone never loses history.
+    const legacy = fs.existsSync(README) ? parseLegacyReadme(fs.readFileSync(README, 'utf8')) : [];
+    if (legacy.length) console.log(`Imported ${legacy.length} legacy README entries into data/digest.json.`);
+    return legacy;
+  }
 }
 
-function addEntry(line, readme, date) {
-  const lines = readme.replace(/\s+$/, '').split(/\r?\n/);
-  const section = findTodaysSection(lines, date);
-  if (!section) return `${readme.replace(/\s+$/, '')}\n\n### ${date}\n${line}\n`;
+function writeDigest(entries) {
+  fs.mkdirSync(path.dirname(DIGEST), { recursive: true });
+  fs.writeFileSync(DIGEST, `${JSON.stringify(entries, null, 2)}\n`, 'utf8');
+}
 
-  lines.splice(section.end, 0, line);
+/** Newest entry first: date descending, then time descending. */
+function compareNewestFirst(a, b) {
+  if (a.date !== b.date) return a.date < b.date ? 1 : -1;
+  return a.time < b.time ? 1 : a.time > b.time ? -1 : 0;
+}
+
+function escapeMarkdownTitle(title) {
+  return clean(title).replace(/([\[\]])/g, '\\$1');
+}
+
+function renderEntry(entry) {
+  const title = escapeMarkdownTitle(entry.title);
+  const url = entry.url.replace(/\)/g, '%29');
+  const time = entry.time ? `[${entry.time} PHT]` : '[PHT]';
+  const lines = [`- **${time}** [${entry.category} | #${entry.topic}]: [${title}](${url})`];
+  if (entry.summary) lines.push(`  > ${entry.summary}`);
+  return lines.join('\n');
+}
+
+/**
+ * Rebuilds README.md from the digest: a short intro, a stats line and one
+ * `### YYYY-MM-DD` section per active day in chronological order.
+ */
+function renderReadme(entries) {
+  const sorted = [...entries].sort(compareNewestFirst).reverse();
+  const days = [...new Set(sorted.map((entry) => entry.date))].sort();
+  const topicCounts = new Map();
+
+  for (const entry of sorted) {
+    topicCounts.set(entry.topic, (topicCounts.get(entry.topic) || 0) + 1);
+  }
+
+  const topTopic = [...topicCounts.entries()].sort(
+    (a, b) => b[1] - a[1] || TOPICS.indexOf(a[0]) - TOPICS.indexOf(b[0]),
+  )[0];
+
+  const lines = [
+    '# Daily Dev Digest',
+    '',
+    'Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [Learning Hub](https://chryslerx7.github.io/daily-code-digest/) — no API keys, no duplicates.',
+    '',
+    `**${sorted.length} curated resources · ${days.length} active days · up to ${MAX_ENTRIES_PER_DAY} per day**${
+      topTopic ? ` · top topic: ${TOPIC_LABELS[topTopic[0]] || topTopic[0]}` : ''
+    } · timestamps in Asia/Manila (PHT).`,
+    '',
+    '## Daily Log',
+  ];
+
+  for (const day of days) {
+    lines.push('', `### ${day}`, '');
+    const dayEntries = sorted.filter((entry) => entry.date === day).sort((a, b) => (a.time < b.time ? -1 : 1));
+    lines.push(dayEntries.map(renderEntry).join('\n\n'));
+  }
+
   return `${lines.join('\n')}\n`;
+}
+
+/** Writes README.md only when the generated markdown actually changed. */
+function syncReadme(entries) {
+  const markdown = renderReadme(entries);
+  const current = fs.existsSync(README) ? fs.readFileSync(README, 'utf8') : '';
+  if (current === markdown) return false;
+
+  fs.writeFileSync(README, markdown, 'utf8');
+  return true;
+}
+
+/** Topic order for this run, rotated by how many entries already exist. */
+function rotationOrder(seed) {
+  const offset = ((seed % TOPICS.length) + TOPICS.length) % TOPICS.length;
+  return TOPICS.map((_, index) => TOPICS[(index + offset) % TOPICS.length]);
+}
+
+function buildEntry({ date, time, category, topic, item }) {
+  return {
+    date,
+    time,
+    category,
+    topic,
+    title: clean(item.title),
+    url: clean(item.url),
+    summary: clean(item.summary),
+  };
 }
 
 async function main() {
   const { date, time } = manilaNow();
-  let readme = fs.readFileSync(README, 'utf8');
+  const entries = readDigest();
 
-  let section = findTodaysSection(readme.split(/\r?\n/), date);
-  if (!section) {
-    readme = readmeWithDateHeading(readme, date);
-    fs.writeFileSync(README, readme, 'utf8');
-    console.log(`Added heading "### ${date}".`);
-    section = findTodaysSection(readme.split(/\r?\n/), date);
-  }
+  // Keep the markdown mirror in sync even when there is nothing new to add.
+  if (syncReadme(entries)) console.log('Regenerated README.md from data/digest.json.');
 
-  if (section.bullets >= MAX_ENTRIES_PER_DAY) {
-    console.log(`${date} already has ${section.bullets} entries; nothing to do.`);
+  const todaysEntries = entries.filter((entry) => entry.date === date);
+  if (todaysEntries.length >= MAX_ENTRIES_PER_DAY) {
+    console.log(`${date} already has ${todaysEntries.length} entries; nothing to do.`);
     return 0;
   }
 
-  const topic = pickRandom(TOPICS);
+  const seen = collectSeen(entries);
   const failures = [];
-  const seen = collectLoggedEntries(readme);
+  let attempts = 0;
+  let responses = 0;
 
-  // Try the randomly ordered sources in turn so a source that is rate limited,
-  // down, or already fully quoted in README.md cannot stall the daily commit.
-  for (const source of shuffle(SOURCES)) {
-    let items;
-    try {
-      items = await source.fetchItems(topic);
-    } catch (error) {
-      console.warn(`${source.label} failed: ${error.message}`);
-      failures.push(error);
-      continue;
+  search: for (const topic of rotationOrder(entries.length)) {
+    for (const source of shuffle(SOURCES)) {
+      if (attempts >= MAX_FETCH_ATTEMPTS) break search;
+      attempts += 1;
+
+      let items;
+      try {
+        items = await source.fetchItems(topic);
+        responses += 1;
+      } catch (error) {
+        console.warn(`${source.label} failed for #${topic}: ${error.message}`);
+        failures.push(error);
+        continue;
+      }
+
+      const fresh = items.find((item) => !isDuplicate(item, seen));
+      if (!fresh) {
+        console.log(`No unseen item from ${source.label} for #${topic}; continuing.`);
+        continue;
+      }
+
+      const entry = buildEntry({ date, time, category: source.category, topic, item: fresh });
+      const nextEntries = [entry, ...entries];
+
+      writeDigest(nextEntries);
+      syncReadme(nextEntries);
+
+      console.log(`Added ${entry.category} | #${entry.topic} at ${entry.time} PHT: ${entry.title}`);
+      console.log(renderEntry(entry));
+      return 0;
     }
-
-    const fresh = items.find((item) => !isDuplicate(item, seen));
-    if (!fresh) {
-      console.log(`No unseen item from ${source.label} for #${topic}; trying another source.`);
-      continue;
-    }
-
-    const entry = formatEntry({ time, category: source.category, topic, item: fresh });
-    fs.writeFileSync(README, addEntry(entry, readme, date), 'utf8');
-    console.log(`Appended ${source.category} | #${topic} at ${time} PHT: ${fresh.title}`);
-    console.log(entry);
-    return 0;
   }
 
-  if (failures.length === SOURCES.length) {
+  if (responses === 0 && failures.length > 0) {
     throw new Error('Every source failed; no entry written.');
   }
 
@@ -287,11 +450,28 @@ async function main() {
   return 0;
 }
 
-main()
-  .then((code) => {
-    process.exitCode = code;
-  })
-  .catch((error) => {
-    console.error(`daily-digest update failed: ${error.message}`);
-    process.exitCode = 1;
-  });
+if (require.main === module) {
+  main()
+    .then((code) => {
+      process.exitCode = code;
+    })
+    .catch((error) => {
+      console.error(`daily-digest update failed: ${error.message}`);
+      process.exitCode = 1;
+    });
+}
+
+module.exports = {
+  MAX_ENTRIES_PER_DAY,
+  TOPICS,
+  isDuplicate,
+  manilaNow,
+  normalizeUrl,
+  parseLegacyReadme,
+  readDigest,
+  renderReadme,
+  rotationOrder,
+  summarize,
+  syncReadme,
+  writeDigest,
+};

@@ -1,0 +1,686 @@
+'use strict';
+
+/**
+ * Daily Dev Digest — Learning Hub
+ *
+ * Reads data/digest.json (the single source of truth written by
+ * scripts/update-log.js), renders the bento stats, spotlight, filters and card
+ * grid, and keeps bookmarks in localStorage. No frameworks, no build step.
+ */
+
+const DATA_URL = 'data/digest.json';
+const STORAGE_KEY = 'ddd.saved.v1';
+const TOAST_DURATION_MS = 2200;
+
+const TOPICS = ['ai', 'typescript', 'nextjs', 'node', 'python', 'devops'];
+
+const TOPIC_META = {
+  ai: {
+    label: 'AI',
+    badge: 'border-violet-500/30 bg-violet-500/10 text-violet-300',
+    dot: 'bg-violet-400',
+  },
+  typescript: {
+    label: 'TypeScript',
+    badge: 'border-sky-500/30 bg-sky-500/10 text-sky-300',
+    dot: 'bg-sky-400',
+  },
+  nextjs: {
+    label: 'Next.js',
+    badge: 'border-zinc-400/25 bg-zinc-400/10 text-zinc-200',
+    dot: 'bg-zinc-300',
+  },
+  node: {
+    label: 'Node.js',
+    badge: 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300',
+    dot: 'bg-emerald-400',
+  },
+  python: {
+    label: 'Python',
+    badge: 'border-amber-500/30 bg-amber-500/10 text-amber-300',
+    dot: 'bg-amber-400',
+  },
+  devops: {
+    label: 'DevOps',
+    badge: 'border-rose-500/30 bg-rose-500/10 text-rose-300',
+    dot: 'bg-rose-400',
+  },
+};
+
+const FORMAT_META = {
+  Article: { icon: 'file-text', label: 'Article' },
+  Video: { icon: 'play', label: 'Video' },
+  Repo: { icon: 'github', label: 'Repo' },
+};
+
+const state = {
+  entries: [],
+  query: '',
+  format: 'All',
+  topic: 'All',
+  savedOnly: false,
+  saved: new Set(),
+};
+
+const el = {
+  stats: document.getElementById('stats'),
+  spotlight: document.getElementById('spotlight'),
+  grid: document.getElementById('grid'),
+  empty: document.getElementById('emptyState'),
+  emptyTitle: document.getElementById('emptyTitle'),
+  emptyText: document.getElementById('emptyText'),
+  reset: document.getElementById('resetFilters'),
+  summary: document.getElementById('resultSummary'),
+  search: document.getElementById('searchInput'),
+  clearSearch: document.getElementById('clearSearch'),
+  topicPills: document.getElementById('topicPills'),
+  tabs: document.querySelector('[role="tablist"]'),
+  savedToggle: document.getElementById('savedToggle'),
+  savedCount: document.getElementById('savedCount'),
+  toast: document.getElementById('toast'),
+  toastText: document.getElementById('toastText'),
+};
+
+let toastTimer = null;
+
+/* -------------------------------------------------------------------------- */
+/* Helpers                                                                    */
+/* -------------------------------------------------------------------------- */
+
+const clean = (value) => String(value ?? '').replace(/\s+/g, ' ').trim();
+
+function escapeHtml(value) {
+  return String(value ?? '').replace(/[&<>"']/g, (char) => {
+    switch (char) {
+      case '&':
+        return '&amp;';
+      case '<':
+        return '&lt;';
+      case '>':
+        return '&gt;';
+      case '"':
+        return '&quot;';
+      default:
+        return '&#39;';
+    }
+  });
+}
+
+function topicMeta(topic) {
+  return (
+    TOPIC_META[topic] || {
+      label: topic ? topic.charAt(0).toUpperCase() + topic.slice(1) : 'General',
+      badge: 'border-zinc-500/30 bg-zinc-500/10 text-zinc-300',
+      dot: 'bg-zinc-400',
+    }
+  );
+}
+
+function topicLabel(topic) {
+  return topicMeta(topic).label;
+}
+
+function formatMeta(category) {
+  return FORMAT_META[category] || FORMAT_META.Article;
+}
+
+function formatDate(iso, { withYear = true } = {}) {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
+  if (!match) return iso || '—';
+
+  const [, year, month, day] = match;
+  return new Date(Date.UTC(Number(year), Number(month) - 1, Number(day))).toLocaleDateString('en-US', {
+    month: 'short',
+    day: 'numeric',
+    ...(withYear ? { year: 'numeric' } : {}),
+    timeZone: 'UTC',
+  });
+}
+
+/** Highlights query matches inside already-escaped markup. */
+function highlight(value, query) {
+  const safe = escapeHtml(value);
+  const needle = query.trim();
+  if (!needle) return safe;
+
+  const pattern = needle.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return safe.replace(
+    new RegExp(`(${pattern})`, 'gi'),
+    '<mark class="rounded bg-indigo-500/25 px-0.5 text-indigo-100">$1</mark>',
+  );
+}
+
+function refreshIcons() {
+  if (window.lucide && typeof window.lucide.createIcons === 'function') {
+    window.lucide.createIcons();
+  }
+}
+
+function showToast(message) {
+  if (!el.toast || !el.toastText) return;
+  el.toastText.textContent = message;
+  el.toast.classList.remove('opacity-0', 'translate-y-3');
+  el.toast.classList.add('opacity-100', 'translate-y-0');
+
+  if (toastTimer) window.clearTimeout(toastTimer);
+  toastTimer = window.setTimeout(() => {
+    el.toast.classList.add('opacity-0', 'translate-y-3');
+    el.toast.classList.remove('opacity-100', 'translate-y-0');
+  }, TOAST_DURATION_MS);
+}
+
+/* -------------------------------------------------------------------------- */
+/* Bookmarks                                                                  */
+/* -------------------------------------------------------------------------- */
+
+function loadSaved() {
+  try {
+    const raw = JSON.parse(window.localStorage.getItem(STORAGE_KEY) || '[]');
+    return new Set(Array.isArray(raw) ? raw.filter((item) => typeof item === 'string') : []);
+  } catch {
+    return new Set();
+  }
+}
+
+function persistSaved() {
+  try {
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify([...state.saved]));
+  } catch {
+    /* Private mode or storage disabled: bookmarks stay in-memory for this visit. */
+  }
+}
+
+function isSaved(entry) {
+  return state.saved.has(entry.url);
+}
+
+/* -------------------------------------------------------------------------- */
+/* Data                                                                       */
+/* -------------------------------------------------------------------------- */
+
+function normalizeEntries(rawEntries) {
+  const seen = new Set();
+
+  return rawEntries
+    .filter((entry) => entry && typeof entry === 'object')
+    .map((entry) => {
+      const category = FORMAT_META[entry.category] ? entry.category : 'Article';
+      return {
+        date: clean(entry.date),
+        time: clean(entry.time),
+        category,
+        topic: clean(entry.topic).toLowerCase(),
+        title: clean(entry.title),
+        url: clean(entry.url),
+        summary: clean(entry.summary),
+      };
+    })
+    .filter((entry) => {
+      if (!entry.title || !entry.url || !entry.date || seen.has(entry.url)) return false;
+      seen.add(entry.url);
+      return true;
+    })
+    .sort((a, b) => {
+      if (a.date !== b.date) return a.date < b.date ? 1 : -1;
+      return a.time < b.time ? 1 : a.time > b.time ? -1 : 0;
+    });
+}
+
+/* -------------------------------------------------------------------------- */
+/* Rendering                                                                  */
+/* -------------------------------------------------------------------------- */
+
+function renderStats() {
+  const entries = state.entries;
+  const total = entries.length;
+  const days = new Set(entries.map((entry) => entry.date));
+  const counts = new Map();
+  for (const entry of entries) counts.set(entry.topic, (counts.get(entry.topic) || 0) + 1);
+
+  const top = [...counts.entries()].sort(
+    (a, b) => b[1] - a[1] || TOPICS.indexOf(a[0]) - TOPICS.indexOf(b[0]),
+  )[0];
+  const newest = entries[0];
+  const oldest = entries[entries.length - 1];
+
+  const cards = [
+    {
+      icon: 'library',
+      label: 'Total curated',
+      value: String(total),
+      hint: total === 1 ? 'resource in the archive' : 'resources in the archive',
+    },
+    {
+      icon: 'calendar-days',
+      label: 'Active days',
+      value: String(days.size),
+      hint: oldest ? `since ${formatDate(oldest.date, { withYear: false })}` : 'no history yet',
+    },
+    {
+      icon: 'flame',
+      label: 'Top topic',
+      value: top ? topicLabel(top[0]) : '—',
+      hint: top ? `${top[1]} ${top[1] === 1 ? 'entry' : 'entries'} logged` : 'waiting for data',
+    },
+    {
+      icon: 'refresh-cw',
+      label: 'Last synced',
+      value: newest && newest.time ? newest.time : '—',
+      hint: newest ? `${formatDate(newest.date)} · PHT` : 'not synced yet',
+    },
+  ];
+
+  el.stats.innerHTML = cards
+    .map(
+      (card) => `
+      <div class="group relative overflow-hidden rounded-2xl border border-zinc-800/80 bg-zinc-900/40 p-4 transition duration-300 hover:border-zinc-700/80 hover:bg-zinc-900/60 sm:p-5">
+        <div class="pointer-events-none absolute -right-10 -top-12 h-24 w-24 rounded-full bg-indigo-500/10 blur-2xl transition group-hover:bg-indigo-500/20"></div>
+        <div class="relative flex items-center gap-2.5">
+          <span class="grid h-8 w-8 place-items-center rounded-lg border border-zinc-800 bg-zinc-900 text-indigo-300">
+            <i data-lucide="${card.icon}" class="h-4 w-4"></i>
+          </span>
+          <span class="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-zinc-500">${card.label}</span>
+        </div>
+        <p class="relative mt-3 truncate text-2xl font-extrabold tracking-tight text-white">${escapeHtml(card.value)}</p>
+        <p class="relative mt-0.5 truncate font-mono text-[10.5px] text-zinc-500">${escapeHtml(card.hint)}</p>
+      </div>`,
+    )
+    .join('');
+}
+
+function badges(entry) {
+  const topic = topicMeta(entry.topic);
+  const format = formatMeta(entry.category);
+
+  return `
+    <span class="inline-flex items-center gap-1.5 rounded-full border ${topic.badge} px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.08em]">
+      <span class="h-1.5 w-1.5 rounded-full ${topic.dot}"></span>${escapeHtml(topic.label)}
+    </span>
+    <span class="inline-flex items-center gap-1 rounded-full border border-zinc-700/70 bg-zinc-800/50 px-2 py-0.5 text-[10px] font-medium text-zinc-400">
+      <i data-lucide="${format.icon}" class="h-3 w-3"></i>${escapeHtml(format.label)}
+    </span>`;
+}
+
+function bookmarkButton(entry, size = 'sm') {
+  const saved = isSaved(entry);
+  const base =
+    'inline-flex items-center justify-center rounded-lg border transition focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/60';
+  const look = saved
+    ? 'border-amber-400/40 bg-amber-400/10 text-amber-300 hover:bg-amber-400/20'
+    : 'border-zinc-800 bg-zinc-900/60 text-zinc-500 hover:border-zinc-700 hover:text-amber-200';
+  const sizing = size === 'lg' ? 'h-9 w-9' : 'h-7 w-7';
+
+  return `<button type="button" data-action="bookmark" data-url="${escapeHtml(entry.url)}" aria-pressed="${saved}"
+    aria-label="${saved ? 'Remove bookmark' : 'Save resource'}" title="${saved ? 'Remove bookmark' : 'Save resource'}"
+    class="${base} ${look} ${sizing}">
+    <i data-lucide="star" class="h-3.5 w-3.5 ${saved ? 'fill-amber-300/90' : ''}"></i>
+  </button>`;
+}
+
+function copyButton(entry) {
+  return `<button type="button" data-action="copy" data-url="${escapeHtml(entry.url)}"
+    aria-label="Copy URL" title="Copy URL"
+    class="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-zinc-800 bg-zinc-900/60 text-zinc-500 transition hover:border-zinc-700 hover:text-zinc-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400/70">
+    <i data-lucide="copy" class="h-3.5 w-3.5"></i>
+  </button>`;
+}
+
+function openLink(entry, label = 'Open') {
+  return `<a href="${escapeHtml(entry.url)}" target="_blank" rel="noopener noreferrer"
+    class="inline-flex items-center gap-1.5 rounded-lg bg-zinc-100 px-3 py-1.5 text-[11px] font-bold text-zinc-900 transition hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400/70">
+    ${label}<i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i>
+  </a>`;
+}
+
+function renderSpotlight() {
+  const entry = state.entries[0];
+  if (!entry) {
+    el.spotlight.innerHTML = '';
+    return;
+  }
+
+  const query = state.query;
+  el.spotlight.innerHTML = `
+    <article class="group relative overflow-hidden rounded-2xl border border-zinc-800/80 bg-gradient-to-br from-indigo-500/[0.10] via-zinc-900/50 to-cyan-500/[0.06] p-5 shadow-[0_30px_80px_-50px_rgba(99,102,241,0.8)] sm:p-6">
+      <div class="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full bg-indigo-500/20 blur-3xl"></div>
+      <div class="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-indigo-400/40 to-transparent"></div>
+      <div class="relative flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="inline-flex items-center gap-1.5 rounded-full border border-indigo-400/30 bg-indigo-400/10 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.16em] text-indigo-300">
+              <i data-lucide="flame" class="h-3 w-3"></i> Latest spotlight
+            </span>
+            ${badges(entry)}
+            <span class="font-mono text-[10.5px] text-zinc-500">${escapeHtml(formatDate(entry.date))} · ${escapeHtml(entry.time || '—')} PHT</span>
+          </div>
+          <h2 class="mt-3 max-w-3xl text-lg font-bold leading-snug text-white sm:text-2xl">
+            <a href="${escapeHtml(entry.url)}" target="_blank" rel="noopener noreferrer"
+              class="transition hover:text-indigo-200 focus:outline-none focus-visible:underline">${highlight(entry.title, query)}</a>
+          </h2>
+          ${entry.summary ? `<p class="mt-2 max-w-3xl text-[13px] leading-relaxed text-zinc-400 sm:text-sm">${highlight(entry.summary, query)}</p>` : ''}
+        </div>
+        <div class="flex shrink-0 items-center gap-2">
+          ${bookmarkButton(entry, 'lg')}
+          <a href="${escapeHtml(entry.url)}" target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2 text-xs font-bold text-zinc-900 transition hover:bg-indigo-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400/70">
+            Open resource<i data-lucide="arrow-up-right" class="h-4 w-4"></i>
+          </a>
+        </div>
+      </div>
+    </article>`;
+}
+
+function renderPills() {
+  const counts = new Map();
+  for (const entry of state.entries) counts.set(entry.topic, (counts.get(entry.topic) || 0) + 1);
+
+  const pill = (value, label, count) => {
+    const active = state.topic === value;
+    const look = active
+      ? 'border-indigo-500/40 bg-indigo-500/15 text-indigo-200'
+      : 'border-zinc-800 bg-zinc-900/50 text-zinc-400 hover:border-zinc-700 hover:text-zinc-200';
+
+    return `<button type="button" data-topic="${escapeHtml(value)}" aria-pressed="${active}"
+      class="inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1.5 text-[11px] font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400/70 ${look}">
+      ${escapeHtml(label)}
+      <span class="rounded-full bg-black/30 px-1.5 py-px font-mono text-[9.5px] ${active ? 'text-indigo-200' : 'text-zinc-500'}">${count}</span>
+    </button>`;
+  };
+
+  const items = [pill('All', 'All topics', state.entries.length)];
+  for (const topic of TOPICS) items.push(pill(topic, topicLabel(topic), counts.get(topic) || 0));
+
+  el.topicPills.innerHTML = items.join('');
+}
+
+function renderGrid() {
+  const query = state.query.trim().toLowerCase();
+  const filtered = state.entries.filter((entry) => {
+    if (state.format !== 'All' && entry.category !== state.format) return false;
+    if (state.topic !== 'All' && entry.topic !== state.topic) return false;
+    if (state.savedOnly && !isSaved(entry)) return false;
+    if (!query) return true;
+
+    return [entry.title, entry.summary, entry.date, entry.time, entry.category, topicLabel(entry.topic), entry.url]
+      .join(' ')
+      .toLowerCase()
+      .includes(query);
+  });
+
+  el.grid.innerHTML = filtered
+    .map(
+      (entry) => `
+      <article class="group relative flex flex-col rounded-2xl border border-zinc-800/80 bg-zinc-900/40 p-5 transition duration-300 hover:-translate-y-0.5 hover:border-zinc-700 hover:bg-zinc-900/70 hover:shadow-[0_24px_50px_-30px_rgba(99,102,241,0.55)]">
+        <div class="flex items-start justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-1.5 pr-1">${badges(entry)}</div>
+          ${bookmarkButton(entry)}
+        </div>
+
+        <h3 class="mt-3 line-clamp-2 text-[14.5px] font-semibold leading-snug text-zinc-100">
+          <a href="${escapeHtml(entry.url)}" target="_blank" rel="noopener noreferrer"
+            class="transition group-hover:text-white focus:outline-none focus-visible:underline">${highlight(entry.title, state.query)}</a>
+        </h3>
+
+        <p class="mt-2 line-clamp-2 min-h-[2.6rem] text-[12.5px] leading-relaxed text-zinc-400">
+          ${highlight(entry.summary || 'A hand-picked resource from the daily digest.', state.query)}
+        </p>
+
+        <div class="mt-auto flex items-center justify-between gap-2 border-t border-zinc-800/60 pt-3.5">
+          <span class="inline-flex items-center gap-1.5 font-mono text-[10.5px] text-zinc-500">
+            <i data-lucide="calendar-clock" class="h-3.5 w-3.5"></i>${escapeHtml(formatDate(entry.date, { withYear: false }))} · ${escapeHtml(entry.time || '—')} PHT
+          </span>
+          <div class="flex items-center gap-1.5">
+            ${copyButton(entry)}
+            ${openLink(entry)}
+          </div>
+        </div>
+      </article>`,
+    )
+    .join('');
+
+  const hasResults = filtered.length > 0;
+  el.empty.classList.toggle('hidden', hasResults);
+  el.grid.classList.toggle('hidden', !hasResults);
+
+  if (hasResults) {
+    el.summary.textContent = `Showing ${filtered.length} of ${state.entries.length} ${
+      state.entries.length === 1 ? 'resource' : 'resources'
+    } · newest first`;
+    return;
+  }
+
+  el.summary.textContent = `0 of ${state.entries.length} resources match`;
+  if (state.savedOnly && state.saved.size === 0) {
+    el.emptyTitle.textContent = 'No bookmarks yet';
+    el.emptyText.textContent = 'Tap the star on any card to keep it here. Bookmarks are stored in this browser only.';
+  } else {
+    el.emptyTitle.textContent = 'No resources match those filters';
+    el.emptyText.textContent = 'Try a broader search term, another topic, or clear the saved-only view.';
+  }
+}
+
+function renderAll() {
+  renderStats();
+  renderSpotlight();
+  renderPills();
+  renderGrid();
+  refreshIcons();
+}
+
+/* -------------------------------------------------------------------------- */
+/* Interactions                                                               */
+/* -------------------------------------------------------------------------- */
+
+async function copyUrl(url) {
+  try {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      try {
+        await navigator.clipboard.writeText(url);
+        showToast('URL copied to clipboard');
+        return;
+      } catch {
+        /* Permission denied or insecure context: fall through to the legacy path. */
+      }
+    }
+
+    const area = document.createElement('textarea');
+    area.value = url;
+    area.setAttribute('readonly', '');
+    area.style.position = 'fixed';
+    area.style.top = '-1000px';
+    area.style.opacity = '0';
+    document.body.appendChild(area);
+    area.select();
+    const copied = document.execCommand('copy');
+    document.body.removeChild(area);
+
+    if (!copied) throw new Error('execCommand copy returned false');
+    showToast('URL copied to clipboard');
+  } catch {
+    showToast('Copy failed — open the resource instead');
+  }
+}
+
+function toggleBookmark(url) {
+  if (state.saved.has(url)) {
+    state.saved.delete(url);
+    showToast('Removed from saved');
+  } else {
+    state.saved.add(url);
+    showToast('Saved to your bookmarks');
+  }
+
+  persistSaved();
+  el.savedCount.textContent = String(state.saved.size);
+  renderSpotlight();
+  renderGrid();
+  refreshIcons();
+}
+
+function handleActionClick(event) {
+  const trigger = event.target.closest('[data-action]');
+  if (!trigger) return;
+
+  const url = trigger.getAttribute('data-url');
+  if (!url) return;
+
+  if (trigger.getAttribute('data-action') === 'copy') {
+    copyUrl(url);
+  } else if (trigger.getAttribute('data-action') === 'bookmark') {
+    toggleBookmark(url);
+  }
+}
+
+function setFormat(format) {
+  state.format = format;
+  el.tabs.querySelectorAll('[data-format]').forEach((tab) => {
+    tab.setAttribute('aria-selected', String(tab.getAttribute('data-format') === format));
+  });
+  renderGrid();
+  refreshIcons();
+}
+
+function setTopic(topic) {
+  state.topic = topic;
+  renderPills();
+  renderGrid();
+  refreshIcons();
+}
+
+function setSavedOnly(enabled) {
+  state.savedOnly = enabled;
+  el.savedToggle.setAttribute('aria-pressed', String(enabled));
+  renderGrid();
+  refreshIcons();
+}
+
+function syncSearchUi() {
+  const hasQuery = state.query.length > 0;
+  el.clearSearch.classList.toggle('hidden', !hasQuery);
+  el.clearSearch.classList.toggle('grid', hasQuery);
+}
+
+function resetFilters() {
+  state.query = '';
+  state.format = 'All';
+  state.topic = 'All';
+  state.savedOnly = false;
+
+  el.search.value = '';
+  syncSearchUi();
+  el.savedToggle.setAttribute('aria-pressed', 'false');
+  el.tabs.querySelectorAll('[data-format]').forEach((tab) => {
+    tab.setAttribute('aria-selected', String(tab.getAttribute('data-format') === 'All'));
+  });
+
+  renderAll();
+  el.search.focus();
+}
+
+function bindEvents() {
+  el.grid.addEventListener('click', handleActionClick);
+  el.spotlight.addEventListener('click', handleActionClick);
+
+  el.search.addEventListener('input', (event) => {
+    state.query = event.target.value;
+    syncSearchUi();
+    renderGrid();
+    refreshIcons();
+  });
+
+  el.clearSearch.addEventListener('click', () => {
+    state.query = '';
+    el.search.value = '';
+    syncSearchUi();
+    renderGrid();
+    refreshIcons();
+    el.search.focus();
+  });
+
+  el.tabs.addEventListener('click', (event) => {
+    const tab = event.target.closest('[data-format]');
+    if (tab) setFormat(tab.getAttribute('data-format'));
+  });
+
+  el.topicPills.addEventListener('click', (event) => {
+    const pill = event.target.closest('[data-topic]');
+    if (pill) setTopic(pill.getAttribute('data-topic'));
+  });
+
+  el.savedToggle.addEventListener('click', () => setSavedOnly(!state.savedOnly));
+  el.reset.addEventListener('click', resetFilters);
+
+  document.addEventListener('keydown', (event) => {
+    const target = event.target;
+    const typing =
+      target instanceof HTMLElement &&
+      (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable);
+
+    if (event.key === '/' && !typing && !event.metaKey && !event.ctrlKey && !event.altKey) {
+      event.preventDefault();
+      el.search.focus();
+      el.search.select();
+      return;
+    }
+
+    if (event.key === 'Escape' && document.activeElement === el.search) {
+      if (state.query) {
+        state.query = '';
+        el.search.value = '';
+        syncSearchUi();
+        renderGrid();
+        refreshIcons();
+      } else {
+        el.search.blur();
+      }
+    }
+  });
+}
+
+/* -------------------------------------------------------------------------- */
+/* Boot                                                                       */
+/* -------------------------------------------------------------------------- */
+
+function renderError(error) {
+  el.stats.innerHTML = `
+    <div class="col-span-full rounded-2xl border border-amber-500/30 bg-amber-500/10 p-4 text-sm text-amber-200 sm:col-span-2 lg:col-span-4">
+      <p class="flex items-center gap-2 font-semibold"><i data-lucide="triangle-alert" class="h-4 w-4"></i>Could not load data/digest.json</p>
+      <p class="mt-1 text-amber-200/80">${escapeHtml(error.message)}</p>
+    </div>`;
+
+  el.spotlight.innerHTML = '';
+  el.grid.innerHTML = '';
+  el.grid.classList.add('hidden');
+  el.empty.classList.remove('hidden');
+  el.emptyTitle.textContent = 'The digest could not be loaded';
+  el.emptyText.textContent =
+    'If you are opening index.html directly from disk, serve the folder over HTTP (for example: python -m http.server) so the browser can fetch the JSON file.';
+  el.summary.textContent = 'Data unavailable';
+  refreshIcons();
+}
+
+async function init() {
+  document.getElementById('year').textContent = String(new Date().getFullYear());
+  state.saved = loadSaved();
+  el.savedCount.textContent = String(state.saved.size);
+
+  bindEvents();
+  syncSearchUi();
+  renderPills();
+  refreshIcons();
+
+  try {
+    const response = await fetch(DATA_URL, { cache: 'no-cache' });
+    if (!response.ok) throw new Error(`Request failed with HTTP ${response.status}`);
+
+    const data = await response.json();
+    if (!Array.isArray(data)) throw new Error('Expected data/digest.json to contain a JSON array');
+
+    state.entries = normalizeEntries(data);
+    renderAll();
+  } catch (error) {
+    renderError(error);
+  }
+}
+
+init();
