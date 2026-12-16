@@ -1,5 +1,17 @@
 [
   {
+    "date": "2026-12-17",
+    "time": "02:10",
+    "category": "Repo",
+    "topic": "typescript",
+    "title": "open-mercato/open-mercato",
+    "url": "https://github.com/open-mercato/open-mercato",
+    "image": "https://opengraph.githubassets.com/1/open-mercato/open-mercato",
+    "videoUrl": "",
+    "sourceId": "open-mercato/open-mercato",
+    "summary": "The AI-Engineering Foundation Framework for business apps: open-source TypeScript, with multi-tenancy, RBAC, events and domain modules already decided as conventions and specs, so Cursor, Claude Code and Codex build features instead of re-deciding..."
+  },
+  {
     "date": "2026-12-16",
     "time": "15:09",
     "category": "Article",

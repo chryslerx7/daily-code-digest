@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [Learning Hub](https://chryslerx7.github.io/daily-code-digest/) — no API keys, no duplicates.
 
-**7 curated resources · 3 active days · up to 5 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
+**8 curated resources · 4 active days · up to 5 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -32,3 +32,8 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[15:09 PHT]** [Article | #ai]: [You don't have to want to be a developer to build something anymore 🛠️](https://dev.to/codenewbie/you-dont-have-to-want-to-be-a-developer-to-build-something-anymore-10ac)
   > Hi friends! A few weeks ago, I shared that the podcast I learned to code with is back.
+
+### 2026-12-17
+
+- **[02:10 PHT]** [Repo | #typescript]: [open-mercato/open-mercato](https://github.com/open-mercato/open-mercato)
+  > The AI-Engineering Foundation Framework for business apps: open-source TypeScript, with multi-tenancy, RBAC, events and domain modules already decided as conventions and specs, so Cursor, Claude Code and Codex build features instead of re-deciding...
