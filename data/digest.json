@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-17",
+    "time": "13:47",
+    "category": "Repo",
+    "topic": "python",
+    "title": "morluto/rea",
+    "url": "https://github.com/morluto/rea",
+    "image": "https://opengraph.githubassets.com/1/morluto/rea",
+    "videoUrl": "",
+    "sourceId": "morluto/rea",
+    "summary": "Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries."
+  },
+  {
+    "date": "2026-12-17",
     "time": "06:20",
     "category": "Video",
     "topic": "node",

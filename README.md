@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**10 curated resources · 4 active days · up to 5 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
+**11 curated resources · 4 active days · up to 5 per day** · top topic: Python · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -43,3 +43,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[06:20 PHT]** [Video | #node]: [What If AI Breaks RSA-2048 Encryption? – Post-Quantum Encryption Explained](https://www.youtube.com/watch?v=paUPGVfRgb4)
   > Would actually happen if AI cracked RSA-2048 encryption? This video examines the real-world fallout of migrating to post-quantum cryptography.
+
+- **[13:47 PHT]** [Repo | #python]: [morluto/rea](https://github.com/morluto/rea)
+  > Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries.
