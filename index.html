@@ -65,6 +65,28 @@
         background-color: #09090b;
       }
 
+      /*
+       * Plus Jakarta Sans ships an unusually narrow word space (~0.17em), which
+       * makes small bold labels read as one word ("Auto-SyncedDaily"). Restore a
+       * normal gap everywhere — including form controls, which reset word-spacing
+       * in the UA stylesheet — and leave monospace text at its natural spacing.
+       */
+      body,
+      button,
+      input,
+      select,
+      textarea {
+        word-spacing: 0.1em;
+      }
+
+      code,
+      kbd,
+      pre,
+      samp,
+      .font-mono {
+        word-spacing: 0;
+      }
+
       /* Subtle custom scrollbar so the dark canvas stays uninterrupted. */
       * {
         scrollbar-width: thin;
