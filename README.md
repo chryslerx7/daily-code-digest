@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**13 curated resources · 5 active days · up to 5 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
+**14 curated resources · 5 active days · up to 5 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -54,3 +54,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[01:11 PHT]** [Video | #ai]: [DeepSeek’s New AI: This Is Where It Gets Insane](https://www.youtube.com/watch?v=WsdgTvE8N4A)
   > ❤️ Check out Lambda here and sign up for their GPU Cloud: https://lambda. com/papers 📝 DeepSeek V4.
+
+- **[03:17 PHT]** [Article | #typescript]: [TypeScript Is Not Your Friend: The Illusion of Safety](https://dev.to/sylwia-lask/typescript-is-not-your-friend-the-illusion-of-safety-5d58)
+  > Is TypeScript really a reliable tool that will protect us from all the evil in the universe? Let's...
