@@ -551,7 +551,7 @@ function renderReadme(entries) {
   const lines = [
     '# Daily Dev Digest',
     '',
-    'Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [Learning Hub](https://chryslerx7.github.io/daily-code-digest/) — no API keys, no duplicates.',
+    'Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.',
     '',
     `**${sorted.length} curated resources · ${days.length} active days · up to ${MAX_ENTRIES_PER_DAY} per day**${
       topTopic ? ` · top topic: ${TOPIC_LABELS[topTopic[0]] || topTopic[0]}` : ''

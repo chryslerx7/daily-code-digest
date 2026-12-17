@@ -450,7 +450,7 @@ function mediaBlock(entry, { priority = false, large = false, frameClass = '' } 
       : `Read article: ${entry.title}`;
   const open = `<button type="button" data-action="${action}" data-url="${escapeHtml(entry.url)}"
         aria-label="${escapeHtml(actionLabel)}"
-        class="relative block aspect-video w-full cursor-pointer overflow-hidden bg-zinc-950 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-indigo-400/70 ${topic.gradient} ${frameClass}">`;
+        class="relative block aspect-[2/1] w-full cursor-pointer overflow-hidden bg-zinc-950 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-indigo-400/70 ${topic.gradient} ${frameClass}">`;
 
   return `
     ${open}
