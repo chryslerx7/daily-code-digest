@@ -1,8 +1,8 @@
 # Daily Dev Digest
 
-Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [Learning Hub](https://chryslerx7.github.io/daily-code-digest/) — no API keys, no duplicates.
+Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**4 curated resources · 3 active days · up to 5 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
+**10 curated resources · 4 active days · up to 5 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -23,3 +23,23 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[07:53 PHT]** [Video | #ai]: [How I use LLMs](https://www.youtube.com/watch?v=EWvNQjAaOHw)
   > Andrej Karpathy's example-driven, practical walkthrough of large language models and their growing list of related features. Aimed at a general audience, it focuses on how to actually use LLMs day to day.
+
+- **[11:02 PHT]** [Repo | #python]: [jumpserver/jumpserver](https://github.com/jumpserver/jumpserver)
+  > JumpServer is an Open-source Privileged Access Management (PAM) platform with AI-powered capabilities, providing DevOps and IT teams a unified workspace to securely access SSH, RDP, Kubernetes, databases, websites, RemoteApp, VirtualApp, and more.
+
+- **[12:59 PHT]** [Video | #devops]: [One Commit Made Claude Code Leak My Secrets. OpenAPPA Blocked It.](https://www.youtube.com/watch?v=jwaZ_eBeIII)
+  > One sentence in a Git commit message was enough to make Claude Code leak secrets: its auto mode pasted a file of credentials into a public GitHub issue, after blocking the same request a minute earlier. This video puts the two ways of keeping AI...
+
+- **[15:09 PHT]** [Article | #ai]: [You don't have to want to be a developer to build something anymore 🛠️](https://dev.to/codenewbie/you-dont-have-to-want-to-be-a-developer-to-build-something-anymore-10ac)
+  > Hi friends! A few weeks ago, I shared that the podcast I learned to code with is back.
+
+### 2026-12-17
+
+- **[02:10 PHT]** [Repo | #typescript]: [open-mercato/open-mercato](https://github.com/open-mercato/open-mercato)
+  > The AI-Engineering Foundation Framework for business apps: open-source TypeScript, with multi-tenancy, RBAC, events and domain modules already decided as conventions and specs, so Cursor, Claude Code and Codex build features instead of re-deciding...
+
+- **[04:14 PHT]** [Video | #nextjs]: [The Last Model Tier List of 2026 (I hope)](https://www.youtube.com/watch?v=B8VvqTBBnYE)
+  > It's December so it's time for another round of "which model should you actually be using today" so lets get into it, cause Astra 6. 3 shook things up a bunch.
+
+- **[06:20 PHT]** [Video | #node]: [What If AI Breaks RSA-2048 Encryption? – Post-Quantum Encryption Explained](https://www.youtube.com/watch?v=paUPGVfRgb4)
+  > Would actually happen if AI cracked RSA-2048 encryption? This video examines the real-world fallout of migrating to post-quantum cryptography.

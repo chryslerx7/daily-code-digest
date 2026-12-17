@@ -1,5 +1,77 @@
 [
   {
+    "date": "2026-12-17",
+    "time": "06:20",
+    "category": "Video",
+    "topic": "node",
+    "title": "What If AI Breaks RSA-2048 Encryption? – Post-Quantum Encryption Explained",
+    "url": "https://www.youtube.com/watch?v=paUPGVfRgb4",
+    "image": "https://i1.ytimg.com/vi/paUPGVfRgb4/hqdefault.jpg",
+    "videoUrl": "https://www.youtube.com/watch?v=paUPGVfRgb4",
+    "sourceId": "paUPGVfRgb4",
+    "summary": "Would actually happen if AI cracked RSA-2048 encryption? This video examines the real-world fallout of migrating to post-quantum cryptography."
+  },
+  {
+    "date": "2026-12-17",
+    "time": "04:14",
+    "category": "Video",
+    "topic": "nextjs",
+    "title": "The Last Model Tier List of 2026 (I hope)",
+    "url": "https://www.youtube.com/watch?v=B8VvqTBBnYE",
+    "image": "https://i3.ytimg.com/vi/B8VvqTBBnYE/hqdefault.jpg",
+    "videoUrl": "https://www.youtube.com/watch?v=B8VvqTBBnYE",
+    "sourceId": "B8VvqTBBnYE",
+    "summary": "It's December so it's time for another round of \"which model should you actually be using today\" so lets get into it, cause Astra 6. 3 shook things up a bunch."
+  },
+  {
+    "date": "2026-12-17",
+    "time": "02:10",
+    "category": "Repo",
+    "topic": "typescript",
+    "title": "open-mercato/open-mercato",
+    "url": "https://github.com/open-mercato/open-mercato",
+    "image": "https://opengraph.githubassets.com/1/open-mercato/open-mercato",
+    "videoUrl": "",
+    "sourceId": "open-mercato/open-mercato",
+    "summary": "The AI-Engineering Foundation Framework for business apps: open-source TypeScript, with multi-tenancy, RBAC, events and domain modules already decided as conventions and specs, so Cursor, Claude Code and Codex build features instead of re-deciding..."
+  },
+  {
+    "date": "2026-12-16",
+    "time": "15:09",
+    "category": "Article",
+    "topic": "ai",
+    "title": "You don't have to want to be a developer to build something anymore 🛠️",
+    "url": "https://dev.to/codenewbie/you-dont-have-to-want-to-be-a-developer-to-build-something-anymore-10ac",
+    "image": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F8jgz9j5rng5zraajot38.png",
+    "videoUrl": "",
+    "sourceId": "5206200",
+    "summary": "Hi friends! A few weeks ago, I shared that the podcast I learned to code with is back."
+  },
+  {
+    "date": "2026-12-16",
+    "time": "12:59",
+    "category": "Video",
+    "topic": "devops",
+    "title": "One Commit Made Claude Code Leak My Secrets. OpenAPPA Blocked It.",
+    "url": "https://www.youtube.com/watch?v=jwaZ_eBeIII",
+    "image": "https://i3.ytimg.com/vi/jwaZ_eBeIII/hqdefault.jpg",
+    "videoUrl": "https://www.youtube.com/watch?v=jwaZ_eBeIII",
+    "sourceId": "jwaZ_eBeIII",
+    "summary": "One sentence in a Git commit message was enough to make Claude Code leak secrets: its auto mode pasted a file of credentials into a public GitHub issue, after blocking the same request a minute earlier. This video puts the two ways of keeping AI..."
+  },
+  {
+    "date": "2026-12-16",
+    "time": "11:02",
+    "category": "Repo",
+    "topic": "python",
+    "title": "jumpserver/jumpserver",
+    "url": "https://github.com/jumpserver/jumpserver",
+    "image": "https://opengraph.githubassets.com/1/jumpserver/jumpserver",
+    "videoUrl": "",
+    "sourceId": "jumpserver/jumpserver",
+    "summary": "JumpServer is an Open-source Privileged Access Management (PAM) platform with AI-powered capabilities, providing DevOps and IT teams a unified workspace to securely access SSH, RDP, Kubernetes, databases, websites, RemoteApp, VirtualApp, and more."
+  },
+  {
     "date": "2026-12-16",
     "time": "07:53",
     "category": "Video",
