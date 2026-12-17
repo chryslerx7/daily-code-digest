@@ -634,7 +634,12 @@ function renderPills() {
 
 function renderGrid() {
   const query = state.query.trim().toLowerCase();
+  const spotlightEntry = state.entries[0] || null;
+  const defaultFeed = !query && state.format === 'All' && state.topic === 'All' && !state.savedOnly;
   const filtered = state.entries.filter((entry) => {
+    // The newest entry is already featured in the spotlight; only repeat it in
+    // the grid once a search query or filter is active.
+    if (defaultFeed && entry === spotlightEntry) return false;
     if (state.format !== 'All' && entry.category !== state.format) return false;
     if (state.topic !== 'All' && entry.topic !== state.topic) return false;
     if (state.savedOnly && !isSaved(entry)) return false;
