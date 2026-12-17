@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**11 curated resources · 4 active days · up to 5 per day** · top topic: Python · timestamps in Asia/Manila (PHT).
+**12 curated resources · 4 active days · up to 5 per day** · top topic: Python · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -46,3 +46,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[13:47 PHT]** [Repo | #python]: [morluto/rea](https://github.com/morluto/rea)
   > Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries.
+
+- **[18:36 PHT]** [Repo | #devops]: [dagucloud/dagu](https://github.com/dagucloud/dagu)
+  > Self-hostable workflow orchestrator for teams whose main work isn't orchestration. Declarative YAML over your scripts, SSH commands, containers, etc; keep workflows separate from business logic.

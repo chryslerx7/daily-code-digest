@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-17",
+    "time": "18:36",
+    "category": "Repo",
+    "topic": "devops",
+    "title": "dagucloud/dagu",
+    "url": "https://github.com/dagucloud/dagu",
+    "image": "https://opengraph.githubassets.com/1/dagucloud/dagu",
+    "videoUrl": "",
+    "sourceId": "dagucloud/dagu",
+    "summary": "Self-hostable workflow orchestrator for teams whose main work isn't orchestration. Declarative YAML over your scripts, SSH commands, containers, etc; keep workflows separate from business logic."
+  },
+  {
+    "date": "2026-12-17",
     "time": "13:47",
     "category": "Repo",
     "topic": "python",
