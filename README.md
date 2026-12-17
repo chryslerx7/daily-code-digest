@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**12 curated resources · 4 active days · up to 5 per day** · top topic: Python · timestamps in Asia/Manila (PHT).
+**13 curated resources · 5 active days · up to 5 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -49,3 +49,8 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[18:36 PHT]** [Repo | #devops]: [dagucloud/dagu](https://github.com/dagucloud/dagu)
   > Self-hostable workflow orchestrator for teams whose main work isn't orchestration. Declarative YAML over your scripts, SSH commands, containers, etc; keep workflows separate from business logic.
+
+### 2026-12-18
+
+- **[01:11 PHT]** [Video | #ai]: [DeepSeek’s New AI: This Is Where It Gets Insane](https://www.youtube.com/watch?v=WsdgTvE8N4A)
+  > ❤️ Check out Lambda here and sign up for their GPU Cloud: https://lambda. com/papers 📝 DeepSeek V4.
