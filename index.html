@@ -87,6 +87,13 @@
         word-spacing: 0;
       }
 
+      /* Lightweight hero glow: pure radial gradients, no blur filter to repaint while scrolling. */
+      .hero-glow {
+        background-image:
+          radial-gradient(ellipse 70% 60% at 20% 0%, rgba(99, 102, 241, 0.2), transparent 70%),
+          radial-gradient(ellipse 50% 50% at 85% 10%, rgba(34, 211, 238, 0.12), transparent 70%);
+      }
+
       /* Subtle custom scrollbar so the dark canvas stays uninterrupted. */
       * {
         scrollbar-width: thin;
@@ -144,14 +151,8 @@
   </head>
 
   <body class="min-h-screen bg-[#09090b] font-sans text-zinc-100 antialiased">
-    <!-- Ambient background: radial indigo/cyan glow over a faint hairline grid. -->
+    <!-- Ambient background: faint hairline grid; the hero paints its own lightweight glow. -->
     <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden="true">
-      <div
-        class="absolute -top-56 left-1/2 h-[620px] w-[1100px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(99,102,241,0.24),transparent)] blur-2xl"
-      ></div>
-      <div
-        class="absolute -top-32 right-[-14%] h-[460px] w-[560px] rounded-full bg-[radial-gradient(closest-side,rgba(34,211,238,0.16),transparent)] blur-2xl"
-      ></div>
       <div
         class="absolute inset-0 bg-[linear-gradient(to_right,rgba(63,63,70,0.16)_1px,transparent_1px),linear-gradient(to_bottom,rgba(63,63,70,0.16)_1px,transparent_1px)] bg-[size:64px_64px] [mask-image:radial-gradient(ellipse_at_top,black,transparent_72%)]"
       ></div>
@@ -159,7 +160,7 @@
 
     <!-- ============================== HEADER ============================== -->
     <header
-      class="sticky top-0 z-40 border-b border-zinc-800/80 bg-[#09090b]/70 backdrop-blur-md supports-[backdrop-filter]:bg-[#09090b]/55"
+      class="sticky top-0 z-40 border-b border-zinc-800/90 bg-zinc-950/90 backdrop-blur-sm"
     >
       <div class="mx-auto flex h-16 w-full max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
         <a href="./" class="group flex items-center gap-3 rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400/70">
@@ -205,7 +206,7 @@
 
     <main class="mx-auto w-full max-w-7xl px-4 pb-24 sm:px-6 lg:px-8">
       <!-- =============================== HERO =============================== -->
-      <section class="animate-fade-up pt-12 sm:pt-16">
+      <section class="hero-glow animate-fade-up pt-12 pb-10">
         <div
           class="inline-flex items-center gap-2 rounded-full border border-zinc-800/80 bg-zinc-900/50 px-3 py-1 text-[11px] font-medium text-zinc-400"
         >
