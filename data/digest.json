@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-18",
+    "time": "23:04",
+    "category": "Video",
+    "topic": "ai",
+    "title": "Deep Dive into LLMs like ChatGPT",
+    "url": "https://www.youtube.com/watch?v=7xTGNNLPyMI",
+    "image": "https://i4.ytimg.com/vi/7xTGNNLPyMI/hqdefault.jpg",
+    "videoUrl": "https://www.youtube.com/watch?v=7xTGNNLPyMI",
+    "sourceId": "7xTGNNLPyMI",
+    "summary": "This is a general audience deep dive into the Large Language Model (LLM) AI technology that powers ChatGPT and related products. It is covers the full training stack of how the models are developed, along with mental models of how to think about..."
+  },
+  {
+    "date": "2026-12-18",
     "time": "20:47",
     "category": "Repo",
     "topic": "devops",
