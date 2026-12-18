@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**22 curated resources · 6 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
+**23 curated resources · 6 active days · up to 12 per day** · top topic: Python · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -83,3 +83,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[02:52 PHT]** [Video | #node]: [Build AI Agents From Scratch with JavaScript – Full Course](https://www.youtube.com/watch?v=mIIqpQvEkH8)
   > ✏️ Study this course interactively on Scrimba: https://scrimba. com/fcc-ai-agents Learn how AI agents work by building one from scratch with the OpenAI API, from tool calling and the agent loop to a real, grounded product.
+
+- **[04:30 PHT]** [Article | #python]: [How SynthID hides a watermark in AI text (and why it skips code)](https://dev.to/googleai/how-synthid-hides-a-watermark-in-ai-text-and-why-it-skips-code-475d)
+  > A couple of years ago you could catch AI images by counting fingers. Models got better, and people...

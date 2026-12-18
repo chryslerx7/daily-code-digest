@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-19",
+    "time": "04:30",
+    "category": "Article",
+    "topic": "python",
+    "title": "How SynthID hides a watermark in AI text (and why it skips code)",
+    "url": "https://dev.to/googleai/how-synthid-hides-a-watermark-in-ai-text-and-why-it-skips-code-475d",
+    "image": "https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Ffpvwf44bnlmlspw0846o.png",
+    "videoUrl": "https://youtu.be/JG828EQl9gg?si=naeXq24By3_IJJIc",
+    "sourceId": "5296922",
+    "summary": "A couple of years ago you could catch AI images by counting fingers. Models got better, and people..."
+  },
+  {
+    "date": "2026-12-19",
     "time": "02:52",
     "category": "Video",
     "topic": "node",
