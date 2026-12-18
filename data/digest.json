@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-19",
+    "time": "06:05",
+    "category": "Video",
+    "topic": "devops",
+    "title": "OpenAI Skydive: Amazing, but I'm Back to My Mouse (+ Terraform Outage, Anna's Archive)",
+    "url": "https://www.youtube.com/watch?v=jR2-FQ7gnRs",
+    "image": "https://i3.ytimg.com/vi/jR2-FQ7gnRs/hqdefault.jpg",
+    "videoUrl": "https://www.youtube.com/watch?v=jR2-FQ7gnRs",
+    "sourceId": "jR2-FQ7gnRs",
+    "summary": "OpenAI's Skydive lets ChatGPT operate your Mac by voice. It looks amazing, until you see that $100 a month buys about five hours a week of it."
+  },
+  {
+    "date": "2026-12-19",
     "time": "04:30",
     "category": "Article",
     "topic": "python",
