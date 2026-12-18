@@ -1,5 +1,17 @@
 [
   {
+    "date": "2026-12-19",
+    "time": "00:15",
+    "category": "Repo",
+    "topic": "typescript",
+    "title": "fastrepl/anarlog",
+    "url": "https://github.com/fastrepl/anarlog",
+    "image": "https://opengraph.githubassets.com/1/fastrepl/anarlog",
+    "videoUrl": "",
+    "sourceId": "fastrepl/anarlog",
+    "summary": "Open-source, local-first AI notepad for private meetings. Bot-free, local SQLite, BYOK & native Rust/GPUI alternative to Granola."
+  },
+  {
     "date": "2026-12-18",
     "time": "23:04",
     "category": "Video",
