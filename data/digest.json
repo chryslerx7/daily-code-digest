@@ -1,5 +1,53 @@
 [
   {
+    "date": "2026-12-18",
+    "time": "03:17",
+    "category": "Article",
+    "topic": "typescript",
+    "title": "TypeScript Is Not Your Friend: The Illusion of Safety",
+    "url": "https://dev.to/sylwia-lask/typescript-is-not-your-friend-the-illusion-of-safety-5d58",
+    "image": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fgixavd8ux7lg5yb6hiry.png",
+    "videoUrl": "",
+    "sourceId": "5234801",
+    "summary": "Is TypeScript really a reliable tool that will protect us from all the evil in the universe? Let's..."
+  },
+  {
+    "date": "2026-12-18",
+    "time": "01:11",
+    "category": "Video",
+    "topic": "ai",
+    "title": "DeepSeek’s New AI: This Is Where It Gets Insane",
+    "url": "https://www.youtube.com/watch?v=WsdgTvE8N4A",
+    "image": "https://i4.ytimg.com/vi/WsdgTvE8N4A/hqdefault.jpg",
+    "videoUrl": "https://www.youtube.com/watch?v=WsdgTvE8N4A",
+    "sourceId": "WsdgTvE8N4A",
+    "summary": "❤️ Check out Lambda here and sign up for their GPU Cloud: https://lambda. com/papers 📝 DeepSeek V4."
+  },
+  {
+    "date": "2026-12-17",
+    "time": "18:36",
+    "category": "Repo",
+    "topic": "devops",
+    "title": "dagucloud/dagu",
+    "url": "https://github.com/dagucloud/dagu",
+    "image": "https://opengraph.githubassets.com/1/dagucloud/dagu",
+    "videoUrl": "",
+    "sourceId": "dagucloud/dagu",
+    "summary": "Self-hostable workflow orchestrator for teams whose main work isn't orchestration. Declarative YAML over your scripts, SSH commands, containers, etc; keep workflows separate from business logic."
+  },
+  {
+    "date": "2026-12-17",
+    "time": "13:47",
+    "category": "Repo",
+    "topic": "python",
+    "title": "morluto/rea",
+    "url": "https://github.com/morluto/rea",
+    "image": "https://opengraph.githubassets.com/1/morluto/rea",
+    "videoUrl": "",
+    "sourceId": "morluto/rea",
+    "summary": "Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries."
+  },
+  {
     "date": "2026-12-17",
     "time": "06:20",
     "category": "Video",
