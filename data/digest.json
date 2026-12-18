@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-18",
+    "time": "18:29",
+    "category": "Repo",
+    "topic": "python",
+    "title": "future-agi/omega",
+    "url": "https://github.com/future-agi/omega",
+    "image": "https://opengraph.githubassets.com/1/future-agi/omega",
+    "videoUrl": "",
+    "sourceId": "future-agi/omega",
+    "summary": "Next-generation open-source framework for long-running, self-improving autonomous AI agents and agent teams (Apache-2."
+  },
+  {
+    "date": "2026-12-18",
     "time": "16:17",
     "category": "Repo",
     "topic": "node",
