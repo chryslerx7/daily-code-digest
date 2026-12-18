@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**17 curated resources · 5 active days · up to 12 per day** · top topic: Python · timestamps in Asia/Manila (PHT).
+**18 curated resources · 5 active days · up to 12 per day** · top topic: Python · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -66,3 +66,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[18:29 PHT]** [Repo | #python]: [future-agi/omega](https://github.com/future-agi/omega)
   > Next-generation open-source framework for long-running, self-improving autonomous AI agents and agent teams (Apache-2.
+
+- **[20:47 PHT]** [Repo | #devops]: [netdata/netdata](https://github.com/netdata/netdata)
+  > Full-stack observability · Metrics · Logs · Traces · Flows · Topology · Infrastructure · APM · NPM · DBM · RUM · Synthetics · Cloud · AI SRE · OpenTelemetry · SNMP · NetFlow/IPFIX/sFlow · IPMI · Redfish · 2000+ integrations

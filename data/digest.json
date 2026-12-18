@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-18",
+    "time": "20:47",
+    "category": "Repo",
+    "topic": "devops",
+    "title": "netdata/netdata",
+    "url": "https://github.com/netdata/netdata",
+    "image": "https://opengraph.githubassets.com/1/netdata/netdata",
+    "videoUrl": "",
+    "sourceId": "netdata/netdata",
+    "summary": "Full-stack observability · Metrics · Logs · Traces · Flows · Topology · Infrastructure · APM · NPM · DBM · RUM · Synthetics · Cloud · AI SRE · OpenTelemetry · SNMP · NetFlow/IPFIX/sFlow · IPMI · Redfish · 2000+ integrations"
+  },
+  {
+    "date": "2026-12-18",
     "time": "18:29",
     "category": "Repo",
     "topic": "python",
