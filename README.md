@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**21 curated resources · 6 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
+**22 curated resources · 6 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -80,3 +80,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[01:41 PHT]** [Article | #nextjs]: [Car-Free Check: Can You Get There Without a Car, at the Hour You Need To?](https://dev.to/aws-builders/car-free-check-can-you-get-there-without-a-car-at-the-hour-you-need-to-2n4f)
   > A trip check for people in Mercer County, NJ who don't drive, built with the AWS Amplify skill in the AWS Agent Toolkit and deployed on AWS Amplify with Amazon Location Service.
+
+- **[02:52 PHT]** [Video | #node]: [Build AI Agents From Scratch with JavaScript – Full Course](https://www.youtube.com/watch?v=mIIqpQvEkH8)
+  > ✏️ Study this course interactively on Scrimba: https://scrimba. com/fcc-ai-agents Learn how AI agents work by building one from scratch with the OpenAI API, from tool calling and the agent loop to a real, grounded product.

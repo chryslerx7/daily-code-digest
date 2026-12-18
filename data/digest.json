@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-19",
+    "time": "02:52",
+    "category": "Video",
+    "topic": "node",
+    "title": "Build AI Agents From Scratch with JavaScript – Full Course",
+    "url": "https://www.youtube.com/watch?v=mIIqpQvEkH8",
+    "image": "https://i2.ytimg.com/vi/mIIqpQvEkH8/hqdefault.jpg",
+    "videoUrl": "https://www.youtube.com/watch?v=mIIqpQvEkH8",
+    "sourceId": "mIIqpQvEkH8",
+    "summary": "✏️ Study this course interactively on Scrimba: https://scrimba. com/fcc-ai-agents Learn how AI agents work by building one from scratch with the OpenAI API, from tool calling and the agent loop to a real, grounded product."
+  },
+  {
+    "date": "2026-12-19",
     "time": "01:41",
     "category": "Article",
     "topic": "nextjs",
