@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-19",
+    "time": "01:41",
+    "category": "Article",
+    "topic": "nextjs",
+    "title": "Car-Free Check: Can You Get There Without a Car, at the Hour You Need To?",
+    "url": "https://dev.to/aws-builders/car-free-check-can-you-get-there-without-a-car-at-the-hour-you-need-to-2n4f",
+    "image": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fraw.githubusercontent.com%2Fxbill9%2Fcar-free-check%2Fmain%2Fdocs%2Farticle%2Fcover-devto.25555839.jpg",
+    "videoUrl": "",
+    "sourceId": "5273987",
+    "summary": "A trip check for people in Mercer County, NJ who don't drive, built with the AWS Amplify skill in the AWS Agent Toolkit and deployed on AWS Amplify with Amazon Location Service."
+  },
+  {
+    "date": "2026-12-19",
     "time": "00:15",
     "category": "Repo",
     "topic": "typescript",
