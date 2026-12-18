@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-19",
+    "time": "07:42",
+    "category": "Repo",
+    "topic": "ai",
+    "title": "openhackai/OpenHack",
+    "url": "https://github.com/openhackai/OpenHack",
+    "image": "https://opengraph.githubassets.com/1/openhackai/OpenHack",
+    "videoUrl": "",
+    "sourceId": "openhackai/OpenHack",
+    "summary": "The 1 Open Source Pentest Harness"
+  },
+  {
+    "date": "2026-12-19",
     "time": "06:05",
     "category": "Video",
     "topic": "devops",

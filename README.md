@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**24 curated resources · 6 active days · up to 12 per day** · top topic: Python · timestamps in Asia/Manila (PHT).
+**25 curated resources · 6 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -89,3 +89,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[06:05 PHT]** [Video | #devops]: [OpenAI Skydive: Amazing, but I'm Back to My Mouse (+ Terraform Outage, Anna's Archive)](https://www.youtube.com/watch?v=jR2-FQ7gnRs)
   > OpenAI's Skydive lets ChatGPT operate your Mac by voice. It looks amazing, until you see that $100 a month buys about five hours a week of it.
+
+- **[07:42 PHT]** [Repo | #ai]: [openhackai/OpenHack](https://github.com/openhackai/OpenHack)
+  > The 1 Open Source Pentest Harness
