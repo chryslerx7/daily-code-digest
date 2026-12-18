@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-18",
+    "time": "13:16",
+    "category": "Video",
+    "topic": "nextjs",
+    "title": "Stanford CS146S: How always-on agents work",
+    "url": "https://www.youtube.com/watch?v=L1OBRtfPS34",
+    "image": "https://i1.ytimg.com/vi/L1OBRtfPS34/hqdefault.jpg",
+    "videoUrl": "https://www.youtube.com/watch?v=L1OBRtfPS34",
+    "sourceId": "L1OBRtfPS34",
+    "summary": "Learn more about the product, infrastructure, and harness details used to build Grok Bot, a new type of always-on and proactive agent."
+  },
+  {
+    "date": "2026-12-18",
     "time": "03:17",
     "category": "Article",
     "topic": "typescript",
