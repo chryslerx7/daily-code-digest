@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**15 curated resources · 5 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
+**16 curated resources · 5 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -60,3 +60,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[13:16 PHT]** [Video | #nextjs]: [Stanford CS146S: How always-on agents work](https://www.youtube.com/watch?v=L1OBRtfPS34)
   > Learn more about the product, infrastructure, and harness details used to build Grok Bot, a new type of always-on and proactive agent.
+
+- **[16:17 PHT]** [Repo | #node]: [juspay/hyperswitch-prism](https://github.com/juspay/hyperswitch-prism)
+  > One library | Many payment processors | Scale to multiple processors with few lines of code.

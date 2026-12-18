@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-18",
+    "time": "16:17",
+    "category": "Repo",
+    "topic": "node",
+    "title": "juspay/hyperswitch-prism",
+    "url": "https://github.com/juspay/hyperswitch-prism",
+    "image": "https://opengraph.githubassets.com/1/juspay/hyperswitch-prism",
+    "videoUrl": "",
+    "sourceId": "juspay/hyperswitch-prism",
+    "summary": "One library | Many payment processors | Scale to multiple processors with few lines of code."
+  },
+  {
+    "date": "2026-12-18",
     "time": "13:16",
     "category": "Video",
     "topic": "nextjs",
