@@ -4,7 +4,7 @@
 /**
  * Daily Dev Digest updater.
  *
- * Appends at most five curated learning resources per Manila calendar day to
+ * Appends at most twelve curated learning resources per Manila calendar day to
  * `data/digest.json`, then regenerates `README.md` from that file so the log and
  * the Learning Hub site can never drift apart.
  *
@@ -25,7 +25,7 @@ const DIGEST = path.join(ROOT, 'data', 'digest.json');
 const USER_AGENT = 'daily-dev-digest';
 const REQUEST_TIMEOUT_MS = 20_000;
 const TIME_ZONE = 'Asia/Manila';
-const MAX_ENTRIES_PER_DAY = 5;
+const MAX_ENTRIES_PER_DAY = 12;
 const MAX_FETCH_ATTEMPTS = 9;
 
 const TOPICS = ['ai', 'typescript', 'nextjs', 'node', 'python', 'devops'];
