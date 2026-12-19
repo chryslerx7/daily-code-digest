@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**27 curated resources · 6 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
+**28 curated resources · 6 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -98,3 +98,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[13:05 PHT]** [Video | #nextjs]: [Cursor: coding agents tutorial (2026)](https://www.youtube.com/watch?v=kF2WQgk1LtY)
   > Learn how to use coding agents in 30 minutes! This course teaches you how to build software with agents: plan new features, fix bugs, review and test code, and more.
+
+- **[15:55 PHT]** [Repo | #node]: [vercel/next.js](https://github.com/vercel/next.js)
+  > The React Framework

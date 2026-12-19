@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-19",
+    "time": "15:55",
+    "category": "Repo",
+    "topic": "node",
+    "title": "vercel/next.js",
+    "url": "https://github.com/vercel/next.js",
+    "image": "https://opengraph.githubassets.com/1/vercel/next.js",
+    "videoUrl": "",
+    "sourceId": "vercel/next.js",
+    "summary": "The React Framework"
+  },
+  {
+    "date": "2026-12-19",
     "time": "13:05",
     "category": "Video",
     "topic": "nextjs",
