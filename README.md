@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**33 curated resources · 7 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
+**34 curated resources · 7 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -118,3 +118,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[02:22 PHT]** [Video | #nextjs]: [/swarm is amazing (kinda)](https://www.youtube.com/watch?v=XR8DKGE-fMM)
   > Swarms are a hot topic right now, but when should you actually be using them? Let's talk about it Thank you Depot for sponsoring!
+
+- **[03:49 PHT]** [Repo | #node]: [pnpm/pnpm](https://github.com/pnpm/pnpm)
+  > Fast, disk space efficient package manager

@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-20",
+    "time": "03:49",
+    "category": "Repo",
+    "topic": "node",
+    "title": "pnpm/pnpm",
+    "url": "https://github.com/pnpm/pnpm",
+    "image": "https://opengraph.githubassets.com/1/pnpm/pnpm",
+    "videoUrl": "",
+    "sourceId": "pnpm/pnpm",
+    "summary": "Fast, disk space efficient package manager"
+  },
+  {
+    "date": "2026-12-20",
     "time": "02:22",
     "category": "Video",
     "topic": "nextjs",
