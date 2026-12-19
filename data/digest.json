@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-19",
+    "time": "17:59",
+    "category": "Repo",
+    "topic": "python",
+    "title": "astral-sh/uv",
+    "url": "https://github.com/astral-sh/uv",
+    "image": "https://opengraph.githubassets.com/1/astral-sh/uv",
+    "videoUrl": "",
+    "sourceId": "astral-sh/uv",
+    "summary": "An extremely fast Python package and project manager, written in Rust."
+  },
+  {
+    "date": "2026-12-19",
     "time": "15:55",
     "category": "Repo",
     "topic": "node",

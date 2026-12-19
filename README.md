@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**28 curated resources · 6 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
+**29 curated resources · 6 active days · up to 12 per day** · top topic: Python · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -101,3 +101,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[15:55 PHT]** [Repo | #node]: [vercel/next.js](https://github.com/vercel/next.js)
   > The React Framework
+
+- **[17:59 PHT]** [Repo | #python]: [astral-sh/uv](https://github.com/astral-sh/uv)
+  > An extremely fast Python package and project manager, written in Rust.
