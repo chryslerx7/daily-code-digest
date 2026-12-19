@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**34 curated resources · 7 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
+**35 curated resources · 7 active days · up to 12 per day** · top topic: Python · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -121,3 +121,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[03:49 PHT]** [Repo | #node]: [pnpm/pnpm](https://github.com/pnpm/pnpm)
   > Fast, disk space efficient package manager
+
+- **[05:25 PHT]** [Repo | #python]: [headroomlabs-ai/headroom](https://github.com/headroomlabs-ai/headroom)
+  > Compress tool outputs, logs, files, and RAG chunks before they reach the LLM. 20% fewer tokens for coding agents, 60-95% fewer tokens for JSON, same answers.
