@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-19",
+    "time": "20:10",
+    "category": "Repo",
+    "topic": "devops",
+    "title": "nubenetes/awesome-kubernetes",
+    "url": "https://github.com/nubenetes/awesome-kubernetes",
+    "image": "https://opengraph.githubassets.com/1/nubenetes/awesome-kubernetes",
+    "videoUrl": "",
+    "sourceId": "nubenetes/awesome-kubernetes",
+    "summary": "A curated list of awesome references collected since 2018."
+  },
+  {
+    "date": "2026-12-19",
     "time": "17:59",
     "category": "Repo",
     "topic": "python",
