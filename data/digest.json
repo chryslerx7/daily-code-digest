@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-19",
+    "time": "22:16",
+    "category": "Article",
+    "topic": "ai",
+    "title": "Will MCP Apps Kill the Web? Let's Find Out (Live Demo🚀)",
+    "url": "https://dev.to/sylwia-lask/will-mcp-apps-kill-the-web-lets-find-out-live-demo-1dp2",
+    "image": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fdhauxhz8j4sy9o6l66ub.png",
+    "videoUrl": "",
+    "sourceId": "5276404",
+    "summary": "Will nobody use browsers anymore, with pieces of websites popping up inside our conversations with..."
+  },
+  {
+    "date": "2026-12-19",
     "time": "20:10",
     "category": "Repo",
     "topic": "devops",
