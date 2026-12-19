@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-19",
+    "time": "13:05",
+    "category": "Video",
+    "topic": "nextjs",
+    "title": "Cursor: coding agents tutorial (2026)",
+    "url": "https://www.youtube.com/watch?v=kF2WQgk1LtY",
+    "image": "https://i4.ytimg.com/vi/kF2WQgk1LtY/hqdefault.jpg",
+    "videoUrl": "https://www.youtube.com/watch?v=kF2WQgk1LtY",
+    "sourceId": "kF2WQgk1LtY",
+    "summary": "Learn how to use coding agents in 30 minutes! This course teaches you how to build software with agents: plan new features, fix bugs, review and test code, and more."
+  },
+  {
+    "date": "2026-12-19",
     "time": "09:15",
     "category": "Article",
     "topic": "typescript",
