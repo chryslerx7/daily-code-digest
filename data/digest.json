@@ -1,5 +1,17 @@
 [
   {
+    "date": "2026-12-20",
+    "time": "00:58",
+    "category": "Video",
+    "topic": "typescript",
+    "title": "Watch me ship a 21,000-line feature with mattpocock/skills",
+    "url": "https://www.youtube.com/watch?v=jVBlkOF8sHk",
+    "image": "https://i3.ytimg.com/vi/jVBlkOF8sHk/hqdefault.jpg",
+    "videoUrl": "https://www.youtube.com/watch?v=jVBlkOF8sHk",
+    "sourceId": "jVBlkOF8sHk",
+    "summary": "Walking through my complete development process: from capturing feature requirements using domain-driven design, through prototyping and AI-assisted implementation, to human review and system improvements. A real-world feature build end-to-end."
+  },
+  {
     "date": "2026-12-19",
     "time": "22:16",
     "category": "Article",

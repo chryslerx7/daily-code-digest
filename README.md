@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**31 curated resources · 6 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
+**32 curated resources · 7 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -110,3 +110,8 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[22:16 PHT]** [Article | #ai]: [Will MCP Apps Kill the Web? Let's Find Out (Live Demo🚀)](https://dev.to/sylwia-lask/will-mcp-apps-kill-the-web-lets-find-out-live-demo-1dp2)
   > Will nobody use browsers anymore, with pieces of websites popping up inside our conversations with...
+
+### 2026-12-20
+
+- **[00:58 PHT]** [Video | #typescript]: [Watch me ship a 21,000-line feature with mattpocock/skills](https://www.youtube.com/watch?v=jVBlkOF8sHk)
+  > Walking through my complete development process: from capturing feature requirements using domain-driven design, through prototyping and AI-assisted implementation, to human review and system improvements. A real-world feature build end-to-end.
