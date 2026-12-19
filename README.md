@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**35 curated resources · 7 active days · up to 12 per day** · top topic: Python · timestamps in Asia/Manila (PHT).
+**36 curated resources · 7 active days · up to 12 per day** · top topic: Python · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -124,3 +124,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[05:25 PHT]** [Repo | #python]: [headroomlabs-ai/headroom](https://github.com/headroomlabs-ai/headroom)
   > Compress tool outputs, logs, files, and RAG chunks before they reach the LLM. 20% fewer tokens for coding agents, 60-95% fewer tokens for JSON, same answers.
+
+- **[07:00 PHT]** [Video | #devops]: [I Expected Open-Weight Coding Models to Be Cheaper. They Cost 2x More](https://www.youtube.com/watch?v=7APOB-yiQBg)
+  > Open-weight models have a reputation for being cheaper alternatives to proprietary AI, but are they actually? This video puts four models head-to-head on real, unsolved issues in a real Rust codebase: GPT-6 Astra and GPT-6.

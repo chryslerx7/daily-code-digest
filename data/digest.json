@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-20",
+    "time": "07:00",
+    "category": "Video",
+    "topic": "devops",
+    "title": "I Expected Open-Weight Coding Models to Be Cheaper. They Cost 2x More",
+    "url": "https://www.youtube.com/watch?v=7APOB-yiQBg",
+    "image": "https://i4.ytimg.com/vi/7APOB-yiQBg/hqdefault.jpg",
+    "videoUrl": "https://www.youtube.com/watch?v=7APOB-yiQBg",
+    "sourceId": "7APOB-yiQBg",
+    "summary": "Open-weight models have a reputation for being cheaper alternatives to proprietary AI, but are they actually? This video puts four models head-to-head on real, unsolved issues in a real Rust codebase: GPT-6 Astra and GPT-6."
+  },
+  {
+    "date": "2026-12-20",
     "time": "05:25",
     "category": "Repo",
     "topic": "python",
