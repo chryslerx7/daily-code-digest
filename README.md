@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**25 curated resources · 6 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
+**26 curated resources · 6 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -92,3 +92,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[07:42 PHT]** [Repo | #ai]: [openhackai/OpenHack](https://github.com/openhackai/OpenHack)
   > The 1 Open Source Pentest Harness
+
+- **[09:15 PHT]** [Article | #typescript]: [is-kit Joins Standard Schema!!! 🎉🐈🚪](https://dev.to/necoz/is-kit-joins-standard-schema-5o4)
+  > Hoi hoi! 😸 YAY!!!
