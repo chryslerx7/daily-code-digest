@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-20",
+    "time": "16:12",
+    "category": "Article",
+    "topic": "nextjs",
+    "title": "Next.js 16.5 Go Route Handlers: What route.go Really Runs",
+    "url": "https://dev.to/parsajiravand/nextjs-165-go-route-handlers-what-routego-really-runs-4nah",
+    "image": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fbestpractic.org%2Fmedia%2Fcovers%2Fnextjs-weekly-go-route-handlers.png",
+    "videoUrl": "",
+    "sourceId": "5292951",
+    "summary": "Next. js 16."
+  },
+  {
+    "date": "2026-12-20",
     "time": "12:55",
     "category": "Repo",
     "topic": "typescript",
