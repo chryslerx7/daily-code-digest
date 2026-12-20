@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**37 curated resources · 7 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
+**38 curated resources · 7 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -130,3 +130,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[08:55 PHT]** [Video | #ai]: [Let's reproduce GPT-2 (124M)](https://www.youtube.com/watch?v=l8pRSuU81PU)
   > We reproduce the GPT-2 (124M) from scratch. This video covers the whole process: First we build the GPT-2 network, then we optimize its training to be really fast, then we set up the training run following the GPT-2 and GPT-3 paper and their...
+
+- **[12:55 PHT]** [Repo | #typescript]: [oven-sh/bun](https://github.com/oven-sh/bun)
+  > Incredibly fast JavaScript runtime, bundler, test runner, and package manager – all in one

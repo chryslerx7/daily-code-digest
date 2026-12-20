@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-20",
+    "time": "12:55",
+    "category": "Repo",
+    "topic": "typescript",
+    "title": "oven-sh/bun",
+    "url": "https://github.com/oven-sh/bun",
+    "image": "https://opengraph.githubassets.com/1/oven-sh/bun",
+    "videoUrl": "",
+    "sourceId": "oven-sh/bun",
+    "summary": "Incredibly fast JavaScript runtime, bundler, test runner, and package manager – all in one"
+  },
+  {
+    "date": "2026-12-20",
     "time": "08:55",
     "category": "Video",
     "topic": "ai",
