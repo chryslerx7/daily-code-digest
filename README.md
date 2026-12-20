@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**39 curated resources · 7 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
+**40 curated resources · 7 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -136,3 +136,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[16:12 PHT]** [Article | #nextjs]: [Next.js 16.5 Go Route Handlers: What route.go Really Runs](https://dev.to/parsajiravand/nextjs-165-go-route-handlers-what-routego-really-runs-4nah)
   > Next. js 16.
+
+- **[18:04 PHT]** [Video | #node]: [Are Humans Really The Bottleneck In AI Coding?](https://www.youtube.com/watch?v=Q-vCfijvj2w)
+  > Even if the AI had done everything I asked perfectly the first time, I still would've sent a lot of it back. Human interaction is at the core of software development.

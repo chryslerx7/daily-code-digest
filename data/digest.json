@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-20",
+    "time": "18:04",
+    "category": "Video",
+    "topic": "node",
+    "title": "Are Humans Really The Bottleneck In AI Coding?",
+    "url": "https://www.youtube.com/watch?v=Q-vCfijvj2w",
+    "image": "https://i2.ytimg.com/vi/Q-vCfijvj2w/hqdefault.jpg",
+    "videoUrl": "https://www.youtube.com/watch?v=Q-vCfijvj2w",
+    "sourceId": "Q-vCfijvj2w",
+    "summary": "Even if the AI had done everything I asked perfectly the first time, I still would've sent a lot of it back. Human interaction is at the core of software development."
+  },
+  {
+    "date": "2026-12-20",
     "time": "16:12",
     "category": "Article",
     "topic": "nextjs",
