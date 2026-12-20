@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-21",
+    "time": "02:20",
+    "category": "Article",
+    "topic": "nextjs",
+    "title": "Build Your First Next.js App Router Project: Routes, Layouts, and Dynamic Pages Step by Step",
+    "url": "https://dev.to/jaypateldev/build-your-first-nextjs-app-router-project-routes-layouts-and-dynamic-pages-step-by-step-5fn8",
+    "image": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F38vzzsbi8hfglz6inqp3.png",
+    "videoUrl": "",
+    "sourceId": "5274025",
+    "summary": "The nextjs app router lets you build pages by creating folders. Each folder becomes a URL, and a few..."
+  },
+  {
+    "date": "2026-12-21",
     "time": "01:15",
     "category": "Article",
     "topic": "typescript",
