@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**47 curated resources · 8 active days · up to 12 per day** · top topic: Python · timestamps in Asia/Manila (PHT).
+**48 curated resources · 8 active days · up to 12 per day** · top topic: Python · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -162,3 +162,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[05:42 PHT]** [Article | #python]: [I Built An Immutable Hashmap That Outperforms Python 3.15 Native Frozendict](https://dev.to/wiseai/i-built-an-immutable-hashmap-that-outperforms-python-315-native-frozendict-355m)
   > Hello 👋! So there I was, staring at Python 3.
+
+- **[07:33 PHT]** [Repo | #devops]: [go-gitea/gitea](https://github.com/go-gitea/gitea)
+  > Git with a cup of tea!

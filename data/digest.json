@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-21",
+    "time": "07:33",
+    "category": "Repo",
+    "topic": "devops",
+    "title": "go-gitea/gitea",
+    "url": "https://github.com/go-gitea/gitea",
+    "image": "https://opengraph.githubassets.com/1/go-gitea/gitea",
+    "videoUrl": "",
+    "sourceId": "go-gitea/gitea",
+    "summary": "Git with a cup of tea!"
+  },
+  {
+    "date": "2026-12-21",
     "time": "05:42",
     "category": "Article",
     "topic": "python",
