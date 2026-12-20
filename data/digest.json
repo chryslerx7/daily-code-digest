@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-21",
+    "time": "04:02",
+    "category": "Repo",
+    "topic": "node",
+    "title": "xberg-io/xberg",
+    "url": "https://github.com/xberg-io/xberg",
+    "image": "https://opengraph.githubassets.com/1/xberg-io/xberg",
+    "videoUrl": "",
+    "sourceId": "xberg-io/xberg",
+    "summary": "The fast, precise document-intelligence engine for every language: text, tables and metadata from 100+ formats, with OCR, transcription and code intelligence."
+  },
+  {
+    "date": "2026-12-21",
     "time": "02:20",
     "category": "Article",
     "topic": "nextjs",

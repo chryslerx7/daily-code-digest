@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**45 curated resources · 8 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
+**46 curated resources · 8 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -156,3 +156,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[02:20 PHT]** [Article | #nextjs]: [Build Your First Next.js App Router Project: Routes, Layouts, and Dynamic Pages Step by Step](https://dev.to/jaypateldev/build-your-first-nextjs-app-router-project-routes-layouts-and-dynamic-pages-step-by-step-5fn8)
   > The nextjs app router lets you build pages by creating folders. Each folder becomes a URL, and a few...
+
+- **[04:02 PHT]** [Repo | #node]: [xberg-io/xberg](https://github.com/xberg-io/xberg)
+  > The fast, precise document-intelligence engine for every language: text, tables and metadata from 100+ formats, with OCR, transcription and code intelligence.
