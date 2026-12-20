@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**43 curated resources · 7 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
+**44 curated resources · 8 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -148,3 +148,8 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[23:41 PHT]** [Repo | #ai]: [pingdotgg/t3code](https://github.com/pingdotgg/t3code)
   > The best way to control Claude Code, Codex and more from any computer or phone
+
+### 2026-12-21
+
+- **[01:15 PHT]** [Article | #typescript]: [Does a Second Gemini Agent Improve Travel Disruption Triage?](https://dev.to/gde/does-a-second-gemini-agent-improve-travel-disruption-triage-72e)
+  > A 45-minute delay should trigger an alert in my synthetic travel policy. A 44-minute delay should...
