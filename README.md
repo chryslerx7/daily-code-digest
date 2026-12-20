@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**36 curated resources · 7 active days · up to 12 per day** · top topic: Python · timestamps in Asia/Manila (PHT).
+**37 curated resources · 7 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -127,3 +127,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[07:00 PHT]** [Video | #devops]: [I Expected Open-Weight Coding Models to Be Cheaper. They Cost 2x More](https://www.youtube.com/watch?v=7APOB-yiQBg)
   > Open-weight models have a reputation for being cheaper alternatives to proprietary AI, but are they actually? This video puts four models head-to-head on real, unsolved issues in a real Rust codebase: GPT-6 Astra and GPT-6.
+
+- **[08:55 PHT]** [Video | #ai]: [Let's reproduce GPT-2 (124M)](https://www.youtube.com/watch?v=l8pRSuU81PU)
+  > We reproduce the GPT-2 (124M) from scratch. This video covers the whole process: First we build the GPT-2 network, then we optimize its training to be really fast, then we set up the training run following the GPT-2 and GPT-3 paper and their...

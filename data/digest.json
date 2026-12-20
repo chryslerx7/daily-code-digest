@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-20",
+    "time": "08:55",
+    "category": "Video",
+    "topic": "ai",
+    "title": "Let's reproduce GPT-2 (124M)",
+    "url": "https://www.youtube.com/watch?v=l8pRSuU81PU",
+    "image": "https://i1.ytimg.com/vi/l8pRSuU81PU/hqdefault.jpg",
+    "videoUrl": "https://www.youtube.com/watch?v=l8pRSuU81PU",
+    "sourceId": "l8pRSuU81PU",
+    "summary": "We reproduce the GPT-2 (124M) from scratch. This video covers the whole process: First we build the GPT-2 network, then we optimize its training to be really fast, then we set up the training run following the GPT-2 and GPT-3 paper and their..."
+  },
+  {
+    "date": "2026-12-20",
     "time": "07:00",
     "category": "Video",
     "topic": "devops",
