@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**41 curated resources · 7 active days · up to 12 per day** · top topic: Python · timestamps in Asia/Manila (PHT).
+**42 curated resources · 7 active days · up to 12 per day** · top topic: Python · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -142,3 +142,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[20:19 PHT]** [Article | #python]: [I Built a 60fps Three.js & Canvas Studio for 14 YouTube Shorts—Got 16.9K Views, 16 Subs, and Pulled the Plug](https://dev.to/dj29/i-built-a-60fps-threejs-canvas-studio-for-14-youtube-shorts-got-169k-views-16-subs-and-pulled-4n49)
   > First upload went live on December 4. Less than two weeks later (12 days total), instead of editing...
+
+- **[22:36 PHT]** [Video | #devops]: [I Moved My AI Agents' CI From GitHub Actions to RWX. Nearly 3x Faster](https://www.youtube.com/watch?v=Emi8KyvSvys)
+  > After AI agents pushed a development server to load averages of 60–80 on 16 cores and left pull requests waiting over 20 minutes for CI, the search was on for a better setup. This video puts RWX — a platform for faster CI and remote agent sandboxes...

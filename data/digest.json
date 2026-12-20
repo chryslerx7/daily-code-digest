@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-20",
+    "time": "22:36",
+    "category": "Video",
+    "topic": "devops",
+    "title": "I Moved My AI Agents' CI From GitHub Actions to RWX. Nearly 3x Faster",
+    "url": "https://www.youtube.com/watch?v=Emi8KyvSvys",
+    "image": "https://i2.ytimg.com/vi/Emi8KyvSvys/hqdefault.jpg",
+    "videoUrl": "https://www.youtube.com/watch?v=Emi8KyvSvys",
+    "sourceId": "Emi8KyvSvys",
+    "summary": "After AI agents pushed a development server to load averages of 60–80 on 16 cores and left pull requests waiting over 20 minutes for CI, the search was on for a better setup. This video puts RWX — a platform for faster CI and remote agent sandboxes..."
+  },
+  {
+    "date": "2026-12-20",
     "time": "20:19",
     "category": "Article",
     "topic": "python",
