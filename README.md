@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**40 curated resources · 7 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
+**41 curated resources · 7 active days · up to 12 per day** · top topic: Python · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -139,3 +139,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[18:04 PHT]** [Video | #node]: [Are Humans Really The Bottleneck In AI Coding?](https://www.youtube.com/watch?v=Q-vCfijvj2w)
   > Even if the AI had done everything I asked perfectly the first time, I still would've sent a lot of it back. Human interaction is at the core of software development.
+
+- **[20:19 PHT]** [Article | #python]: [I Built a 60fps Three.js & Canvas Studio for 14 YouTube Shorts—Got 16.9K Views, 16 Subs, and Pulled the Plug](https://dev.to/dj29/i-built-a-60fps-threejs-canvas-studio-for-14-youtube-shorts-got-169k-views-16-subs-and-pulled-4n49)
+  > First upload went live on December 4. Less than two weeks later (12 days total), instead of editing...

@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-20",
+    "time": "20:19",
+    "category": "Article",
+    "topic": "python",
+    "title": "I Built a 60fps Three.js & Canvas Studio for 14 YouTube Shorts—Got 16.9K Views, 16 Subs, and Pulled the Plug",
+    "url": "https://dev.to/dj29/i-built-a-60fps-threejs-canvas-studio-for-14-youtube-shorts-got-169k-views-16-subs-and-pulled-4n49",
+    "image": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Faplvf4g3i0zqmx1ocv3l.png",
+    "videoUrl": "",
+    "sourceId": "5284752",
+    "summary": "First upload went live on December 4. Less than two weeks later (12 days total), instead of editing..."
+  },
+  {
+    "date": "2026-12-20",
     "time": "18:04",
     "category": "Video",
     "topic": "node",
