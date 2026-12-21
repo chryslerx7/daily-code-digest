@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**51 curated resources · 8 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
+**52 curated resources · 8 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -174,3 +174,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[16:55 PHT]** [Video | #nextjs]: [Everything I Hate About T3 Code](https://www.youtube.com/watch?v=8m89zd891xo)
   > T3 Code is my own project, but there's still plenty of things I hate about it so let's talk about every little thing I can't stand. Thank you Macroscope for sponsoring!
+
+- **[19:43 PHT]** [Video | #node]: [Laravel PHP vs Rust vs Go: Same App, Three Versions](https://www.youtube.com/watch?v=2Gq5Br-FNxs)
+  > Laravel now comes in Rust and Go as well as PHP. I built the same Chirper app in all three to see if that smooth Laravel syntax survives.

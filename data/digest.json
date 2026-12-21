@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-21",
+    "time": "19:43",
+    "category": "Video",
+    "topic": "node",
+    "title": "Laravel PHP vs Rust vs Go: Same App, Three Versions",
+    "url": "https://www.youtube.com/watch?v=2Gq5Br-FNxs",
+    "image": "https://i3.ytimg.com/vi/2Gq5Br-FNxs/hqdefault.jpg",
+    "videoUrl": "https://www.youtube.com/watch?v=2Gq5Br-FNxs",
+    "sourceId": "2Gq5Br-FNxs",
+    "summary": "Laravel now comes in Rust and Go as well as PHP. I built the same Chirper app in all three to see if that smooth Laravel syntax survives."
+  },
+  {
+    "date": "2026-12-21",
     "time": "16:55",
     "category": "Video",
     "topic": "nextjs",
