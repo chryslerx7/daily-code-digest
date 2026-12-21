@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-22",
+    "time": "06:03",
+    "category": "Article",
+    "topic": "nextjs",
+    "title": "How I Built MediaOps Studio with Cloudinary: Signed Uploads, Eager Transformations, and Verified Webhooks",
+    "url": "https://dev.to/rayyanshaheer/how-i-built-mediaops-studio-with-cloudinary-signed-uploads-eager-transformations-and-verified-3dae",
+    "image": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fkb85sitmc9z8bonshwsz.jpg",
+    "videoUrl": "",
+    "sourceId": "5271513",
+    "summary": "Whenever we wrap up a tech event or community session, the same manual chore shows up: taking one..."
+  },
+  {
+    "date": "2026-12-22",
     "time": "05:01",
     "category": "Video",
     "topic": "typescript",
