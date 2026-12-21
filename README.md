@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**54 curated resources · 9 active days · up to 12 per day** · top topic: Python · timestamps in Asia/Manila (PHT).
+**55 curated resources · 9 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -185,3 +185,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[01:57 PHT]** [Repo | #devops]: [finos/architecture-as-code](https://github.com/finos/architecture-as-code)
   > "Architecture as Code" (AasC) aims to devise and manage software architecture via a machine readable and version-controlled codebase, fostering a robust understanding, efficient development, and seamless maintenance of complex software architectures
+
+- **[03:48 PHT]** [Repo | #ai]: [NeuralNomadsAI/CodeNomad](https://github.com/NeuralNomadsAI/CodeNomad)
+  > The Native Rust OpenCode Client for Developers

@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-22",
+    "time": "03:48",
+    "category": "Repo",
+    "topic": "ai",
+    "title": "NeuralNomadsAI/CodeNomad",
+    "url": "https://github.com/NeuralNomadsAI/CodeNomad",
+    "image": "https://opengraph.githubassets.com/1/NeuralNomadsAI/CodeNomad",
+    "videoUrl": "",
+    "sourceId": "NeuralNomadsAI/CodeNomad",
+    "summary": "The Native Rust OpenCode Client for Developers"
+  },
+  {
+    "date": "2026-12-22",
     "time": "01:57",
     "category": "Repo",
     "topic": "devops",
