@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**50 curated resources · 8 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
+**51 curated resources · 8 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -171,3 +171,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[13:33 PHT]** [Video | #typescript]: [LIVE: Writing code that doesn't suck with the creators of Pi](https://www.youtube.com/watch?v=ZBTegd8DUZM)
   > Matt Pocock talks with Mario Zechner and Armin Ronacher about how to write code with agents that isn't absolute garbage.
+
+- **[16:55 PHT]** [Video | #nextjs]: [Everything I Hate About T3 Code](https://www.youtube.com/watch?v=8m89zd891xo)
+  > T3 Code is my own project, but there's still plenty of things I hate about it so let's talk about every little thing I can't stand. Thank you Macroscope for sponsoring!

@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-21",
+    "time": "16:55",
+    "category": "Video",
+    "topic": "nextjs",
+    "title": "Everything I Hate About T3 Code",
+    "url": "https://www.youtube.com/watch?v=8m89zd891xo",
+    "image": "https://i1.ytimg.com/vi/8m89zd891xo/hqdefault.jpg",
+    "videoUrl": "https://www.youtube.com/watch?v=8m89zd891xo",
+    "sourceId": "8m89zd891xo",
+    "summary": "T3 Code is my own project, but there's still plenty of things I hate about it so let's talk about every little thing I can't stand. Thank you Macroscope for sponsoring!"
+  },
+  {
+    "date": "2026-12-21",
     "time": "13:33",
     "category": "Video",
     "topic": "typescript",
