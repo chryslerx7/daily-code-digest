@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**57 curated resources · 9 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
+**58 curated resources · 9 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -194,3 +194,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[06:03 PHT]** [Article | #nextjs]: [How I Built MediaOps Studio with Cloudinary: Signed Uploads, Eager Transformations, and Verified Webhooks](https://dev.to/rayyanshaheer/how-i-built-mediaops-studio-with-cloudinary-signed-uploads-eager-transformations-and-verified-3dae)
   > Whenever we wrap up a tech event or community session, the same manual chore shows up: taking one...
+
+- **[07:00 PHT]** [Repo | #node]: [expo/expo-server-sdk-node](https://github.com/expo/expo-server-sdk-node)
+  > Server-side library for working with the Expo push notification service using Node.

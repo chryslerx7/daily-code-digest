@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-22",
+    "time": "07:00",
+    "category": "Repo",
+    "topic": "node",
+    "title": "expo/expo-server-sdk-node",
+    "url": "https://github.com/expo/expo-server-sdk-node",
+    "image": "https://opengraph.githubassets.com/1/expo/expo-server-sdk-node",
+    "videoUrl": "",
+    "sourceId": "expo/expo-server-sdk-node",
+    "summary": "Server-side library for working with the Expo push notification service using Node."
+  },
+  {
+    "date": "2026-12-22",
     "time": "06:03",
     "category": "Article",
     "topic": "nextjs",
