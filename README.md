@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**52 curated resources · 8 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
+**53 curated resources · 8 active days · up to 12 per day** · top topic: Python · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -177,3 +177,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[19:43 PHT]** [Video | #node]: [Laravel PHP vs Rust vs Go: Same App, Three Versions](https://www.youtube.com/watch?v=2Gq5Br-FNxs)
   > Laravel now comes in Rust and Go as well as PHP. I built the same Chirper app in all three to see if that smooth Laravel syntax survives.
+
+- **[23:24 PHT]** [Article | #python]: [Twenty Runs per Case: Evaluating the Agents of an ADK Research Loop With adk eval](https://dev.to/gde/twenty-runs-per-case-evaluating-the-agents-of-an-adk-research-loop-with-adk-eval-5eid)
+  > Evalsets for the researcher, judge and content builder of Google's multi-agent codelab, run 20 times per case on google-adk 2. 16.
