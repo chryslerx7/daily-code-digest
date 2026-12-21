@@ -1,5 +1,17 @@
 [
   {
+    "date": "2026-12-22",
+    "time": "01:57",
+    "category": "Repo",
+    "topic": "devops",
+    "title": "finos/architecture-as-code",
+    "url": "https://github.com/finos/architecture-as-code",
+    "image": "https://opengraph.githubassets.com/1/finos/architecture-as-code",
+    "videoUrl": "",
+    "sourceId": "finos/architecture-as-code",
+    "summary": "\"Architecture as Code\" (AasC) aims to devise and manage software architecture via a machine readable and version-controlled codebase, fostering a robust understanding, efficient development, and seamless maintenance of complex software architectures"
+  },
+  {
     "date": "2026-12-21",
     "time": "23:24",
     "category": "Article",

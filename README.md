@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**53 curated resources · 8 active days · up to 12 per day** · top topic: Python · timestamps in Asia/Manila (PHT).
+**54 curated resources · 9 active days · up to 12 per day** · top topic: Python · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -180,3 +180,8 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[23:24 PHT]** [Article | #python]: [Twenty Runs per Case: Evaluating the Agents of an ADK Research Loop With adk eval](https://dev.to/gde/twenty-runs-per-case-evaluating-the-agents-of-an-adk-research-loop-with-adk-eval-5eid)
   > Evalsets for the researcher, judge and content builder of Google's multi-agent codelab, run 20 times per case on google-adk 2. 16.
+
+### 2026-12-22
+
+- **[01:57 PHT]** [Repo | #devops]: [finos/architecture-as-code](https://github.com/finos/architecture-as-code)
+  > "Architecture as Code" (AasC) aims to devise and manage software architecture via a machine readable and version-controlled codebase, fostering a robust understanding, efficient development, and seamless maintenance of complex software architectures
