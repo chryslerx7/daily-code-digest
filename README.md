@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**55 curated resources · 9 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
+**56 curated resources · 9 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -188,3 +188,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[03:48 PHT]** [Repo | #ai]: [NeuralNomadsAI/CodeNomad](https://github.com/NeuralNomadsAI/CodeNomad)
   > The Native Rust OpenCode Client for Developers
+
+- **[05:01 PHT]** [Video | #typescript]: [The Home Repo: The effortless multi-repo agent setup](https://www.youtube.com/watch?v=hWe-j78vNpc)
+  > Discover the Home Repo pattern: a simple technique to manage multiple repositories with shared agent skills, steering files, and custom tooling. Learn how to organize your team's AI-powered development workflow.

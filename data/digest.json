@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-22",
+    "time": "05:01",
+    "category": "Video",
+    "topic": "typescript",
+    "title": "The Home Repo: The effortless multi-repo agent setup",
+    "url": "https://www.youtube.com/watch?v=hWe-j78vNpc",
+    "image": "https://i1.ytimg.com/vi/hWe-j78vNpc/hqdefault.jpg",
+    "videoUrl": "https://www.youtube.com/watch?v=hWe-j78vNpc",
+    "sourceId": "hWe-j78vNpc",
+    "summary": "Discover the Home Repo pattern: a simple technique to manage multiple repositories with shared agent skills, steering files, and custom tooling. Learn how to organize your team's AI-powered development workflow."
+  },
+  {
+    "date": "2026-12-22",
     "time": "03:48",
     "category": "Repo",
     "topic": "ai",
