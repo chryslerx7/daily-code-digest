@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**48 curated resources · 8 active days · up to 12 per day** · top topic: Python · timestamps in Asia/Manila (PHT).
+**49 curated resources · 8 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -165,3 +165,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[07:33 PHT]** [Repo | #devops]: [go-gitea/gitea](https://github.com/go-gitea/gitea)
   > Git with a cup of tea!
+
+- **[09:14 PHT]** [Repo | #ai]: [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes)
+  > Open-source AI video editor: edit your own footage, or create and remake any video with Claude Code, Codex or the free Studio app. Write HTML, render MP4.
