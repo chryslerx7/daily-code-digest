@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-21",
+    "time": "13:33",
+    "category": "Video",
+    "topic": "typescript",
+    "title": "LIVE: Writing code that doesn't suck with the creators of Pi",
+    "url": "https://www.youtube.com/watch?v=ZBTegd8DUZM",
+    "image": "https://i3.ytimg.com/vi/ZBTegd8DUZM/hqdefault.jpg",
+    "videoUrl": "https://www.youtube.com/watch?v=ZBTegd8DUZM",
+    "sourceId": "ZBTegd8DUZM",
+    "summary": "Matt Pocock talks with Mario Zechner and Armin Ronacher about how to write code with agents that isn't absolute garbage."
+  },
+  {
+    "date": "2026-12-21",
     "time": "09:14",
     "category": "Repo",
     "topic": "ai",

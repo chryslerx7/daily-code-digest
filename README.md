@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**49 curated resources · 8 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
+**50 curated resources · 8 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -168,3 +168,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[09:14 PHT]** [Repo | #ai]: [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes)
   > Open-source AI video editor: edit your own footage, or create and remake any video with Claude Code, Codex or the free Studio app. Write HTML, render MP4.
+
+- **[13:33 PHT]** [Video | #typescript]: [LIVE: Writing code that doesn't suck with the creators of Pi](https://www.youtube.com/watch?v=ZBTegd8DUZM)
+  > Matt Pocock talks with Mario Zechner and Armin Ronacher about how to write code with agents that isn't absolute garbage.
