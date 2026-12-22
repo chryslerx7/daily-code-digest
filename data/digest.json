@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-22",
+    "time": "19:28",
+    "category": "Video",
+    "topic": "node",
+    "title": "Server Rack & Homelab Tour: What It Actually Runs",
+    "url": "https://www.youtube.com/watch?v=0eLu2t8OrtY",
+    "image": "https://i1.ytimg.com/vi/0eLu2t8OrtY/hqdefault.jpg",
+    "videoUrl": "https://www.youtube.com/watch?v=0eLu2t8OrtY",
+    "sourceId": "0eLu2t8OrtY",
+    "summary": "A tour of my whole homelab: the 32U server rack in the basement, what every machine in it actually does, the workstations up in my office, and the software and AI agents that tie it all together. You don't need a rack like this to get started."
+  },
+  {
+    "date": "2026-12-22",
     "time": "16:55",
     "category": "Video",
     "topic": "nextjs",
