@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-22",
+    "time": "14:40",
+    "category": "Repo",
+    "topic": "typescript",
+    "title": "meshy-dev/ThreeRT",
+    "url": "https://github.com/meshy-dev/ThreeRT",
+    "image": "https://opengraph.githubassets.com/1/meshy-dev/ThreeRT",
+    "videoUrl": "",
+    "sourceId": "meshy-dev/ThreeRT",
+    "summary": "The native runtime for three. js: three."
+  },
+  {
+    "date": "2026-12-22",
     "time": "11:19",
     "category": "Article",
     "topic": "ai",

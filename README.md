@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**61 curated resources · 9 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
+**62 curated resources · 9 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -206,3 +206,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[11:19 PHT]** [Article | #ai]: [Can you prove why your AI declined a customer?](https://dev.to/startupcafe/can-you-prove-why-your-ai-declined-a-customer-2p00)
   > If your product uses AI to make a decision about a person, write down why it made that decision at...
+
+- **[14:40 PHT]** [Repo | #typescript]: [meshy-dev/ThreeRT](https://github.com/meshy-dev/ThreeRT)
+  > The native runtime for three. js: three.
