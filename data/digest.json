@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-22",
+    "time": "10:08",
+    "category": "Video",
+    "topic": "devops",
+    "title": "Give Me 8 Minutes and Docker Will Finally Make Sense",
+    "url": "https://www.youtube.com/watch?v=0spp_CRM3tQ",
+    "image": "https://i1.ytimg.com/vi/0spp_CRM3tQ/hqdefault.jpg",
+    "videoUrl": "https://www.youtube.com/watch?v=0spp_CRM3tQ",
+    "sourceId": "0spp_CRM3tQ",
+    "summary": "Want to know exactly what to learn next? Download my free Docker Roadmap."
+  },
+  {
+    "date": "2026-12-22",
     "time": "08:43",
     "category": "Repo",
     "topic": "python",
