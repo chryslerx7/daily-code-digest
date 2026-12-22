@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-23",
+    "time": "07:13",
+    "category": "Article",
+    "topic": "node",
+    "title": "Fastify plugins and encapsulation, explained from scratch",
+    "url": "https://dev.to/tony133/fastify-plugins-and-encapsulation-explained-from-scratch-36b2",
+    "image": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fnxdo4c1schryl66naiog.png",
+    "videoUrl": "",
+    "sourceId": "5281675",
+    "summary": "What a Fastify plugin is, what encapsulation means, and when you need fastify-plugin: one idea at a time, with ten small files you can run."
+  },
+  {
+    "date": "2026-12-23",
     "time": "05:27",
     "category": "Video",
     "topic": "nextjs",
