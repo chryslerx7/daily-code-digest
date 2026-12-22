@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**66 curated resources · 10 active days · up to 12 per day** · top topic: Python · timestamps in Asia/Manila (PHT).
+**67 curated resources · 10 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -223,3 +223,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[01:33 PHT]** [Video | #devops]: [AIOps Explained in 7 Minutes](https://www.youtube.com/watch?v=D2Vxjk-8w7A)
   > ► Sign up for the AI for DevOps course waitlist here: https://bit. ly/4m02EX9 What is AIOps?
+
+- **[03:14 PHT]** [Article | #ai]: [AI Agent Guardrails: The Café's New Barista Did Exactly What It Was Told](https://dev.to/thethirdcup/ai-agent-guardrails-the-cafes-new-barista-did-exactly-what-it-was-told-430)
+  > By 6 AM, Pip had finished every job on the list. No queue.

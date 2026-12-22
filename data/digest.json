@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-23",
+    "time": "03:14",
+    "category": "Article",
+    "topic": "ai",
+    "title": "AI Agent Guardrails: The Café's New Barista Did Exactly What It Was Told",
+    "url": "https://dev.to/thethirdcup/ai-agent-guardrails-the-cafes-new-barista-did-exactly-what-it-was-told-430",
+    "image": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fbnrhpw8wnkxc4z4obqjq.png",
+    "videoUrl": "",
+    "sourceId": "5301674",
+    "summary": "By 6 AM, Pip had finished every job on the list. No queue."
+  },
+  {
+    "date": "2026-12-23",
     "time": "01:33",
     "category": "Video",
     "topic": "devops",
