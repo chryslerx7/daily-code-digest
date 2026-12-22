@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-22",
+    "time": "16:55",
+    "category": "Video",
+    "topic": "nextjs",
+    "title": "React 2025 – Adding MDX",
+    "url": "https://www.youtube.com/watch?v=TUnbglpVhiU",
+    "image": "https://i1.ytimg.com/vi/TUnbglpVhiU/hqdefault.jpg",
+    "videoUrl": "https://www.youtube.com/watch?v=TUnbglpVhiU",
+    "sourceId": "TUnbglpVhiU",
+    "summary": "Build and deploy a modern Jamstack application using the most popular open-source software. In this live stream, I cover: 0:00 - Dark mode support for embed 4:00 - Bug fix for security rules 7:04 - Markdown rendering client-side 10:44 - Adding MDX..."
+  },
+  {
+    "date": "2026-12-22",
     "time": "14:40",
     "category": "Repo",
     "topic": "typescript",

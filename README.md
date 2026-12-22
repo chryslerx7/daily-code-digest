@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**62 curated resources · 9 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
+**63 curated resources · 9 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -209,3 +209,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[14:40 PHT]** [Repo | #typescript]: [meshy-dev/ThreeRT](https://github.com/meshy-dev/ThreeRT)
   > The native runtime for three. js: three.
+
+- **[16:55 PHT]** [Video | #nextjs]: [React 2025 – Adding MDX](https://www.youtube.com/watch?v=TUnbglpVhiU)
+  > Build and deploy a modern Jamstack application using the most popular open-source software. In this live stream, I cover: 0:00 - Dark mode support for embed 4:00 - Bug fix for security rules 7:04 - Markdown rendering client-side 10:44 - Adding MDX...
