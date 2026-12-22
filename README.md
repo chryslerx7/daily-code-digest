@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**64 curated resources · 9 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
+**65 curated resources · 9 active days · up to 12 per day** · top topic: Python · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -215,3 +215,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[19:28 PHT]** [Video | #node]: [Server Rack & Homelab Tour: What It Actually Runs](https://www.youtube.com/watch?v=0eLu2t8OrtY)
   > A tour of my whole homelab: the 32U server rack in the basement, what every machine in it actually does, the workstations up in my office, and the software and AI agents that tie it all together. You don't need a rack like this to get started.
+
+- **[22:02 PHT]** [Video | #python]: [I'm Finally Saying Goodbye to VS Code (Hello, T3 Code)](https://www.youtube.com/watch?v=rwg_FHx0fJg)
+  > 🤖 The Coding Agent Guide (free): build software with AI that stays easy to work on: https://arjan. codes/agentguide For most of my life, the middle of my screen was a file of code.

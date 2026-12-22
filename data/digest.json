@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-22",
+    "time": "22:02",
+    "category": "Video",
+    "topic": "python",
+    "title": "I'm Finally Saying Goodbye to VS Code (Hello, T3 Code)",
+    "url": "https://www.youtube.com/watch?v=rwg_FHx0fJg",
+    "image": "https://i3.ytimg.com/vi/rwg_FHx0fJg/hqdefault.jpg",
+    "videoUrl": "https://www.youtube.com/watch?v=rwg_FHx0fJg",
+    "sourceId": "rwg_FHx0fJg",
+    "summary": "🤖 The Coding Agent Guide (free): build software with AI that stays easy to work on: https://arjan. codes/agentguide For most of my life, the middle of my screen was a file of code."
+  },
+  {
+    "date": "2026-12-22",
     "time": "19:28",
     "category": "Video",
     "topic": "node",
