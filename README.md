@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**65 curated resources · 9 active days · up to 12 per day** · top topic: Python · timestamps in Asia/Manila (PHT).
+**66 curated resources · 10 active days · up to 12 per day** · top topic: Python · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -218,3 +218,8 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[22:02 PHT]** [Video | #python]: [I'm Finally Saying Goodbye to VS Code (Hello, T3 Code)](https://www.youtube.com/watch?v=rwg_FHx0fJg)
   > 🤖 The Coding Agent Guide (free): build software with AI that stays easy to work on: https://arjan. codes/agentguide For most of my life, the middle of my screen was a file of code.
+
+### 2026-12-23
+
+- **[01:33 PHT]** [Video | #devops]: [AIOps Explained in 7 Minutes](https://www.youtube.com/watch?v=D2Vxjk-8w7A)
+  > ► Sign up for the AI for DevOps course waitlist here: https://bit. ly/4m02EX9 What is AIOps?

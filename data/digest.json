@@ -1,5 +1,17 @@
 [
   {
+    "date": "2026-12-23",
+    "time": "01:33",
+    "category": "Video",
+    "topic": "devops",
+    "title": "AIOps Explained in 7 Minutes",
+    "url": "https://www.youtube.com/watch?v=D2Vxjk-8w7A",
+    "image": "https://i1.ytimg.com/vi/D2Vxjk-8w7A/hqdefault.jpg",
+    "videoUrl": "https://www.youtube.com/watch?v=D2Vxjk-8w7A",
+    "sourceId": "D2Vxjk-8w7A",
+    "summary": "► Sign up for the AI for DevOps course waitlist here: https://bit. ly/4m02EX9 What is AIOps?"
+  },
+  {
     "date": "2026-12-22",
     "time": "22:02",
     "category": "Video",
