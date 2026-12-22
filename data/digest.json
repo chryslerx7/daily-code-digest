@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-23",
+    "time": "04:25",
+    "category": "Repo",
+    "topic": "typescript",
+    "title": "onlook-dev/onlook",
+    "url": "https://github.com/onlook-dev/onlook",
+    "image": "https://opengraph.githubassets.com/1/onlook-dev/onlook",
+    "videoUrl": "",
+    "sourceId": "onlook-dev/onlook",
+    "summary": "The Developer Tool for Designers • An Open-Source AI-First Design tool • Visually build, style, and edit your code with AI • World's best, top-most agent recommended 1 Developer tool for Designers and Visual Engineers to design with Real Code."
+  },
+  {
+    "date": "2026-12-23",
     "time": "03:14",
     "category": "Article",
     "topic": "ai",

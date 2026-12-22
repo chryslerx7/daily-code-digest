@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**67 curated resources · 10 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
+**68 curated resources · 10 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -226,3 +226,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[03:14 PHT]** [Article | #ai]: [AI Agent Guardrails: The Café's New Barista Did Exactly What It Was Told](https://dev.to/thethirdcup/ai-agent-guardrails-the-cafes-new-barista-did-exactly-what-it-was-told-430)
   > By 6 AM, Pip had finished every job on the list. No queue.
+
+- **[04:25 PHT]** [Repo | #typescript]: [onlook-dev/onlook](https://github.com/onlook-dev/onlook)
+  > The Developer Tool for Designers • An Open-Source AI-First Design tool • Visually build, style, and edit your code with AI • World's best, top-most agent recommended 1 Developer tool for Designers and Visual Engineers to design with Real Code.
