@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-23",
+    "time": "05:27",
+    "category": "Video",
+    "topic": "nextjs",
+    "title": "Opus is back on top?",
+    "url": "https://www.youtube.com/watch?v=ezKv7ToxU60",
+    "image": "https://i2.ytimg.com/vi/ezKv7ToxU60/hqdefault.jpg",
+    "videoUrl": "https://www.youtube.com/watch?v=ezKv7ToxU60",
+    "sourceId": "ezKv7ToxU60",
+    "summary": "Anthropic released Claude Opus 5. 6 today, and I got early access to use it, let's see what it can do Thank you to Coderabbit for Sponsoring!"
+  },
+  {
+    "date": "2026-12-23",
     "time": "04:25",
     "category": "Repo",
     "topic": "typescript",

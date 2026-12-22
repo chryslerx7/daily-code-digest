@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**68 curated resources · 10 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
+**69 curated resources · 10 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -229,3 +229,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[04:25 PHT]** [Repo | #typescript]: [onlook-dev/onlook](https://github.com/onlook-dev/onlook)
   > The Developer Tool for Designers • An Open-Source AI-First Design tool • Visually build, style, and edit your code with AI • World's best, top-most agent recommended 1 Developer tool for Designers and Visual Engineers to design with Real Code.
+
+- **[05:27 PHT]** [Video | #nextjs]: [Opus is back on top?](https://www.youtube.com/watch?v=ezKv7ToxU60)
+  > Anthropic released Claude Opus 5. 6 today, and I got early access to use it, let's see what it can do Thank you to Coderabbit for Sponsoring!
