@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**58 curated resources · 9 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
+**59 curated resources · 9 active days · up to 12 per day** · top topic: Python · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -197,3 +197,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[07:00 PHT]** [Repo | #node]: [expo/expo-server-sdk-node](https://github.com/expo/expo-server-sdk-node)
   > Server-side library for working with the Expo push notification service using Node.
+
+- **[08:43 PHT]** [Repo | #python]: [YichengYang-Ethan/oracle3-prediction-market-agent](https://github.com/YichengYang-Ethan/oracle3-prediction-market-agent)
+  > Oracle3: open-source trading engine and MCP server for prediction markets. Finds fee-adjusted no-arbitrage violations across related event contracts and trades them live on Kalshi, Polymarket and Solana, or on paper, under pre-trade risk limits.

@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-22",
+    "time": "08:43",
+    "category": "Repo",
+    "topic": "python",
+    "title": "YichengYang-Ethan/oracle3-prediction-market-agent",
+    "url": "https://github.com/YichengYang-Ethan/oracle3-prediction-market-agent",
+    "image": "https://opengraph.githubassets.com/1/YichengYang-Ethan/oracle3-prediction-market-agent",
+    "videoUrl": "",
+    "sourceId": "YichengYang-Ethan/oracle3-prediction-market-agent",
+    "summary": "Oracle3: open-source trading engine and MCP server for prediction markets. Finds fee-adjusted no-arbitrage violations across related event contracts and trades them live on Kalshi, Polymarket and Solana, or on paper, under pre-trade risk limits."
+  },
+  {
+    "date": "2026-12-22",
     "time": "07:00",
     "category": "Repo",
     "topic": "node",
