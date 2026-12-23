@@ -1,5 +1,17 @@
 [
   {
+    "date": "2026-12-24",
+    "time": "01:16",
+    "category": "Video",
+    "topic": "devops",
+    "title": "Elon Musk Founded OpenAI to Stop Google. It Didn't Go Well (AI Telenovela, Ep. 1)",
+    "url": "https://www.youtube.com/watch?v=-5bdbU9Iygs",
+    "image": "https://i2.ytimg.com/vi/-5bdbU9Iygs/hqdefault.jpg",
+    "videoUrl": "https://www.youtube.com/watch?v=-5bdbU9Iygs",
+    "sourceId": "-5bdbU9Iygs",
+    "summary": "The history of artificial intelligence is stranger than fiction — it's a full-blown telenovela, complete with feuding billionaires, surprise auctions, bitter breakups, and billion-dollar betrayals. This episode traces the explosive rise of modern AI..."
+  },
+  {
     "date": "2026-12-23",
     "time": "23:50",
     "category": "Repo",

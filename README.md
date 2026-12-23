@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**77 curated resources · 10 active days · up to 12 per day** · top topic: Python · timestamps in Asia/Manila (PHT).
+**78 curated resources · 11 active days · up to 12 per day** · top topic: Python · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -256,3 +256,8 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[23:50 PHT]** [Repo | #python]: [renezander030/capcut-cli](https://github.com/renezander030/capcut-cli)
   > Independent, unofficial CLI to edit CapCut and JianYing (剪映) projects — subtitles, timing, speed, volume, templates, cut long-form to shorts. No API needed, reads draftcontent.
+
+### 2026-12-24
+
+- **[01:16 PHT]** [Video | #devops]: [Elon Musk Founded OpenAI to Stop Google. It Didn't Go Well (AI Telenovela, Ep. 1)](https://www.youtube.com/watch?v=-5bdbU9Iygs)
+  > The history of artificial intelligence is stranger than fiction — it's a full-blown telenovela, complete with feuding billionaires, surprise auctions, bitter breakups, and billion-dollar betrayals. This episode traces the explosive rise of modern AI...
