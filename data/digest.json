@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-23",
+    "time": "13:56",
+    "category": "Repo",
+    "topic": "ai",
+    "title": "openclaw/openclaw",
+    "url": "https://github.com/openclaw/openclaw",
+    "image": "https://opengraph.githubassets.com/1/openclaw/openclaw",
+    "videoUrl": "",
+    "sourceId": "openclaw/openclaw",
+    "summary": "The AI that really does things. Any OS."
+  },
+  {
+    "date": "2026-12-23",
     "time": "10:16",
     "category": "Repo",
     "topic": "devops",
