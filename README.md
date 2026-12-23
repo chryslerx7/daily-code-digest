@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**70 curated resources · 10 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
+**71 curated resources · 10 active days · up to 12 per day** · top topic: Python · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -235,3 +235,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[07:13 PHT]** [Article | #node]: [Fastify plugins and encapsulation, explained from scratch](https://dev.to/tony133/fastify-plugins-and-encapsulation-explained-from-scratch-36b2)
   > What a Fastify plugin is, what encapsulation means, and when you need fastify-plugin: one idea at a time, with ten small files you can run.
+
+- **[08:29 PHT]** [Video | #python]: [I Owe You an Explanation](https://www.youtube.com/watch?v=Baf16HEMEnk)
+  > Last week I told you I'm switching from VS Code to T3 Code, and that ruffled quite a few feathers. Some of you unsubscribed on the spot.

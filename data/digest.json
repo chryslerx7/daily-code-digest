@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-23",
+    "time": "08:29",
+    "category": "Video",
+    "topic": "python",
+    "title": "I Owe You an Explanation",
+    "url": "https://www.youtube.com/watch?v=Baf16HEMEnk",
+    "image": "https://i3.ytimg.com/vi/Baf16HEMEnk/hqdefault.jpg",
+    "videoUrl": "https://www.youtube.com/watch?v=Baf16HEMEnk",
+    "sourceId": "Baf16HEMEnk",
+    "summary": "Last week I told you I'm switching from VS Code to T3 Code, and that ruffled quite a few feathers. Some of you unsubscribed on the spot."
+  },
+  {
+    "date": "2026-12-23",
     "time": "07:13",
     "category": "Article",
     "topic": "node",
