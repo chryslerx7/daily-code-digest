@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**81 curated resources · 11 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
+**82 curated resources · 11 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -270,3 +270,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[05:19 PHT]** [Repo | #nextjs]: [supabase/supabase](https://github.com/supabase/supabase)
   > The Postgres development platform. Supabase gives you a dedicated Postgres database to build your web, mobile, and AI applications.
+
+- **[07:04 PHT]** [Video | #node]: [How The Web Works & Why It's Important When Building With AI](https://www.youtube.com/watch?v=ciaK4u1QF8o)
+  > What actually happens between typing a URL and seeing the page? This is a visual walkthrough of how the web works, step by step.

@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-24",
+    "time": "07:04",
+    "category": "Video",
+    "topic": "node",
+    "title": "How The Web Works & Why It's Important When Building With AI",
+    "url": "https://www.youtube.com/watch?v=ciaK4u1QF8o",
+    "image": "https://i4.ytimg.com/vi/ciaK4u1QF8o/hqdefault.jpg",
+    "videoUrl": "https://www.youtube.com/watch?v=ciaK4u1QF8o",
+    "sourceId": "ciaK4u1QF8o",
+    "summary": "What actually happens between typing a URL and seeing the page? This is a visual walkthrough of how the web works, step by step."
+  },
+  {
+    "date": "2026-12-24",
     "time": "05:19",
     "category": "Repo",
     "topic": "nextjs",
