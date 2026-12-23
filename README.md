@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**75 curated resources · 10 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
+**76 curated resources · 10 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -250,3 +250,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[19:24 PHT]** [Repo | #nextjs]: [dailydotdev/apps](https://github.com/dailydotdev/apps)
   > daily.
+
+- **[21:50 PHT]** [Article | #node]: [JavaScript `RegExp.escape()` Lands in V8: Finally Sanitizing Dynamic Patterns Without a Utility Function](https://dev.to/jsmanifest/javascript-regexpescape-lands-in-v8-finally-sanitizing-dynamic-patterns-without-a-utility-15ah)
+  > RegExp. escape() is now part of ECMAScript 2026 and ships in V8 13.

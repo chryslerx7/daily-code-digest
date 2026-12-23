@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-23",
+    "time": "21:50",
+    "category": "Article",
+    "topic": "node",
+    "title": "JavaScript `RegExp.escape()` Lands in V8: Finally Sanitizing Dynamic Patterns Without a Utility Function",
+    "url": "https://dev.to/jsmanifest/javascript-regexpescape-lands-in-v8-finally-sanitizing-dynamic-patterns-without-a-utility-15ah",
+    "image": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Femzvxuokuqzdkmyrzfut.supabase.co%2Fstorage%2Fv1%2Fobject%2Fpublic%2Fblog%2Fposts%2Fregexp-escape-javascript-dynamic-patterns%2Fthumbnail.png",
+    "videoUrl": "",
+    "sourceId": "5345371",
+    "summary": "RegExp. escape() is now part of ECMAScript 2026 and ships in V8 13."
+  },
+  {
+    "date": "2026-12-23",
     "time": "19:24",
     "category": "Repo",
     "topic": "nextjs",
