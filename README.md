@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**78 curated resources · 11 active days · up to 12 per day** · top topic: Python · timestamps in Asia/Manila (PHT).
+**79 curated resources · 11 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -261,3 +261,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[01:16 PHT]** [Video | #devops]: [Elon Musk Founded OpenAI to Stop Google. It Didn't Go Well (AI Telenovela, Ep. 1)](https://www.youtube.com/watch?v=-5bdbU9Iygs)
   > The history of artificial intelligence is stranger than fiction — it's a full-blown telenovela, complete with feuding billionaires, surprise auctions, bitter breakups, and billion-dollar betrayals. This episode traces the explosive rise of modern AI...
+
+- **[02:57 PHT]** [Repo | #ai]: [n8n-io/n8n](https://github.com/n8n-io/n8n)
+  > Fair-code workflow automation platform with native AI capabilities. Combine visual building with custom code, self-host or cloud, 400+ integrations.

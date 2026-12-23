@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-24",
+    "time": "02:57",
+    "category": "Repo",
+    "topic": "ai",
+    "title": "n8n-io/n8n",
+    "url": "https://github.com/n8n-io/n8n",
+    "image": "https://opengraph.githubassets.com/1/n8n-io/n8n",
+    "videoUrl": "",
+    "sourceId": "n8n-io/n8n",
+    "summary": "Fair-code workflow automation platform with native AI capabilities. Combine visual building with custom code, self-host or cloud, 400+ integrations."
+  },
+  {
+    "date": "2026-12-24",
     "time": "01:16",
     "category": "Video",
     "topic": "devops",
