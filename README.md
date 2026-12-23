@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**79 curated resources · 11 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
+**80 curated resources · 11 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -264,3 +264,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[02:57 PHT]** [Repo | #ai]: [n8n-io/n8n](https://github.com/n8n-io/n8n)
   > Fair-code workflow automation platform with native AI capabilities. Combine visual building with custom code, self-host or cloud, 400+ integrations.
+
+- **[03:57 PHT]** [Article | #typescript]: [When Does an MLflow Span End for a Streamed Response?](https://dev.to/gde/when-does-an-mlflow-span-end-for-a-streamed-response-24ee)
+  > My synthetic response iterator threw after its first text event. The caller caught the error.
