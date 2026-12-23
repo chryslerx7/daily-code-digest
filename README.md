@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**71 curated resources · 10 active days · up to 12 per day** · top topic: Python · timestamps in Asia/Manila (PHT).
+**72 curated resources · 10 active days · up to 12 per day** · top topic: Python · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -238,3 +238,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[08:29 PHT]** [Video | #python]: [I Owe You an Explanation](https://www.youtube.com/watch?v=Baf16HEMEnk)
   > Last week I told you I'm switching from VS Code to T3 Code, and that ruffled quite a few feathers. Some of you unsubscribed on the spot.
+
+- **[10:16 PHT]** [Repo | #devops]: [floci-io/floci](https://github.com/floci-io/floci)
+  > Light, fluffy, and always free - The AWS Local Emulator alternative

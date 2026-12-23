@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-23",
+    "time": "10:16",
+    "category": "Repo",
+    "topic": "devops",
+    "title": "floci-io/floci",
+    "url": "https://github.com/floci-io/floci",
+    "image": "https://opengraph.githubassets.com/1/floci-io/floci",
+    "videoUrl": "",
+    "sourceId": "floci-io/floci",
+    "summary": "Light, fluffy, and always free - The AWS Local Emulator alternative"
+  },
+  {
+    "date": "2026-12-23",
     "time": "08:29",
     "category": "Video",
     "topic": "python",
