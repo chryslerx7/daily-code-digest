@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-23",
+    "time": "23:50",
+    "category": "Repo",
+    "topic": "python",
+    "title": "renezander030/capcut-cli",
+    "url": "https://github.com/renezander030/capcut-cli",
+    "image": "https://opengraph.githubassets.com/1/renezander030/capcut-cli",
+    "videoUrl": "",
+    "sourceId": "renezander030/capcut-cli",
+    "summary": "Independent, unofficial CLI to edit CapCut and JianYing (剪映) projects — subtitles, timing, speed, volume, templates, cut long-form to shorts. No API needed, reads draftcontent."
+  },
+  {
+    "date": "2026-12-23",
     "time": "21:50",
     "category": "Article",
     "topic": "node",
