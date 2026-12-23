@@ -10,6 +10,8 @@
 
 const DATA_URL = 'data/digest.json';
 const STORAGE_KEY = 'ddd.saved.v1';
+const HISTORY_KEY = 'digest_history';
+const HISTORY_LIMIT = 30;
 const TOAST_DURATION_MS = 2200;
 
 const TOPICS = ['ai', 'typescript', 'nextjs', 'node', 'python', 'devops'];
@@ -65,7 +67,9 @@ const state = {
   format: 'All',
   topic: 'All',
   savedOnly: false,
+  historyOnly: false,
   saved: new Set(),
+  history: [],
   activeEntry: null,
   previewToken: 0,
   lastFocused: null,
@@ -86,6 +90,14 @@ const el = {
   tabs: document.querySelector('[role="tablist"]'),
   savedToggle: document.getElementById('savedToggle'),
   savedCount: document.getElementById('savedCount'),
+  historyToggle: document.getElementById('historyToggle'),
+  historyCount: document.getElementById('historyCount'),
+  continueStrip: document.getElementById('continueStrip'),
+  continueTitle: document.getElementById('continueTitle'),
+  continueTopic: document.getElementById('continueTopic'),
+  continueTime: document.getElementById('continueTime'),
+  continueResume: document.getElementById('continueResume'),
+  continueClear: document.getElementById('continueClear'),
   toast: document.getElementById('toast'),
   toastText: document.getElementById('toastText'),
   videoModal: document.getElementById('videoModal'),
@@ -216,6 +228,177 @@ function persistSaved() {
 
 function isSaved(entry) {
   return state.saved.has(entry.url);
+}
+
+/* -------------------------------------------------------------------------- */
+/* Reading history                                                            */
+/* -------------------------------------------------------------------------- */
+
+function loadHistory() {
+  try {
+    const raw = JSON.parse(window.localStorage.getItem(HISTORY_KEY) || '[]');
+    if (!Array.isArray(raw)) return [];
+
+    const seen = new Set();
+    const items = [];
+    for (const entry of raw) {
+      if (!entry || typeof entry !== 'object') continue;
+      const url = clean(entry.url);
+      if (!url || seen.has(url)) continue;
+      seen.add(url);
+      items.push({
+        url,
+        title: clean(entry.title) || url,
+        category: FORMAT_META[entry.category] ? entry.category : 'Article',
+        topic: clean(entry.topic).toLowerCase(),
+        viewedAt: clean(entry.viewedAt) || new Date().toISOString(),
+      });
+      if (items.length >= HISTORY_LIMIT) break;
+    }
+    return items;
+  } catch {
+    return [];
+  }
+}
+
+function persistHistory() {
+  try {
+    window.localStorage.setItem(HISTORY_KEY, JSON.stringify(state.history));
+  } catch {
+    /* Private mode or storage disabled: history stays in-memory for this visit. */
+  }
+}
+
+function isViewed(entry) {
+  if (!entry || !entry.url) return false;
+  return state.history.some((item) => item.url === entry.url);
+}
+
+function formatViewedAgo(iso) {
+  const timestamp = Date.parse(iso);
+  if (!Number.isFinite(timestamp)) return '';
+
+  const elapsed = Math.max(0, Date.now() - timestamp);
+  const minutes = Math.floor(elapsed / 60000);
+  if (minutes < 1) return 'just now';
+  if (minutes < 60) return `${minutes}m ago`;
+
+  const hours = Math.floor(minutes / 60);
+  if (hours < 24) return `${hours}h ago`;
+
+  const days = Math.floor(hours / 24);
+  if (days < 30) return `${days}d ago`;
+
+  return new Date(timestamp).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+}
+
+/** Rebuilds a card entry for a history record whose source left the archive. */
+function historyRecordEntry(record) {
+  if (!record || !record.url) return null;
+
+  const existing = state.entries.find((entry) => entry.url === record.url);
+  if (existing) return existing;
+
+  return {
+    date: '',
+    time: '',
+    category: FORMAT_META[record.category] ? record.category : 'Article',
+    topic: clean(record.topic).toLowerCase(),
+    title: clean(record.title) || record.url,
+    url: record.url,
+    image: '',
+    videoUrl: '',
+    sourceId: '',
+    summary: '',
+    fromHistory: true,
+  };
+}
+
+function renderHistoryUi() {
+  const latest = state.history[0] || null;
+
+  if (el.historyCount) el.historyCount.textContent = String(state.history.length);
+
+  if (!el.continueStrip) return;
+  el.continueStrip.classList.toggle('hidden', !latest);
+  if (!latest) return;
+
+  const topic = topicMeta(latest.topic);
+  const title = latest.title || latest.url;
+
+  el.continueTitle.textContent = title;
+  el.continueTitle.title = title;
+  el.continueTopic.textContent = `#${topic.label}`;
+  el.continueTopic.className = `inline-flex items-center rounded-full border ${topic.badge} px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.08em]`;
+  el.continueTime.textContent = formatViewedAgo(latest.viewedAt);
+  el.continueResume.setAttribute('aria-label', `Resume ${title}`);
+}
+
+/** Marks card Viewed badges in place without rebuilding the grid. */
+function syncViewedBadges() {
+  el.grid.querySelectorAll('article[data-entry]').forEach((card) => {
+    const badge = card.querySelector('[data-viewed-badge]');
+    if (!badge) return;
+    const url = card.getAttribute('data-entry');
+    badge.classList.toggle('hidden', !state.history.some((item) => item.url === url));
+  });
+}
+
+function recordView(entry) {
+  if (!entry || !entry.url) return;
+
+  const record = {
+    url: entry.url,
+    title: clean(entry.title) || entry.url,
+    category: FORMAT_META[entry.category] ? entry.category : 'Article',
+    topic: clean(entry.topic).toLowerCase(),
+    viewedAt: new Date().toISOString(),
+  };
+
+  state.history = [record, ...state.history.filter((item) => item.url !== record.url)].slice(
+    0,
+    HISTORY_LIMIT,
+  );
+  persistHistory();
+  renderHistoryUi();
+  syncViewedBadges();
+
+  // The history feed is ordered by view time; defer reordering so clicks on
+  // external links are never interrupted by a grid rebuild.
+  if (state.historyOnly && !state.activeEntry) {
+    window.setTimeout(() => {
+      renderGrid();
+      refreshIcons();
+    }, 0);
+  }
+}
+
+function clearHistory() {
+  if (state.history.length === 0) return;
+
+  state.history = [];
+  persistHistory();
+  renderHistoryUi();
+  syncViewedBadges();
+  if (state.historyOnly) {
+    renderGrid();
+    refreshIcons();
+  }
+  showToast('Reading history cleared');
+}
+
+function resumeLatest() {
+  const latest = state.history[0];
+  if (!latest) return;
+
+  const entry = findEntry(latest.url) || historyRecordEntry(latest);
+  if (!entry) return;
+
+  if (entry.category === 'Video') {
+    openVideoModal(entry);
+  } else {
+    openContentModal(entry);
+  }
 }
 
 /* -------------------------------------------------------------------------- */
@@ -635,8 +818,12 @@ function renderPills() {
 function renderGrid() {
   const query = state.query.trim().toLowerCase();
   const spotlightEntry = state.entries[0] || null;
-  const defaultFeed = !query && state.format === 'All' && state.topic === 'All' && !state.savedOnly;
-  const filtered = state.entries.filter((entry) => {
+  const defaultFeed =
+    !query && state.format === 'All' && state.topic === 'All' && !state.savedOnly && !state.historyOnly;
+  const pool = state.historyOnly
+    ? state.history.map((record) => historyRecordEntry(record)).filter(Boolean)
+    : state.entries;
+  const filtered = pool.filter((entry) => {
     // The newest entry is already featured in the spotlight; only repeat it in
     // the grid once a search query or filter is active.
     if (defaultFeed && entry === spotlightEntry) return false;
@@ -659,7 +846,16 @@ function renderGrid() {
 
         <div class="flex flex-1 flex-col p-5">
           <div class="flex items-start justify-between gap-2">
-            <div class="flex flex-wrap items-center gap-1.5 pr-1">${badges(entry)}</div>
+            <div class="flex flex-wrap items-center gap-1.5 pr-1">
+              ${badges(entry)}
+              <span
+                data-viewed-badge
+                class="${isViewed(entry) ? '' : 'hidden'} inline-flex items-center gap-1 rounded-full border border-zinc-700/60 bg-zinc-800/40 px-2 py-0.5 text-[10px] font-medium text-zinc-500"
+                title="You have viewed this resource"
+              >
+                <i data-lucide="eye" class="h-3 w-3"></i>Viewed
+              </span>
+            </div>
             ${bookmarkButton(entry)}
           </div>
 
@@ -693,16 +889,25 @@ function renderGrid() {
   el.grid.classList.toggle('hidden', !hasResults);
 
   if (hasResults) {
-    el.summary.textContent = `Showing ${filtered.length} of ${state.entries.length} ${
-      state.entries.length === 1 ? 'resource' : 'resources'
-    } · newest first`;
+    el.summary.textContent = state.historyOnly
+      ? `Showing ${filtered.length} viewed ${filtered.length === 1 ? 'resource' : 'resources'} · most recent first`
+      : `Showing ${filtered.length} of ${state.entries.length} ${
+          state.entries.length === 1 ? 'resource' : 'resources'
+        } · newest first`;
     return;
   }
 
-  el.summary.textContent = `0 of ${state.entries.length} resources match`;
-  if (state.savedOnly && state.saved.size === 0) {
+  el.summary.textContent = `0 of ${pool.length} resources match`;
+  if (state.historyOnly && state.history.length === 0) {
+    el.emptyTitle.textContent = 'No reading history yet';
+    el.emptyText.textContent =
+      'Open a resource preview or its external link and it will show up here. History is stored in this browser only.';
+  } else if (state.savedOnly && state.saved.size === 0) {
     el.emptyTitle.textContent = 'No bookmarks yet';
     el.emptyText.textContent = 'Tap the star on any card to keep it here. Bookmarks are stored in this browser only.';
+  } else if (state.historyOnly) {
+    el.emptyTitle.textContent = 'No viewed resources match those filters';
+    el.emptyText.textContent = 'Try a broader search term, another topic, or clear the history view.';
   } else {
     el.emptyTitle.textContent = 'No resources match those filters';
     el.emptyText.textContent = 'Try a broader search term, another topic, or clear the saved-only view.';
@@ -713,6 +918,7 @@ function renderAll() {
   renderStats();
   renderSpotlight();
   renderPills();
+  renderHistoryUi();
   renderGrid();
   refreshIcons();
 }
@@ -794,7 +1000,11 @@ const MODAL_KINDS = {
 };
 
 function findEntry(url) {
-  return state.entries.find((entry) => entry.url === url) || null;
+  const entry = state.entries.find((item) => item.url === url);
+  if (entry) return entry;
+
+  const record = state.history.find((item) => item.url === url);
+  return record ? historyRecordEntry(record) : null;
 }
 
 /** Mirrors the saved state onto the modal footer button. */
@@ -833,6 +1043,7 @@ function showModal(entry, kind) {
   document.body.classList.add('overflow-hidden');
   refreshIcons();
   el.videoModalClose.focus({ preventScroll: true });
+  recordView(entry);
 
   return state.previewToken;
 }
@@ -844,6 +1055,7 @@ function openVideoModal(entry) {
 
   // Entries saved before `videoUrl` existed cannot play in place: hand off.
   if (!player) {
+    recordView(entry);
     showToast('No in-page source — opening the original post');
     window.open(entry.url, '_blank', 'noopener,noreferrer');
     return;
@@ -886,9 +1098,15 @@ function closeModal() {
   document.body.classList.remove('overflow-hidden');
 
   const restore = state.lastFocused;
+  const reorderHistory = state.historyOnly;
   state.activeEntry = null;
   state.lastFocused = null;
   if (restore && document.contains(restore)) restore.focus({ preventScroll: true });
+
+  if (reorderHistory) {
+    renderGrid();
+    refreshIcons();
+  }
 }
 
 /* -------------------------------------------------------------------------- */
@@ -1184,6 +1402,21 @@ function handleCardClick(event) {
   openContentModal(entry);
 }
 
+/** External link buttons (card, spotlight, modal footer) count as views too. */
+function handleExternalLinkClick(event) {
+  const target = event.target;
+  if (!(target instanceof Element)) return;
+
+  const link = target.closest('a[href]');
+  if (!link) return;
+
+  const href = clean(link.getAttribute('href'));
+  if (!href || href.startsWith('#')) return;
+
+  const entry = findEntry(href);
+  if (entry) recordView(entry);
+}
+
 function setFormat(format) {
   state.format = format;
   el.tabs.querySelectorAll('[data-format]').forEach((tab) => {
@@ -1202,7 +1435,22 @@ function setTopic(topic) {
 
 function setSavedOnly(enabled) {
   state.savedOnly = enabled;
+  if (enabled && state.historyOnly) {
+    state.historyOnly = false;
+    el.historyToggle.setAttribute('aria-pressed', 'false');
+  }
   el.savedToggle.setAttribute('aria-pressed', String(enabled));
+  renderGrid();
+  refreshIcons();
+}
+
+function setHistoryOnly(enabled) {
+  state.historyOnly = enabled;
+  if (enabled && state.savedOnly) {
+    state.savedOnly = false;
+    el.savedToggle.setAttribute('aria-pressed', 'false');
+  }
+  el.historyToggle.setAttribute('aria-pressed', String(enabled));
   renderGrid();
   refreshIcons();
 }
@@ -1218,10 +1466,12 @@ function resetFilters() {
   state.format = 'All';
   state.topic = 'All';
   state.savedOnly = false;
+  state.historyOnly = false;
 
   el.search.value = '';
   syncSearchUi();
   el.savedToggle.setAttribute('aria-pressed', 'false');
+  el.historyToggle.setAttribute('aria-pressed', 'false');
   el.tabs.querySelectorAll('[data-format]').forEach((tab) => {
     tab.setAttribute('aria-selected', String(tab.getAttribute('data-format') === 'All'));
   });
@@ -1237,6 +1487,7 @@ function bindEvents() {
   el.spotlight.addEventListener('click', handleActionClick);
   el.grid.addEventListener('click', handleCardClick);
   el.spotlight.addEventListener('click', handleCardClick);
+  document.addEventListener('click', handleExternalLinkClick);
 
   el.search.addEventListener('input', (event) => {
     state.query = event.target.value;
@@ -1265,6 +1516,9 @@ function bindEvents() {
   });
 
   el.savedToggle.addEventListener('click', () => setSavedOnly(!state.savedOnly));
+  el.historyToggle.addEventListener('click', () => setHistoryOnly(!state.historyOnly));
+  el.continueResume.addEventListener('click', resumeLatest);
+  el.continueClear.addEventListener('click', clearHistory);
   el.reset.addEventListener('click', resetFilters);
 
   el.videoModalClose.addEventListener('click', closeModal);
@@ -1338,6 +1592,8 @@ async function init() {
   document.getElementById('year').textContent = String(new Date().getFullYear());
   state.saved = loadSaved();
   el.savedCount.textContent = String(state.saved.size);
+  state.history = loadHistory();
+  renderHistoryUi();
 
   bindEvents();
   syncSearchUi();
