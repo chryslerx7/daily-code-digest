@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-23",
+    "time": "16:48",
+    "category": "Article",
+    "topic": "typescript",
+    "title": "Your Type Is Not Your Contract",
+    "url": "https://dev.to/kenwalger/your-type-is-not-your-contract-5c4j",
+    "image": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fampt4l6khpi98a8phopl.jpg",
+    "videoUrl": "",
+    "sourceId": "5242894",
+    "summary": "What type systems guarantee, what they don't, and why the distinction matters. Here is a Java method..."
+  },
+  {
+    "date": "2026-12-23",
     "time": "13:56",
     "category": "Repo",
     "topic": "ai",

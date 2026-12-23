@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**73 curated resources · 10 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
+**74 curated resources · 10 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -244,3 +244,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[13:56 PHT]** [Repo | #ai]: [openclaw/openclaw](https://github.com/openclaw/openclaw)
   > The AI that really does things. Any OS.
+
+- **[16:48 PHT]** [Article | #typescript]: [Your Type Is Not Your Contract](https://dev.to/kenwalger/your-type-is-not-your-contract-5c4j)
+  > What type systems guarantee, what they don't, and why the distinction matters. Here is a Java method...
