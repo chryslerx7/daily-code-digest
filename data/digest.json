@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-23",
+    "time": "19:24",
+    "category": "Repo",
+    "topic": "nextjs",
+    "title": "dailydotdev/apps",
+    "url": "https://github.com/dailydotdev/apps",
+    "image": "https://opengraph.githubassets.com/1/dailydotdev/apps",
+    "videoUrl": "",
+    "sourceId": "dailydotdev/apps",
+    "summary": "daily."
+  },
+  {
+    "date": "2026-12-23",
     "time": "16:48",
     "category": "Article",
     "topic": "typescript",
