@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**80 curated resources · 11 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
+**81 curated resources · 11 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -267,3 +267,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[03:57 PHT]** [Article | #typescript]: [When Does an MLflow Span End for a Streamed Response?](https://dev.to/gde/when-does-an-mlflow-span-end-for-a-streamed-response-24ee)
   > My synthetic response iterator threw after its first text event. The caller caught the error.
+
+- **[05:19 PHT]** [Repo | #nextjs]: [supabase/supabase](https://github.com/supabase/supabase)
+  > The Postgres development platform. Supabase gives you a dedicated Postgres database to build your web, mobile, and AI applications.

@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-24",
+    "time": "05:19",
+    "category": "Repo",
+    "topic": "nextjs",
+    "title": "supabase/supabase",
+    "url": "https://github.com/supabase/supabase",
+    "image": "https://opengraph.githubassets.com/1/supabase/supabase",
+    "videoUrl": "",
+    "sourceId": "supabase/supabase",
+    "summary": "The Postgres development platform. Supabase gives you a dedicated Postgres database to build your web, mobile, and AI applications."
+  },
+  {
+    "date": "2026-12-24",
     "time": "03:57",
     "category": "Article",
     "topic": "typescript",
