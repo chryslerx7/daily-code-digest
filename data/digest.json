@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-24",
+    "time": "19:25",
+    "category": "Video",
+    "topic": "nextjs",
+    "title": "Refactoring a Next.js & Tailwind app with Cursor",
+    "url": "https://www.youtube.com/watch?v=oLEzzM5DzoU",
+    "image": "https://i4.ytimg.com/vi/oLEzzM5DzoU/hqdefault.jpg",
+    "videoUrl": "https://www.youtube.com/watch?v=oLEzzM5DzoU",
+    "sourceId": "oLEzzM5DzoU",
+    "summary": "Full demo of migrating a Next. js 13 and Tailwind 3 application to use the latest dependencies, refactor components, and clean up the code."
+  },
+  {
+    "date": "2026-12-24",
     "time": "16:52",
     "category": "Video",
     "topic": "typescript",

@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**86 curated resources · 11 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
+**87 curated resources · 11 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -285,3 +285,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[16:52 PHT]** [Video | #typescript]: [Your App Is Less Secure Than You Think](https://www.youtube.com/watch?v=83OJBMyteWk)
   > Web security is a more important issue now than it has ever been thanks to AI. In this video I will be covering 22 different web security attacks that you are likely to face and show you how to fix every single one of them.
+
+- **[19:25 PHT]** [Video | #nextjs]: [Refactoring a Next.js & Tailwind app with Cursor](https://www.youtube.com/watch?v=oLEzzM5DzoU)
+  > Full demo of migrating a Next. js 13 and Tailwind 3 application to use the latest dependencies, refactor components, and clean up the code.
