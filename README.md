@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**92 curated resources · 12 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
+**93 curated resources · 12 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -305,3 +305,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[03:58 PHT]** [Article | #typescript]: [is-kit Reached 300 Stars ⭐🎉 100+ Stars in Just One Month?!](https://dev.to/necoz/is-kit-reached-300-stars-100-stars-in-just-one-month-31oe)
   > Hoi hoi! 👋 Merry Christmas in advance!
+
+- **[05:17 PHT]** [Repo | #nextjs]: [BaaRai/ARTEX](https://github.com/BaaRai/ARTEX)
+  > ARTEX: AI autonomous penetration testing system. Self-hosted, model-agnostic, evidence-backed findings.

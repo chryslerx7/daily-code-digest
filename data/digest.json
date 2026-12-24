@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-25",
+    "time": "05:17",
+    "category": "Repo",
+    "topic": "nextjs",
+    "title": "BaaRai/ARTEX",
+    "url": "https://github.com/BaaRai/ARTEX",
+    "image": "https://opengraph.githubassets.com/1/BaaRai/ARTEX",
+    "videoUrl": "",
+    "sourceId": "BaaRai/ARTEX",
+    "summary": "ARTEX: AI autonomous penetration testing system. Self-hosted, model-agnostic, evidence-backed findings."
+  },
+  {
+    "date": "2026-12-25",
     "time": "03:58",
     "category": "Article",
     "topic": "typescript",
