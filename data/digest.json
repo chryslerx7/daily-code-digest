@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-25",
+    "time": "02:42",
+    "category": "Video",
+    "topic": "ai",
+    "title": "Let's build the GPT Tokenizer",
+    "url": "https://www.youtube.com/watch?v=zduSFxRajkE",
+    "image": "https://i3.ytimg.com/vi/zduSFxRajkE/hqdefault.jpg",
+    "videoUrl": "https://www.youtube.com/watch?v=zduSFxRajkE",
+    "sourceId": "zduSFxRajkE",
+    "summary": "The Tokenizer is a necessary and pervasive component of Large Language Models (LLMs), where it translates between strings and tokens (text chunks). Tokenizers are a completely separate stage of the LLM pipeline: they have their own training sets,..."
+  },
+  {
+    "date": "2026-12-25",
     "time": "01:15",
     "category": "Article",
     "topic": "devops",
