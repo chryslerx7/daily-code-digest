@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**93 curated resources · 12 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
+**94 curated resources · 12 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -308,3 +308,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[05:17 PHT]** [Repo | #nextjs]: [BaaRai/ARTEX](https://github.com/BaaRai/ARTEX)
   > ARTEX: AI autonomous penetration testing system. Self-hosted, model-agnostic, evidence-backed findings.
+
+- **[07:00 PHT]** [Video | #node]: [Teaching Code Is Now a Scam, Apparently (Rant)](https://www.youtube.com/watch?v=6Qk9X1qzcm4)
+  > Just blowing of some steam about something that really got to me.

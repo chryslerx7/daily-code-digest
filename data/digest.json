@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-25",
+    "time": "07:00",
+    "category": "Video",
+    "topic": "node",
+    "title": "Teaching Code Is Now a Scam, Apparently (Rant)",
+    "url": "https://www.youtube.com/watch?v=6Qk9X1qzcm4",
+    "image": "https://i3.ytimg.com/vi/6Qk9X1qzcm4/hqdefault.jpg",
+    "videoUrl": "https://www.youtube.com/watch?v=6Qk9X1qzcm4",
+    "sourceId": "6Qk9X1qzcm4",
+    "summary": "Just blowing of some steam about something that really got to me."
+  },
+  {
+    "date": "2026-12-25",
     "time": "05:17",
     "category": "Repo",
     "topic": "nextjs",
