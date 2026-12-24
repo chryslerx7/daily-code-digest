@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**83 curated resources · 11 active days · up to 12 per day** · top topic: Python · timestamps in Asia/Manila (PHT).
+**84 curated resources · 11 active days · up to 12 per day** · top topic: Python · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -276,3 +276,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[08:20 PHT]** [Article | #python]: [Your AI Gift Agent Trusts the Product Page. That's the Vulnerability.](https://dev.to/johnnylemonny/your-ai-gift-agent-trusts-the-product-page-thats-the-vulnerability-5f0o)
   > A hidden div, a 24-line test, and the trust boundary I forgot to build between product data and my agent's instructions.
+
+- **[10:35 PHT]** [Article | #devops]: [Postgres Is Healthy. Can My Agent Use Its Database Yet?](https://dev.to/gde/postgres-is-healthy-can-my-agent-use-its-database-yet-3133)
+  > PostgreSQL said it was accepting connections. My first query immediately failed with relation...

@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-24",
+    "time": "10:35",
+    "category": "Article",
+    "topic": "devops",
+    "title": "Postgres Is Healthy. Can My Agent Use Its Database Yet?",
+    "url": "https://dev.to/gde/postgres-is-healthy-can-my-agent-use-its-database-yet-3133",
+    "image": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F8h1zrunvvl8hxa6juiub.jpg",
+    "videoUrl": "",
+    "sourceId": "5178815",
+    "summary": "PostgreSQL said it was accepting connections. My first query immediately failed with relation..."
+  },
+  {
+    "date": "2026-12-24",
     "time": "08:20",
     "category": "Article",
     "topic": "python",
