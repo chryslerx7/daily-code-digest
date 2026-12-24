@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-25",
+    "time": "03:58",
+    "category": "Article",
+    "topic": "typescript",
+    "title": "is-kit Reached 300 Stars ⭐🎉 100+ Stars in Just One Month?!",
+    "url": "https://dev.to/necoz/is-kit-reached-300-stars-100-stars-in-just-one-month-31oe",
+    "image": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Faejdwk5v80648tlxttu0.gif",
+    "videoUrl": "",
+    "sourceId": "5337664",
+    "summary": "Hoi hoi! 👋 Merry Christmas in advance!"
+  },
+  {
+    "date": "2026-12-25",
     "time": "02:42",
     "category": "Video",
     "topic": "ai",

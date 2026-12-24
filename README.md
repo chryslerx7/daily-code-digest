@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**91 curated resources · 12 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
+**92 curated resources · 12 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -302,3 +302,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[02:42 PHT]** [Video | #ai]: [Let's build the GPT Tokenizer](https://www.youtube.com/watch?v=zduSFxRajkE)
   > The Tokenizer is a necessary and pervasive component of Large Language Models (LLMs), where it translates between strings and tokens (text chunks). Tokenizers are a completely separate stage of the LLM pipeline: they have their own training sets,...
+
+- **[03:58 PHT]** [Article | #typescript]: [is-kit Reached 300 Stars ⭐🎉 100+ Stars in Just One Month?!](https://dev.to/necoz/is-kit-reached-300-stars-100-stars-in-just-one-month-31oe)
+  > Hoi hoi! 👋 Merry Christmas in advance!
