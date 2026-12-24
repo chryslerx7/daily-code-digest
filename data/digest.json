@@ -1,5 +1,17 @@
 [
   {
+    "date": "2026-12-25",
+    "time": "01:15",
+    "category": "Article",
+    "topic": "devops",
+    "title": "Managed Kafka disaster recovery across regions: one address, one approval, every confirmed message delivered",
+    "url": "https://dev.to/gde/managed-kafka-disaster-recovery-across-regions-one-address-one-approval-every-confirmed-message-14bb",
+    "image": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fe3ir6x42g5zvnrgu27sp.png",
+    "videoUrl": "",
+    "sourceId": "5298366",
+    "summary": "Two Managed Kafka clusters in two regions, MirrorMaker 2 between them, a Kafka proxy in front of the clients and a workflow that asks a human before anything changes. 81,297 confirmed messages, 100% delivered."
+  },
+  {
     "date": "2026-12-24",
     "time": "23:44",
     "category": "Video",

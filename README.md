@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**89 curated resources · 11 active days · up to 12 per day** · top topic: Python · timestamps in Asia/Manila (PHT).
+**90 curated resources · 12 active days · up to 12 per day** · top topic: Python · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -294,3 +294,8 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[23:44 PHT]** [Video | #python]: [Watch out for this (async) generator cleanup pitfall in Python](https://www.youtube.com/watch?v=N56Jrqc7SBk)
   > Watch out for this common generator pitfall. What happens to a try/finally, with block, or async with block inside a generator if the generator isn't exhausted?
+
+### 2026-12-25
+
+- **[01:15 PHT]** [Article | #devops]: [Managed Kafka disaster recovery across regions: one address, one approval, every confirmed message delivered](https://dev.to/gde/managed-kafka-disaster-recovery-across-regions-one-address-one-approval-every-confirmed-message-14bb)
+  > Two Managed Kafka clusters in two regions, MirrorMaker 2 between them, a Kafka proxy in front of the clients and a workflow that asks a human before anything changes. 81,297 confirmed messages, 100% delivered.
