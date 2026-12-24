@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-24",
+    "time": "13:59",
+    "category": "Video",
+    "topic": "ai",
+    "title": "OpenAI Just Dropped A Million Dollar Math Bombshell",
+    "url": "https://www.youtube.com/watch?v=DUvM458rSL4",
+    "image": "https://i1.ytimg.com/vi/DUvM458rSL4/hqdefault.jpg",
+    "videoUrl": "https://www.youtube.com/watch?v=DUvM458rSL4",
+    "sourceId": "DUvM458rSL4",
+    "summary": "❤️ Check out Lambda here and sign up for their GPU Cloud: https://lambda. com/papers 📝 The paper iis available here: https://github."
+  },
+  {
+    "date": "2026-12-24",
     "time": "10:35",
     "category": "Article",
     "topic": "devops",

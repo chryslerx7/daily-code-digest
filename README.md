@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**84 curated resources · 11 active days · up to 12 per day** · top topic: Python · timestamps in Asia/Manila (PHT).
+**85 curated resources · 11 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -279,3 +279,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[10:35 PHT]** [Article | #devops]: [Postgres Is Healthy. Can My Agent Use Its Database Yet?](https://dev.to/gde/postgres-is-healthy-can-my-agent-use-its-database-yet-3133)
   > PostgreSQL said it was accepting connections. My first query immediately failed with relation...
+
+- **[13:59 PHT]** [Video | #ai]: [OpenAI Just Dropped A Million Dollar Math Bombshell](https://www.youtube.com/watch?v=DUvM458rSL4)
+  > ❤️ Check out Lambda here and sign up for their GPU Cloud: https://lambda. com/papers 📝 The paper iis available here: https://github.
