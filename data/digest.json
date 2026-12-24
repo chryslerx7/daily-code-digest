@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-24",
+    "time": "23:44",
+    "category": "Video",
+    "topic": "python",
+    "title": "Watch out for this (async) generator cleanup pitfall in Python",
+    "url": "https://www.youtube.com/watch?v=N56Jrqc7SBk",
+    "image": "https://i3.ytimg.com/vi/N56Jrqc7SBk/hqdefault.jpg",
+    "videoUrl": "https://www.youtube.com/watch?v=N56Jrqc7SBk",
+    "sourceId": "N56Jrqc7SBk",
+    "summary": "Watch out for this common generator pitfall. What happens to a try/finally, with block, or async with block inside a generator if the generator isn't exhausted?"
+  },
+  {
+    "date": "2026-12-24",
     "time": "21:54",
     "category": "Article",
     "topic": "node",

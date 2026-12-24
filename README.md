@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**88 curated resources · 11 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
+**89 curated resources · 11 active days · up to 12 per day** · top topic: Python · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -291,3 +291,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[21:54 PHT]** [Article | #node]: [Unleash Self-Hosted: How Fast a Flag Flip Reaches 100 Clients](https://dev.to/devopsdaily/unleash-self-hosted-how-fast-a-flag-flip-reaches-100-clients-10po)
   > Short answer: open-source Unleash has no push to backend SDKs, so a flag flip reaches your services...
+
+- **[23:44 PHT]** [Video | #python]: [Watch out for this (async) generator cleanup pitfall in Python](https://www.youtube.com/watch?v=N56Jrqc7SBk)
+  > Watch out for this common generator pitfall. What happens to a try/finally, with block, or async with block inside a generator if the generator isn't exhausted?
