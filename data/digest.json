@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-24",
+    "time": "08:20",
+    "category": "Article",
+    "topic": "python",
+    "title": "Your AI Gift Agent Trusts the Product Page. That's the Vulnerability.",
+    "url": "https://dev.to/johnnylemonny/your-ai-gift-agent-trusts-the-product-page-thats-the-vulnerability-5f0o",
+    "image": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F3bp4g3na89nlekqmr42f.jpg",
+    "videoUrl": "",
+    "sourceId": "5322017",
+    "summary": "A hidden div, a 24-line test, and the trust boundary I forgot to build between product data and my agent's instructions."
+  },
+  {
+    "date": "2026-12-24",
     "time": "07:04",
     "category": "Video",
     "topic": "node",
