@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-24",
+    "time": "16:52",
+    "category": "Video",
+    "topic": "typescript",
+    "title": "Your App Is Less Secure Than You Think",
+    "url": "https://www.youtube.com/watch?v=83OJBMyteWk",
+    "image": "https://i1.ytimg.com/vi/83OJBMyteWk/hqdefault.jpg",
+    "videoUrl": "https://www.youtube.com/watch?v=83OJBMyteWk",
+    "sourceId": "83OJBMyteWk",
+    "summary": "Web security is a more important issue now than it has ever been thanks to AI. In this video I will be covering 22 different web security attacks that you are likely to face and show you how to fix every single one of them."
+  },
+  {
+    "date": "2026-12-24",
     "time": "13:59",
     "category": "Video",
     "topic": "ai",
