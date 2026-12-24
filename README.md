@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**87 curated resources · 11 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
+**88 curated resources · 11 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -288,3 +288,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[19:25 PHT]** [Video | #nextjs]: [Refactoring a Next.js & Tailwind app with Cursor](https://www.youtube.com/watch?v=oLEzzM5DzoU)
   > Full demo of migrating a Next. js 13 and Tailwind 3 application to use the latest dependencies, refactor components, and clean up the code.
+
+- **[21:54 PHT]** [Article | #node]: [Unleash Self-Hosted: How Fast a Flag Flip Reaches 100 Clients](https://dev.to/devopsdaily/unleash-self-hosted-how-fast-a-flag-flip-reaches-100-clients-10po)
+  > Short answer: open-source Unleash has no push to backend SDKs, so a flag flip reaches your services...

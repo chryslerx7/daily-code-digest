@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-24",
+    "time": "21:54",
+    "category": "Article",
+    "topic": "node",
+    "title": "Unleash Self-Hosted: How Fast a Flag Flip Reaches 100 Clients",
+    "url": "https://dev.to/devopsdaily/unleash-self-hosted-how-fast-a-flag-flip-reaches-100-clients-10po",
+    "image": "https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fw49adszv0jtyfnlzf9j3.png",
+    "videoUrl": "",
+    "sourceId": "5311112",
+    "summary": "Short answer: open-source Unleash has no push to backend SDKs, so a flag flip reaches your services..."
+  },
+  {
+    "date": "2026-12-24",
     "time": "19:25",
     "category": "Video",
     "topic": "nextjs",
