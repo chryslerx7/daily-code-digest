@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**106 curated resources · 13 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
+**107 curated resources · 13 active days · up to 12 per day** · top topic: Python · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -349,3 +349,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[07:00 PHT]** [Video | #node]: [TypeScript Crash Course 2027: Everything You Need To Know](https://www.youtube.com/watch?v=NNS4a9_nY44)
   > Master TypeScript basics in this modern micro course. Learn to write clean, type-safe code for your next project.
+
+- **[07:58 PHT]** [Repo | #python]: [pollinations/pollinations](https://github.com/pollinations/pollinations)
+  > Your Friendly Open-Source Gen-AI Platform
