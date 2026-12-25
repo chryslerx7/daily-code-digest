@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-25",
+    "time": "13:56",
+    "category": "Article",
+    "topic": "ai",
+    "title": "Don't Copy My CLAUDE.md — Install the Synthetic Scars Sourdough Starter Kit Instead",
+    "url": "https://dev.to/gde/dont-copy-my-claudemd-install-the-synthetic-scars-sourdough-starter-kit-instead-4kdb",
+    "image": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F3ibrvbdwd4sy75u987sx.jpg",
+    "videoUrl": "",
+    "sourceId": "5315522",
+    "summary": "Why copying someone else's static AI rules file rots on contact, and how a 10-second install of the Synthetic Scars Sourdough Starter Kit gives Antigravity, Claude Code, Codex, Cursor, and Gemini CLI a declarative Makefile DAG, an onboarding..."
+  },
+  {
+    "date": "2026-12-25",
     "time": "10:32",
     "category": "Article",
     "topic": "devops",
