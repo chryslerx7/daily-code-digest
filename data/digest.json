@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-25",
+    "time": "23:46",
+    "category": "Article",
+    "topic": "python",
+    "title": "How I made a Python file locker that fights back",
+    "url": "https://dev.to/startupcafe/how-i-made-a-python-file-locker-that-fights-back-3gd8",
+    "image": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fvaoza9cvq01jiqvf82z4.png",
+    "videoUrl": "",
+    "sourceId": "5358290",
+    "summary": "☕ Pull up a chair. This is a build story: one app, a few stubborn problems and the code that solved..."
+  },
+  {
+    "date": "2026-12-25",
     "time": "21:48",
     "category": "Video",
     "topic": "node",

@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**100 curated resources · 12 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
+**101 curated resources · 12 active days · up to 12 per day** · top topic: Python · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -329,3 +329,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[21:48 PHT]** [Video | #node]: [Build iOS & Android Apps Using Parallel AI Agents](https://www.youtube.com/watch?v=DGDjlGCrHB0)
   > Learn how to build, test, and package a complete cross-platform travel planner app for iOS and Android from scratch using Claude Code, React Native, and Expo. You'll discover how to run cloud-based iOS and Android simulators directly in your browser...
+
+- **[23:46 PHT]** [Article | #python]: [How I made a Python file locker that fights back](https://dev.to/startupcafe/how-i-made-a-python-file-locker-that-fights-back-3gd8)
+  > ☕ Pull up a chair. This is a build story: one app, a few stubborn problems and the code that solved...
