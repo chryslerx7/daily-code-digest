@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-26",
+    "time": "03:48",
+    "category": "Repo",
+    "topic": "typescript",
+    "title": "elie222/rakazo",
+    "url": "https://github.com/elie222/rakazo",
+    "image": "https://opengraph.githubassets.com/1/elie222/rakazo",
+    "videoUrl": "",
+    "sourceId": "elie222/rakazo",
+    "summary": "Open-source Grok Bot alternative. Choose your own model and sandbox."
+  },
+  {
+    "date": "2026-12-26",
     "time": "02:40",
     "category": "Video",
     "topic": "ai",

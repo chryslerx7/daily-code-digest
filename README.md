@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**103 curated resources · 13 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
+**104 curated resources · 13 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -340,3 +340,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[02:40 PHT]** [Video | #ai]: [\[1hr Talk\] Intro to Large Language Models](https://www.youtube.com/watch?v=zjkBMFhNj_g)
   > This is a 1 hour general-audience introduction to Large Language Models: the core technical component behind systems like ChatGPT, Claude, and Bard. What they are, where they are headed, comparisons and analogies to present-day operating systems,...
+
+- **[03:48 PHT]** [Repo | #typescript]: [elie222/rakazo](https://github.com/elie222/rakazo)
+  > Open-source Grok Bot alternative. Choose your own model and sandbox.
