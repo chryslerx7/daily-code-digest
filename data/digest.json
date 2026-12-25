@@ -1,5 +1,17 @@
 [
   {
+    "date": "2026-12-26",
+    "time": "01:15",
+    "category": "Repo",
+    "topic": "devops",
+    "title": "gotempsh/temps",
+    "url": "https://github.com/gotempsh/temps",
+    "image": "https://opengraph.githubassets.com/1/gotempsh/temps",
+    "videoUrl": "",
+    "sourceId": "gotempsh/temps",
+    "summary": "AI-native open-source alternative to Vercel + Sentry + PostHog + Pingdom + Resend + E2B. 440+ CLI operations with drop-in skills for Claude Code, Codex & OpenCode — deployments, analytics, session replay, error tracking, OpenTelemetry, email,..."
+  },
+  {
     "date": "2026-12-25",
     "time": "23:46",
     "category": "Article",

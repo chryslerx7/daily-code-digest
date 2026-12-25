@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**101 curated resources · 12 active days · up to 12 per day** · top topic: Python · timestamps in Asia/Manila (PHT).
+**102 curated resources · 13 active days · up to 12 per day** · top topic: Python · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -332,3 +332,8 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[23:46 PHT]** [Article | #python]: [How I made a Python file locker that fights back](https://dev.to/startupcafe/how-i-made-a-python-file-locker-that-fights-back-3gd8)
   > ☕ Pull up a chair. This is a build story: one app, a few stubborn problems and the code that solved...
+
+### 2026-12-26
+
+- **[01:15 PHT]** [Repo | #devops]: [gotempsh/temps](https://github.com/gotempsh/temps)
+  > AI-native open-source alternative to Vercel + Sentry + PostHog + Pingdom + Resend + E2B. 440+ CLI operations with drop-in skills for Claude Code, Codex & OpenCode — deployments, analytics, session replay, error tracking, OpenTelemetry, email,...
