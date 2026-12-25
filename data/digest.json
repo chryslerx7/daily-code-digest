@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-26",
+    "time": "02:40",
+    "category": "Video",
+    "topic": "ai",
+    "title": "[1hr Talk] Intro to Large Language Models",
+    "url": "https://www.youtube.com/watch?v=zjkBMFhNj_g",
+    "image": "https://i3.ytimg.com/vi/zjkBMFhNj_g/hqdefault.jpg",
+    "videoUrl": "https://www.youtube.com/watch?v=zjkBMFhNj_g",
+    "sourceId": "zjkBMFhNj_g",
+    "summary": "This is a 1 hour general-audience introduction to Large Language Models: the core technical component behind systems like ChatGPT, Claude, and Bard. What they are, where they are headed, comparisons and analogies to present-day operating systems,..."
+  },
+  {
+    "date": "2026-12-26",
     "time": "01:15",
     "category": "Repo",
     "topic": "devops",
