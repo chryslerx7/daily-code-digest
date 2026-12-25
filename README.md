@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**95 curated resources · 12 active days · up to 12 per day** · top topic: Python · timestamps in Asia/Manila (PHT).
+**96 curated resources · 12 active days · up to 12 per day** · top topic: Python · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -314,3 +314,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[08:14 PHT]** [Article | #python]: [My phone felt the microwave running. My agent read the numbers and said it didn't know.](https://dev.to/kakeroth/my-phone-felt-the-microwave-running-my-agent-read-the-numbers-and-said-it-didnt-know-4a1c)
   > This is a submission for the Sentry Agent Tracing Challenge I put my phone on the microwave's shelf,...
+
+- **[10:32 PHT]** [Article | #devops]: [CloudWatch now speaks OpenTelemetry. You might not need that Collector](https://dev.to/ndcodes/cloudwatch-now-speaks-opentelemetry-you-might-not-need-that-collector-d6i)
+  > If the only job your OpenTelemetry Collector does is move CloudWatch logs to another tool, you may be...

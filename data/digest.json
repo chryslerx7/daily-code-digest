@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-25",
+    "time": "10:32",
+    "category": "Article",
+    "topic": "devops",
+    "title": "CloudWatch now speaks OpenTelemetry. You might not need that Collector",
+    "url": "https://dev.to/ndcodes/cloudwatch-now-speaks-opentelemetry-you-might-not-need-that-collector-d6i",
+    "image": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fgi5m5w14ce49e7z4mmw3.png",
+    "videoUrl": "",
+    "sourceId": "5352348",
+    "summary": "If the only job your OpenTelemetry Collector does is move CloudWatch logs to another tool, you may be..."
+  },
+  {
+    "date": "2026-12-25",
     "time": "08:14",
     "category": "Article",
     "topic": "python",
