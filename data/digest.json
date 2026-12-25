@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-25",
+    "time": "08:14",
+    "category": "Article",
+    "topic": "python",
+    "title": "My phone felt the microwave running. My agent read the numbers and said it didn't know.",
+    "url": "https://dev.to/kakeroth/my-phone-felt-the-microwave-running-my-agent-read-the-numbers-and-said-it-didnt-know-4a1c",
+    "image": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto/https%3A%2F%2Fraw.githubusercontent.com%2FLabreo%2Frattle%2Fmain%2Fdocs%2Fpost%2Fimg%2Fcover.gif",
+    "videoUrl": "",
+    "sourceId": "5329681",
+    "summary": "This is a submission for the Sentry Agent Tracing Challenge I put my phone on the microwave's shelf,..."
+  },
+  {
+    "date": "2026-12-25",
     "time": "07:00",
     "category": "Video",
     "topic": "node",
