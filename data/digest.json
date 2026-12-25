@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-25",
+    "time": "17:01",
+    "category": "Article",
+    "topic": "typescript",
+    "title": "React ref is null but the element is in the DOM?",
+    "url": "https://dev.to/shubhradev/react-ref-is-null-but-the-element-is-in-the-dom-110p",
+    "image": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Ffyr36ubgm1ijy79kw74o.png",
+    "videoUrl": "",
+    "sourceId": "5345541",
+    "summary": "I put an <input inside <Activity mode=\"hidden\" and opened DevTools. The input was right..."
+  },
+  {
+    "date": "2026-12-25",
     "time": "13:56",
     "category": "Article",
     "topic": "ai",

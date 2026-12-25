@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**97 curated resources · 12 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
+**98 curated resources · 12 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -320,3 +320,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[13:56 PHT]** [Article | #ai]: [Don't Copy My CLAUDE.md — Install the Synthetic Scars Sourdough Starter Kit Instead](https://dev.to/gde/dont-copy-my-claudemd-install-the-synthetic-scars-sourdough-starter-kit-instead-4kdb)
   > Why copying someone else's static AI rules file rots on contact, and how a 10-second install of the Synthetic Scars Sourdough Starter Kit gives Antigravity, Claude Code, Codex, Cursor, and Gemini CLI a declarative Makefile DAG, an onboarding...
+
+- **[17:01 PHT]** [Article | #typescript]: [React ref is null but the element is in the DOM?](https://dev.to/shubhradev/react-ref-is-null-but-the-element-is-in-the-dom-110p)
+  > I put an <input inside <Activity mode="hidden" and opened DevTools. The input was right...
