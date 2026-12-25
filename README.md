@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**98 curated resources · 12 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
+**99 curated resources · 12 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -323,3 +323,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[17:01 PHT]** [Article | #typescript]: [React ref is null but the element is in the DOM?](https://dev.to/shubhradev/react-ref-is-null-but-the-element-is-in-the-dom-110p)
   > I put an <input inside <Activity mode="hidden" and opened DevTools. The input was right...
+
+- **[19:28 PHT]** [Article | #nextjs]: ["I Built an Operating System That Is Completely Useless 😂](https://dev.to/pjdeveloper896/i-built-an-operating-system-that-is-completely-useless-4bo3)
+  > What if an operating system didn't help you become productive? What if its calculator gave you wrong...

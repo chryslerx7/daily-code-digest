@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-25",
+    "time": "19:28",
+    "category": "Article",
+    "topic": "nextjs",
+    "title": "\"I Built an Operating System That Is Completely Useless 😂",
+    "url": "https://dev.to/pjdeveloper896/i-built-an-operating-system-that-is-completely-useless-4bo3",
+    "image": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fn17dr63ow52umt09059e.jpg",
+    "videoUrl": "",
+    "sourceId": "5329028",
+    "summary": "What if an operating system didn't help you become productive? What if its calculator gave you wrong..."
+  },
+  {
+    "date": "2026-12-25",
     "time": "17:01",
     "category": "Article",
     "topic": "typescript",
