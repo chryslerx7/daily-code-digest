@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-25",
+    "time": "21:48",
+    "category": "Video",
+    "topic": "node",
+    "title": "Build iOS & Android Apps Using Parallel AI Agents",
+    "url": "https://www.youtube.com/watch?v=DGDjlGCrHB0",
+    "image": "https://i1.ytimg.com/vi/DGDjlGCrHB0/hqdefault.jpg",
+    "videoUrl": "https://www.youtube.com/watch?v=DGDjlGCrHB0",
+    "sourceId": "DGDjlGCrHB0",
+    "summary": "Learn how to build, test, and package a complete cross-platform travel planner app for iOS and Android from scratch using Claude Code, React Native, and Expo. You'll discover how to run cloud-based iOS and Android simulators directly in your browser..."
+  },
+  {
+    "date": "2026-12-25",
     "time": "19:28",
     "category": "Article",
     "topic": "nextjs",
