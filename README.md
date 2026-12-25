@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**104 curated resources · 13 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
+**105 curated resources · 13 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -343,3 +343,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[03:48 PHT]** [Repo | #typescript]: [elie222/rakazo](https://github.com/elie222/rakazo)
   > Open-source Grok Bot alternative. Choose your own model and sandbox.
+
+- **[05:19 PHT]** [Video | #nextjs]: [I spent 6 months trying code editors](https://www.youtube.com/watch?v=iRmIysIo5AQ)
+  > Neovim vs Zed vs Cursor. For the past 6 months, I've been exploring the pros and cons of each editor in my full-time programming work.

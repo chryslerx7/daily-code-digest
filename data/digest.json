@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-26",
+    "time": "05:19",
+    "category": "Video",
+    "topic": "nextjs",
+    "title": "I spent 6 months trying code editors",
+    "url": "https://www.youtube.com/watch?v=iRmIysIo5AQ",
+    "image": "https://i2.ytimg.com/vi/iRmIysIo5AQ/hqdefault.jpg",
+    "videoUrl": "https://www.youtube.com/watch?v=iRmIysIo5AQ",
+    "sourceId": "iRmIysIo5AQ",
+    "summary": "Neovim vs Zed vs Cursor. For the past 6 months, I've been exploring the pros and cons of each editor in my full-time programming work."
+  },
+  {
+    "date": "2026-12-26",
     "time": "03:48",
     "category": "Repo",
     "topic": "typescript",
