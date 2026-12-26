@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**107 curated resources · 13 active days · up to 12 per day** · top topic: Python · timestamps in Asia/Manila (PHT).
+**108 curated resources · 13 active days · up to 12 per day** · top topic: Python · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -352,3 +352,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[07:58 PHT]** [Repo | #python]: [pollinations/pollinations](https://github.com/pollinations/pollinations)
   > Your Friendly Open-Source Gen-AI Platform
+
+- **[10:19 PHT]** [Article | #devops]: [Timing Git's new way to fold commits against the old one](https://dev.to/alexgeorgiev17/timing-gits-new-way-to-fold-commits-against-the-old-one-2848)
+  > I squashed commit ranges with Git 2. 98's new git history squash and timed it against a scripted interactive rebase: 7 to 13 times faster at folding and replaying, but it refuses outright on a diverging branch or an orphaned squash!

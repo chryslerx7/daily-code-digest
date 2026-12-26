@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-26",
+    "time": "10:19",
+    "category": "Article",
+    "topic": "devops",
+    "title": "Timing Git's new way to fold commits against the old one",
+    "url": "https://dev.to/alexgeorgiev17/timing-gits-new-way-to-fold-commits-against-the-old-one-2848",
+    "image": "https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fmwz1mi2qesa2u7g9glvs.png",
+    "videoUrl": "",
+    "sourceId": "5335081",
+    "summary": "I squashed commit ranges with Git 2. 98's new git history squash and timed it against a scripted interactive rebase: 7 to 13 times faster at folding and replaying, but it refuses outright on a diverging branch or an orphaned squash!"
+  },
+  {
+    "date": "2026-12-26",
     "time": "07:58",
     "category": "Repo",
     "topic": "python",
