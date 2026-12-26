@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**110 curated resources · 13 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
+**111 curated resources · 13 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -361,3 +361,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[16:40 PHT]** [Video | #typescript]: [CSS Is Killing JavaScript - 16 New CSS Features](https://www.youtube.com/watch?v=mUdAoSwJ8Uw)
   > AI Simplified Course: https://webdevsimplified. com/ai-simplified-waitlist.
+
+- **[18:55 PHT]** [Repo | #nextjs]: [AdityaKodez/winkfold](https://github.com/AdityaKodez/winkfold)
+  > Animated, interactive SVG avatars for React, RSC & the web — drop-in boring-avatars replacement (163 characters, zero deps)
