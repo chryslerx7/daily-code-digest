@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-27",
+    "time": "04:07",
+    "category": "Repo",
+    "topic": "nextjs",
+    "title": "thedaviddias/llms-txt-hub",
+    "url": "https://github.com/thedaviddias/llms-txt-hub",
+    "image": "https://opengraph.githubassets.com/1/thedaviddias/llms-txt-hub",
+    "videoUrl": "",
+    "sourceId": "thedaviddias/llms-txt-hub",
+    "summary": "🤖 The largest directory for AI-ready documentation and tools implementing the proposed llms."
+  },
+  {
+    "date": "2026-12-27",
     "time": "02:50",
     "category": "Article",
     "topic": "typescript",
