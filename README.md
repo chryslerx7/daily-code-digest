@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**117 curated resources · 14 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
+**118 curated resources · 14 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -384,3 +384,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[04:07 PHT]** [Repo | #nextjs]: [thedaviddias/llms-txt-hub](https://github.com/thedaviddias/llms-txt-hub)
   > 🤖 The largest directory for AI-ready documentation and tools implementing the proposed llms.
+
+- **[05:56 PHT]** [Repo | #node]: [nvm-sh/nvm](https://github.com/nvm-sh/nvm)
+  > Node Version Manager - POSIX-compliant bash script to manage multiple active node. js versions.

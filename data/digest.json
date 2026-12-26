@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-27",
+    "time": "05:56",
+    "category": "Repo",
+    "topic": "node",
+    "title": "nvm-sh/nvm",
+    "url": "https://github.com/nvm-sh/nvm",
+    "image": "https://opengraph.githubassets.com/1/nvm-sh/nvm",
+    "videoUrl": "",
+    "sourceId": "nvm-sh/nvm",
+    "summary": "Node Version Manager - POSIX-compliant bash script to manage multiple active node. js versions."
+  },
+  {
+    "date": "2026-12-27",
     "time": "04:07",
     "category": "Repo",
     "topic": "nextjs",
