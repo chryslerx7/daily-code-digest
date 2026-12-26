@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-27",
+    "time": "07:39",
+    "category": "Video",
+    "topic": "python",
+    "title": "Docker Tutorial for Beginners",
+    "url": "https://www.youtube.com/watch?v=b0HMimUb4f0",
+    "image": "https://i3.ytimg.com/vi/b0HMimUb4f0/hqdefault.jpg",
+    "videoUrl": "https://www.youtube.com/watch?v=b0HMimUb4f0",
+    "sourceId": "b0HMimUb4f0",
+    "summary": "Docker Tutorial for Beginners teaching you everything you need to know to get started. This video is sponsored by Docker."
+  },
+  {
+    "date": "2026-12-27",
     "time": "05:56",
     "category": "Repo",
     "topic": "node",

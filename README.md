@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**118 curated resources · 14 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
+**119 curated resources · 14 active days · up to 12 per day** · top topic: Python · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -387,3 +387,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[05:56 PHT]** [Repo | #node]: [nvm-sh/nvm](https://github.com/nvm-sh/nvm)
   > Node Version Manager - POSIX-compliant bash script to manage multiple active node. js versions.
+
+- **[07:39 PHT]** [Video | #python]: [Docker Tutorial for Beginners](https://www.youtube.com/watch?v=b0HMimUb4f0)
+  > Docker Tutorial for Beginners teaching you everything you need to know to get started. This video is sponsored by Docker.
