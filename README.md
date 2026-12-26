@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**115 curated resources · 14 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
+**116 curated resources · 14 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -378,3 +378,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[01:38 PHT]** [Video | #ai]: [OpenAI’s GPT 6.3 Astra Is Getting Harder To Control](https://www.youtube.com/watch?v=OvlxQGTuwow)
   > ❤️ Check out Lambda here and sign up for their GPU Cloud: https://lambda. com/papers GPT 6.
+
+- **[02:50 PHT]** [Article | #typescript]: [What If npm install Gave You a Receipt?](https://dev.to/sachinsingh018/what-if-npm-install-gave-you-a-receipt-1nai)
+  > Update: Thanks to the incredible feedback from this community, I've since added version comparisons,...

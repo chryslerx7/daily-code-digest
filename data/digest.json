@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-27",
+    "time": "02:50",
+    "category": "Article",
+    "topic": "typescript",
+    "title": "What If npm install Gave You a Receipt?",
+    "url": "https://dev.to/sachinsingh018/what-if-npm-install-gave-you-a-receipt-1nai",
+    "image": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fub6tbstx09rgdc426it6.png",
+    "videoUrl": "",
+    "sourceId": "5321408",
+    "summary": "Update: Thanks to the incredible feedback from this community, I've since added version comparisons,..."
+  },
+  {
+    "date": "2026-12-27",
     "time": "01:38",
     "category": "Video",
     "topic": "ai",
