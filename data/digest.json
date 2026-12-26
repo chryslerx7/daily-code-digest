@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-26",
+    "time": "22:56",
+    "category": "Video",
+    "topic": "python",
+    "title": "Run an AI Large Language Model (LLM) at home on your GPU",
+    "url": "https://www.youtube.com/watch?v=RejIVgfER-4",
+    "image": "https://i3.ytimg.com/vi/RejIVgfER-4/hqdefault.jpg",
+    "videoUrl": "https://www.youtube.com/watch?v=RejIVgfER-4",
+    "sourceId": "RejIVgfER-4",
+    "summary": "Download Docker Desktop: https://dockr. ly/46NkFOJ This video is sponsored by Docker."
+  },
+  {
+    "date": "2026-12-26",
     "time": "21:05",
     "category": "Article",
     "topic": "node",
