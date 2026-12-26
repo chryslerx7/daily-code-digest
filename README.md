@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**109 curated resources · 13 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
+**110 curated resources · 13 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -358,3 +358,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[13:49 PHT]** [Article | #ai]: [12,000 Reactions to Deleting It: What Went Wrong With Anthropic's New Language](https://dev.to/varshithvhegde/12000-reactions-to-deleting-it-what-went-wrong-with-anthropics-new-language-54h)
   > 59,151 files. 13,271,239 lines.
+
+- **[16:40 PHT]** [Video | #typescript]: [CSS Is Killing JavaScript - 16 New CSS Features](https://www.youtube.com/watch?v=mUdAoSwJ8Uw)
+  > AI Simplified Course: https://webdevsimplified. com/ai-simplified-waitlist.

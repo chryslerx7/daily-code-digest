@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-26",
+    "time": "16:40",
+    "category": "Video",
+    "topic": "typescript",
+    "title": "CSS Is Killing JavaScript - 16 New CSS Features",
+    "url": "https://www.youtube.com/watch?v=mUdAoSwJ8Uw",
+    "image": "https://i2.ytimg.com/vi/mUdAoSwJ8Uw/hqdefault.jpg",
+    "videoUrl": "https://www.youtube.com/watch?v=mUdAoSwJ8Uw",
+    "sourceId": "mUdAoSwJ8Uw",
+    "summary": "AI Simplified Course: https://webdevsimplified. com/ai-simplified-waitlist."
+  },
+  {
+    "date": "2026-12-26",
     "time": "13:49",
     "category": "Article",
     "topic": "ai",
