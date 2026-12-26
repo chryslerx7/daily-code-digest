@@ -1,5 +1,17 @@
 [
   {
+    "date": "2026-12-27",
+    "time": "00:24",
+    "category": "Article",
+    "topic": "devops",
+    "title": "I fired a burst of requests at DigitalOcean's new quota endpoint",
+    "url": "https://dev.to/alexgeorgiev17/i-fired-a-burst-of-requests-at-digitaloceans-new-quota-endpoint-bbf",
+    "image": "https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Ffbvhwmfdbivnvjk74npa.png",
+    "videoUrl": "",
+    "sourceId": "5318411",
+    "summary": "DigitalOcean's new resource-limits endpoint reports a 15-domain cap for my account, and creating them one at a time landed on exactly that number in three separate runs. Firing twenty requests at once didn't always agree - one burst left all 20..."
+  },
+  {
     "date": "2026-12-26",
     "time": "22:56",
     "category": "Video",

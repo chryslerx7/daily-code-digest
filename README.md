@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**113 curated resources · 13 active days · up to 12 per day** · top topic: Python · timestamps in Asia/Manila (PHT).
+**114 curated resources · 14 active days · up to 12 per day** · top topic: Python · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -370,3 +370,8 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[22:56 PHT]** [Video | #python]: [Run an AI Large Language Model (LLM) at home on your GPU](https://www.youtube.com/watch?v=RejIVgfER-4)
   > Download Docker Desktop: https://dockr. ly/46NkFOJ This video is sponsored by Docker.
+
+### 2026-12-27
+
+- **[00:24 PHT]** [Article | #devops]: [I fired a burst of requests at DigitalOcean's new quota endpoint](https://dev.to/alexgeorgiev17/i-fired-a-burst-of-requests-at-digitaloceans-new-quota-endpoint-bbf)
+  > DigitalOcean's new resource-limits endpoint reports a 15-domain cap for my account, and creating them one at a time landed on exactly that number in three separate runs. Firing twenty requests at once didn't always agree - one burst left all 20...
