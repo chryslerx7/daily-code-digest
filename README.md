@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**114 curated resources · 14 active days · up to 12 per day** · top topic: Python · timestamps in Asia/Manila (PHT).
+**115 curated resources · 14 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -375,3 +375,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[00:24 PHT]** [Article | #devops]: [I fired a burst of requests at DigitalOcean's new quota endpoint](https://dev.to/alexgeorgiev17/i-fired-a-burst-of-requests-at-digitaloceans-new-quota-endpoint-bbf)
   > DigitalOcean's new resource-limits endpoint reports a 15-domain cap for my account, and creating them one at a time landed on exactly that number in three separate runs. Firing twenty requests at once didn't always agree - one burst left all 20...
+
+- **[01:38 PHT]** [Video | #ai]: [OpenAI’s GPT 6.3 Astra Is Getting Harder To Control](https://www.youtube.com/watch?v=OvlxQGTuwow)
+  > ❤️ Check out Lambda here and sign up for their GPU Cloud: https://lambda. com/papers GPT 6.

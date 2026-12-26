@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-27",
+    "time": "01:38",
+    "category": "Video",
+    "topic": "ai",
+    "title": "OpenAI’s GPT 6.3 Astra Is Getting Harder To Control",
+    "url": "https://www.youtube.com/watch?v=OvlxQGTuwow",
+    "image": "https://i4.ytimg.com/vi/OvlxQGTuwow/hqdefault.jpg",
+    "videoUrl": "https://www.youtube.com/watch?v=OvlxQGTuwow",
+    "sourceId": "OvlxQGTuwow",
+    "summary": "❤️ Check out Lambda here and sign up for their GPU Cloud: https://lambda. com/papers GPT 6."
+  },
+  {
+    "date": "2026-12-27",
     "time": "00:24",
     "category": "Article",
     "topic": "devops",
