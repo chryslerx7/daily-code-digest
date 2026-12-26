@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-26",
+    "time": "13:49",
+    "category": "Article",
+    "topic": "ai",
+    "title": "12,000 Reactions to Deleting It: What Went Wrong With Anthropic's New Language",
+    "url": "https://dev.to/varshithvhegde/12000-reactions-to-deleting-it-what-went-wrong-with-anthropics-new-language-54h",
+    "image": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F0o0bk1iaxyowwo9umkln.png",
+    "videoUrl": "",
+    "sourceId": "5325494",
+    "summary": "59,151 files. 13,271,239 lines."
+  },
+  {
+    "date": "2026-12-26",
     "time": "10:19",
     "category": "Article",
     "topic": "devops",

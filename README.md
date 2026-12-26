@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**108 curated resources · 13 active days · up to 12 per day** · top topic: Python · timestamps in Asia/Manila (PHT).
+**109 curated resources · 13 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -355,3 +355,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[10:19 PHT]** [Article | #devops]: [Timing Git's new way to fold commits against the old one](https://dev.to/alexgeorgiev17/timing-gits-new-way-to-fold-commits-against-the-old-one-2848)
   > I squashed commit ranges with Git 2. 98's new git history squash and timed it against a scripted interactive rebase: 7 to 13 times faster at folding and replaying, but it refuses outright on a diverging branch or an orphaned squash!
+
+- **[13:49 PHT]** [Article | #ai]: [12,000 Reactions to Deleting It: What Went Wrong With Anthropic's New Language](https://dev.to/varshithvhegde/12000-reactions-to-deleting-it-what-went-wrong-with-anthropics-new-language-54h)
+  > 59,151 files. 13,271,239 lines.
