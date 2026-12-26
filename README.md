@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**111 curated resources · 13 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
+**112 curated resources · 13 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -364,3 +364,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[18:55 PHT]** [Repo | #nextjs]: [AdityaKodez/winkfold](https://github.com/AdityaKodez/winkfold)
   > Animated, interactive SVG avatars for React, RSC & the web — drop-in boring-avatars replacement (163 characters, zero deps)
+
+- **[21:05 PHT]** [Article | #node]: [If One API Request Takes 120ms, How Can a Server Handle 1,000 Requests per Second?](https://dev.to/taqui/if-one-api-request-takes-120ms-how-can-a-server-handle-1000-requests-per-second-48gl)
+  > So these days, I'm going a bit deeper into backend engineering and system design. And while learning...

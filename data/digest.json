@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-26",
+    "time": "21:05",
+    "category": "Article",
+    "topic": "node",
+    "title": "If One API Request Takes 120ms, How Can a Server Handle 1,000 Requests per Second?",
+    "url": "https://dev.to/taqui/if-one-api-request-takes-120ms-how-can-a-server-handle-1000-requests-per-second-48gl",
+    "image": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fl8lkxp8na1ln8cz1tqc5.png",
+    "videoUrl": "",
+    "sourceId": "5374064",
+    "summary": "So these days, I'm going a bit deeper into backend engineering and system design. And while learning..."
+  },
+  {
+    "date": "2026-12-26",
     "time": "18:55",
     "category": "Repo",
     "topic": "nextjs",
