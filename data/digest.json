@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-27",
+    "time": "09:28",
+    "category": "Repo",
+    "topic": "devops",
+    "title": "OneUptime/oneuptime",
+    "url": "https://github.com/OneUptime/oneuptime",
+    "image": "https://opengraph.githubassets.com/1/OneUptime/oneuptime",
+    "videoUrl": "",
+    "sourceId": "OneUptime/oneuptime",
+    "summary": "Complete open-source monitoring and observability platform."
+  },
+  {
+    "date": "2026-12-27",
     "time": "07:39",
     "category": "Video",
     "topic": "python",
