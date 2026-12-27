@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-28",
+    "time": "06:22",
+    "category": "Repo",
+    "topic": "node",
+    "title": "chibisafe/chibisafe",
+    "url": "https://github.com/chibisafe/chibisafe",
+    "image": "https://opengraph.githubassets.com/1/chibisafe/chibisafe",
+    "videoUrl": "",
+    "sourceId": "chibisafe/chibisafe",
+    "summary": "Blazing fast file vault written in TypeScript!"
+  },
+  {
+    "date": "2026-12-28",
     "time": "04:39",
     "category": "Video",
     "topic": "nextjs",
