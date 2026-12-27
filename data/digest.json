@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-28",
+    "time": "07:51",
+    "category": "Article",
+    "topic": "python",
+    "title": "Designing a Streaming Folder Vault in Python: Key Commitment, AAD, and AFA1",
+    "url": "https://dev.to/akhourianmolkumar/designing-a-streaming-folder-vault-in-python-key-commitment-aad-and-afa1-4fij",
+    "image": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F8my0wxygw8r1qcjx0g2b.png",
+    "videoUrl": "",
+    "sourceId": "5376013",
+    "summary": "The easy way to encrypt a folder is three steps: zip it into a BytesIO, encrypt the bytes, write them..."
+  },
+  {
+    "date": "2026-12-28",
     "time": "06:22",
     "category": "Repo",
     "topic": "node",

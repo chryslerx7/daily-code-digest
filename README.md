@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**130 curated resources · 15 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
+**131 curated resources · 15 active days · up to 12 per day** · top topic: Python · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -425,3 +425,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[06:22 PHT]** [Repo | #node]: [chibisafe/chibisafe](https://github.com/chibisafe/chibisafe)
   > Blazing fast file vault written in TypeScript!
+
+- **[07:51 PHT]** [Article | #python]: [Designing a Streaming Folder Vault in Python: Key Commitment, AAD, and AFA1](https://dev.to/akhourianmolkumar/designing-a-streaming-folder-vault-in-python-key-commitment-aad-and-afa1-4fij)
+  > The easy way to encrypt a folder is three steps: zip it into a BytesIO, encrypt the bytes, write them...
