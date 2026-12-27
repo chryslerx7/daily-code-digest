@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**120 curated resources · 14 active days · up to 12 per day** · top topic: Python · timestamps in Asia/Manila (PHT).
+**121 curated resources · 14 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -393,3 +393,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[09:28 PHT]** [Repo | #devops]: [OneUptime/oneuptime](https://github.com/OneUptime/oneuptime)
   > Complete open-source monitoring and observability platform.
+
+- **[13:40 PHT]** [Article | #ai]: [A Gitmas Carol: A Holiday Gift for Devs, with Three Ghosts](https://dev.to/necoz/a-gitmas-carol-a-holiday-gift-for-devs-with-three-ghosts-4am2)
+  > Built with GitHub Copilot Fusion. The third ghost reads your TODOs.

@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-27",
+    "time": "13:40",
+    "category": "Article",
+    "topic": "ai",
+    "title": "A Gitmas Carol: A Holiday Gift for Devs, with Three Ghosts",
+    "url": "https://dev.to/necoz/a-gitmas-carol-a-holiday-gift-for-devs-with-three-ghosts-4am2",
+    "image": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fd9i5czzht8eje3z968s4.webp",
+    "videoUrl": "",
+    "sourceId": "5353164",
+    "summary": "Built with GitHub Copilot Fusion. The third ghost reads your TODOs."
+  },
+  {
+    "date": "2026-12-27",
     "time": "09:28",
     "category": "Repo",
     "topic": "devops",
