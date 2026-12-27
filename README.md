@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**122 curated resources · 14 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
+**123 curated resources · 14 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -399,3 +399,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[16:50 PHT]** [Article | #typescript]: [My agent applied for two internships that didn't exist. Every step was green.](https://dev.to/ronaksarda/my-agent-applied-for-two-internships-that-didnt-exist-every-step-was-green-2da7)
   > This is a submission for the Sentry Agent Tracing Challenge "One may smile, and smile, and be a...
+
+- **[19:07 PHT]** [Video | #nextjs]: [If you have a Claude sub, watch this](https://www.youtube.com/watch?v=vndWIXZtD1A)
+  > The Claude team is giving everyone a 2x Usage run through the new year so lets break down how you can use it to maximize your work before it goes away Thank you Blacksmith for sponsoring! Check them out at: https://soydev.

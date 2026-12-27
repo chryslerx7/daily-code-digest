@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-27",
+    "time": "19:07",
+    "category": "Video",
+    "topic": "nextjs",
+    "title": "If you have a Claude sub, watch this",
+    "url": "https://www.youtube.com/watch?v=vndWIXZtD1A",
+    "image": "https://i3.ytimg.com/vi/vndWIXZtD1A/hqdefault.jpg",
+    "videoUrl": "https://www.youtube.com/watch?v=vndWIXZtD1A",
+    "sourceId": "vndWIXZtD1A",
+    "summary": "The Claude team is giving everyone a 2x Usage run through the new year so lets break down how you can use it to maximize your work before it goes away Thank you Blacksmith for sponsoring! Check them out at: https://soydev."
+  },
+  {
+    "date": "2026-12-27",
     "time": "16:50",
     "category": "Article",
     "topic": "typescript",
