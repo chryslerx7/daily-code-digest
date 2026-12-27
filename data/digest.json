@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-27",
+    "time": "16:50",
+    "category": "Article",
+    "topic": "typescript",
+    "title": "My agent applied for two internships that didn't exist. Every step was green.",
+    "url": "https://dev.to/ronaksarda/my-agent-applied-for-two-internships-that-didnt-exist-every-step-was-green-2da7",
+    "image": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fraw.githubusercontent.com%2Fronaksarda%2Fsendoff%2Fmain%2Fdocs%2Fscreenshots%2F38-cover.png",
+    "videoUrl": "",
+    "sourceId": "5357313",
+    "summary": "This is a submission for the Sentry Agent Tracing Challenge \"One may smile, and smile, and be a..."
+  },
+  {
+    "date": "2026-12-27",
     "time": "13:40",
     "category": "Article",
     "topic": "ai",
