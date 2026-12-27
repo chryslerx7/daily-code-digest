@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-28",
+    "time": "02:01",
+    "category": "Video",
+    "topic": "ai",
+    "title": "DeepMind's AI Is Doing What I Always Hoped AI Would Do",
+    "url": "https://www.youtube.com/watch?v=pcAHBLaR3jY",
+    "image": "https://i1.ytimg.com/vi/pcAHBLaR3jY/hqdefault.jpg",
+    "videoUrl": "https://www.youtube.com/watch?v=pcAHBLaR3jY",
+    "sourceId": "pcAHBLaR3jY",
+    "summary": "❤️ Check out Lambda here and sign up for their GPU Cloud: https://lambda. com/papers My earlier interviews with the creators: Demis Hassabis: https://www."
+  },
+  {
+    "date": "2026-12-28",
     "time": "00:58",
     "category": "Video",
     "topic": "devops",

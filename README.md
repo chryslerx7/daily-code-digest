@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**126 curated resources · 15 active days · up to 12 per day** · top topic: Python · timestamps in Asia/Manila (PHT).
+**127 curated resources · 15 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -413,3 +413,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[00:58 PHT]** [Video | #devops]: [She got promoted 3 times in 2.5 years. I asked her what made the difference](https://www.youtube.com/watch?v=LSgHpOc_Yao)
   > Chioma left one of the best-paid jobs in Nigeria, moved to Canada, and started over in DevOps with zero IT background. Two and a half years later she’s a Senior DevOps Specialist with three promotions behind her.
+
+- **[02:01 PHT]** [Video | #ai]: [DeepMind's AI Is Doing What I Always Hoped AI Would Do](https://www.youtube.com/watch?v=pcAHBLaR3jY)
+  > ❤️ Check out Lambda here and sign up for their GPU Cloud: https://lambda. com/papers My earlier interviews with the creators: Demis Hassabis: https://www.
