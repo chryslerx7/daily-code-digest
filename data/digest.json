@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-27",
+    "time": "23:24",
+    "category": "Article",
+    "topic": "python",
+    "title": "My SEO agent got 23 out of 24 title counts wrong. Sentry revealed it. Code fixed it.",
+    "url": "https://dev.to/dannwaneri/my-seo-agent-got-23-out-of-24-title-counts-wrong-sentry-revealed-it-code-fixed-it-1h27",
+    "image": "https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fbnh1eu7s1261qkk2ph6s.png",
+    "videoUrl": "",
+    "sourceId": "5278047",
+    "summary": "This is a submission for the Sentry Agent Tracing Challenge. Notes for the..."
+  },
+  {
+    "date": "2026-12-27",
     "time": "21:19",
     "category": "Video",
     "topic": "node",

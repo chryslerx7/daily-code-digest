@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**124 curated resources · 14 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
+**125 curated resources · 14 active days · up to 12 per day** · top topic: Python · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -405,3 +405,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[21:19 PHT]** [Video | #node]: [MCP Crash Course: Everything You Need to Know](https://www.youtube.com/watch?v=PjYcrCEzV6M)
   > Learn all about MCP from both ends. How to connect and how a server works.
+
+- **[23:24 PHT]** [Article | #python]: [My SEO agent got 23 out of 24 title counts wrong. Sentry revealed it. Code fixed it.](https://dev.to/dannwaneri/my-seo-agent-got-23-out-of-24-title-counts-wrong-sentry-revealed-it-code-fixed-it-1h27)
+  > This is a submission for the Sentry Agent Tracing Challenge. Notes for the...
