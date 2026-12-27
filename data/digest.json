@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-28",
+    "time": "02:51",
+    "category": "Video",
+    "topic": "typescript",
+    "title": "Google Just Fixed AI Slop - At Least For Web Devs",
+    "url": "https://www.youtube.com/watch?v=ty277pJL9ec",
+    "image": "https://i1.ytimg.com/vi/ty277pJL9ec/hqdefault.jpg",
+    "videoUrl": "https://www.youtube.com/watch?v=ty277pJL9ec",
+    "sourceId": "ty277pJL9ec",
+    "summary": "AI Simplified Course: https://webdevsimplified. com/ai-simplified-waitlist."
+  },
+  {
+    "date": "2026-12-28",
     "time": "02:01",
     "category": "Video",
     "topic": "ai",

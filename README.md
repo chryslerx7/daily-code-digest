@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**127 curated resources · 15 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
+**128 curated resources · 15 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -416,3 +416,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[02:01 PHT]** [Video | #ai]: [DeepMind's AI Is Doing What I Always Hoped AI Would Do](https://www.youtube.com/watch?v=pcAHBLaR3jY)
   > ❤️ Check out Lambda here and sign up for their GPU Cloud: https://lambda. com/papers My earlier interviews with the creators: Demis Hassabis: https://www.
+
+- **[02:51 PHT]** [Video | #typescript]: [Google Just Fixed AI Slop - At Least For Web Devs](https://www.youtube.com/watch?v=ty277pJL9ec)
+  > AI Simplified Course: https://webdevsimplified. com/ai-simplified-waitlist.
