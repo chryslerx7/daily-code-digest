@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-28",
+    "time": "04:39",
+    "category": "Video",
+    "topic": "nextjs",
+    "title": "Anthropic is being weird again...",
+    "url": "https://www.youtube.com/watch?v=1O_OzyG6AuQ",
+    "image": "https://i2.ytimg.com/vi/1O_OzyG6AuQ/hqdefault.jpg",
+    "videoUrl": "https://www.youtube.com/watch?v=1O_OzyG6AuQ",
+    "sourceId": "1O_OzyG6AuQ",
+    "summary": "In another world, we'd be asking why Dario is so cool but instead we're trying to get them to stop being weird. Thank you to Coderabbit for Sponsoring!"
+  },
+  {
+    "date": "2026-12-28",
     "time": "02:51",
     "category": "Video",
     "topic": "typescript",

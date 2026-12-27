@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**128 curated resources · 15 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
+**129 curated resources · 15 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -419,3 +419,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[02:51 PHT]** [Video | #typescript]: [Google Just Fixed AI Slop - At Least For Web Devs](https://www.youtube.com/watch?v=ty277pJL9ec)
   > AI Simplified Course: https://webdevsimplified. com/ai-simplified-waitlist.
+
+- **[04:39 PHT]** [Video | #nextjs]: [Anthropic is being weird again...](https://www.youtube.com/watch?v=1O_OzyG6AuQ)
+  > In another world, we'd be asking why Dario is so cool but instead we're trying to get them to stop being weird. Thank you to Coderabbit for Sponsoring!
