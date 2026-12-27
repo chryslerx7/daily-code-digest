@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**123 curated resources · 14 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
+**124 curated resources · 14 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -402,3 +402,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[19:07 PHT]** [Video | #nextjs]: [If you have a Claude sub, watch this](https://www.youtube.com/watch?v=vndWIXZtD1A)
   > The Claude team is giving everyone a 2x Usage run through the new year so lets break down how you can use it to maximize your work before it goes away Thank you Blacksmith for sponsoring! Check them out at: https://soydev.
+
+- **[21:19 PHT]** [Video | #node]: [MCP Crash Course: Everything You Need to Know](https://www.youtube.com/watch?v=PjYcrCEzV6M)
+  > Learn all about MCP from both ends. How to connect and how a server works.

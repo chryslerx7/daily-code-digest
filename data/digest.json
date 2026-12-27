@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-27",
+    "time": "21:19",
+    "category": "Video",
+    "topic": "node",
+    "title": "MCP Crash Course: Everything You Need to Know",
+    "url": "https://www.youtube.com/watch?v=PjYcrCEzV6M",
+    "image": "https://i1.ytimg.com/vi/PjYcrCEzV6M/hqdefault.jpg",
+    "videoUrl": "https://www.youtube.com/watch?v=PjYcrCEzV6M",
+    "sourceId": "PjYcrCEzV6M",
+    "summary": "Learn all about MCP from both ends. How to connect and how a server works."
+  },
+  {
+    "date": "2026-12-27",
     "time": "19:07",
     "category": "Video",
     "topic": "nextjs",
