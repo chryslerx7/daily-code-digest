@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-28",
+    "time": "10:07",
+    "category": "Article",
+    "topic": "devops",
+    "title": "The 30 seconds Compose made me wait for an already-fine container",
+    "url": "https://dev.to/alexgeorgiev17/the-30-seconds-compose-made-me-wait-for-an-already-fine-container-42e3",
+    "image": "https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fk9wvkuv5m97suq0la8sz.png",
+    "videoUrl": "",
+    "sourceId": "5345231",
+    "summary": "Adding a healthcheck to gate a Compose dependson added a flat 30 seconds to my app's startup, even though the dependency passed on its first try. Setting the interval to 1 second cut that to about 2."
+  },
+  {
+    "date": "2026-12-28",
     "time": "07:51",
     "category": "Article",
     "topic": "python",
