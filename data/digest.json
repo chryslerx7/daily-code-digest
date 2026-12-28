@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-29",
+    "time": "07:48",
+    "category": "Repo",
+    "topic": "typescript",
+    "title": "milind-soni/OpenMausBot",
+    "url": "https://github.com/milind-soni/OpenMausBot",
+    "image": "https://opengraph.githubassets.com/1/milind-soni/OpenMausBot",
+    "videoUrl": "",
+    "sourceId": "milind-soni/OpenMausBot",
+    "summary": "Open-source Grok Bot alternative with a virtual machine that bots can use"
+  },
+  {
+    "date": "2026-12-29",
     "time": "06:22",
     "category": "Repo",
     "topic": "ai",

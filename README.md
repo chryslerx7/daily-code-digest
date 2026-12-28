@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**139 curated resources · 16 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
+**140 curated resources · 16 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -454,3 +454,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[06:22 PHT]** [Repo | #ai]: [BitterSecurity/Decepticon](https://github.com/BitterSecurity/Decepticon)
   > Autonomous Hacking Agent for Red Team
+
+- **[07:48 PHT]** [Repo | #typescript]: [milind-soni/OpenMausBot](https://github.com/milind-soni/OpenMausBot)
+  > Open-source Grok Bot alternative with a virtual machine that bots can use
