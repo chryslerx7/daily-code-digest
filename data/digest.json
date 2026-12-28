@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-28",
+    "time": "20:58",
+    "category": "Repo",
+    "topic": "nextjs",
+    "title": "readest/readest",
+    "url": "https://github.com/readest/readest",
+    "image": "https://opengraph.githubassets.com/1/readest/readest",
+    "videoUrl": "",
+    "sourceId": "readest/readest",
+    "summary": "Readest is a modern, feature-rich ebook reader designed for avid readers offering seamless cross-platform access, powerful tools, and an intuitive interface to elevate your reading experience."
+  },
+  {
+    "date": "2026-12-28",
     "time": "17:50",
     "category": "Repo",
     "topic": "typescript",
