@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-29",
+    "time": "04:49",
+    "category": "Article",
+    "topic": "devops",
+    "title": "Checking which Debian and Ubuntu releases got the anacron backdoor",
+    "url": "https://dev.to/alexgeorgiev17/checking-which-debian-and-ubuntu-releases-got-the-anacron-backdoor-3hk",
+    "image": "https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fkqsfqci005rjuk3oi1b4.png",
+    "videoUrl": "",
+    "sourceId": "5364583",
+    "summary": "I traced CVE-2026-159651 through every current Debian and Ubuntu release myself. Only one of them still ships it, unpatched, right now."
+  },
+  {
+    "date": "2026-12-29",
     "time": "03:09",
     "category": "Repo",
     "topic": "python",

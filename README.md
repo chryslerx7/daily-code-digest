@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**137 curated resources · 16 active days · up to 12 per day** · top topic: Python · timestamps in Asia/Manila (PHT).
+**138 curated resources · 16 active days · up to 12 per day** · top topic: Python · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -448,3 +448,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[03:09 PHT]** [Repo | #python]: [WeblateOrg/weblate](https://github.com/WeblateOrg/weblate)
   > Web based localization tool with tight version control integration.
+
+- **[04:49 PHT]** [Article | #devops]: [Checking which Debian and Ubuntu releases got the anacron backdoor](https://dev.to/alexgeorgiev17/checking-which-debian-and-ubuntu-releases-got-the-anacron-backdoor-3hk)
+  > I traced CVE-2026-159651 through every current Debian and Ubuntu release myself. Only one of them still ships it, unpatched, right now.
