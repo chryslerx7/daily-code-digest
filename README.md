@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**135 curated resources · 15 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
+**136 curated resources · 16 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -440,3 +440,8 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[20:58 PHT]** [Repo | #nextjs]: [readest/readest](https://github.com/readest/readest)
   > Readest is a modern, feature-rich ebook reader designed for avid readers offering seamless cross-platform access, powerful tools, and an intuitive interface to elevate your reading experience.
+
+### 2026-12-29
+
+- **[00:41 PHT]** [Article | #node]: [Yes, December Has 32 Days. No, JavaScript Isn't Broken](https://dev.to/sylwia-lask/yes-december-has-32-days-no-javascript-isnt-broken-2bn0)
+  > The year is almost over, and many of us finally have some time off. Wouldn’t it be lovely if we could...
