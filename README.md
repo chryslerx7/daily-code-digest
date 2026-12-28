@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**133 curated resources · 15 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
+**134 curated resources · 15 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -434,3 +434,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[14:20 PHT]** [Article | #ai]: [I gave an AI agent delete rights in my AWS account. It went for prod 6 times.](https://dev.to/sarvar_04/i-gave-an-ai-agent-delete-rights-in-my-aws-account-it-went-for-prod-6-times-15d0)
   > An AWS cleanup agent on Amazon Nova Pro and Strands, traced with Sentry from model call to EC2 API and checked against CloudTrail.
+
+- **[17:50 PHT]** [Repo | #typescript]: [openbot-hub/openbot](https://github.com/openbot-hub/openbot)
+  > OpenBot — Run a team of AI agents on your computer. Bring Codex, Claude Code, Gemini and Grok together in one local-first desktop workspace.

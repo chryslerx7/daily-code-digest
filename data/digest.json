@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-28",
+    "time": "17:50",
+    "category": "Repo",
+    "topic": "typescript",
+    "title": "openbot-hub/openbot",
+    "url": "https://github.com/openbot-hub/openbot",
+    "image": "https://opengraph.githubassets.com/1/openbot-hub/openbot",
+    "videoUrl": "",
+    "sourceId": "openbot-hub/openbot",
+    "summary": "OpenBot — Run a team of AI agents on your computer. Bring Codex, Claude Code, Gemini and Grok together in one local-first desktop workspace."
+  },
+  {
+    "date": "2026-12-28",
     "time": "14:20",
     "category": "Article",
     "topic": "ai",
