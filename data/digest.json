@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-29",
+    "time": "06:22",
+    "category": "Repo",
+    "topic": "ai",
+    "title": "BitterSecurity/Decepticon",
+    "url": "https://github.com/BitterSecurity/Decepticon",
+    "image": "https://opengraph.githubassets.com/1/BitterSecurity/Decepticon",
+    "videoUrl": "",
+    "sourceId": "BitterSecurity/Decepticon",
+    "summary": "Autonomous Hacking Agent for Red Team"
+  },
+  {
+    "date": "2026-12-29",
     "time": "04:49",
     "category": "Article",
     "topic": "devops",
