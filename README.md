@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**136 curated resources · 16 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
+**137 curated resources · 16 active days · up to 12 per day** · top topic: Python · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -445,3 +445,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[00:41 PHT]** [Article | #node]: [Yes, December Has 32 Days. No, JavaScript Isn't Broken](https://dev.to/sylwia-lask/yes-december-has-32-days-no-javascript-isnt-broken-2bn0)
   > The year is almost over, and many of us finally have some time off. Wouldn’t it be lovely if we could...
+
+- **[03:09 PHT]** [Repo | #python]: [WeblateOrg/weblate](https://github.com/WeblateOrg/weblate)
+  > Web based localization tool with tight version control integration.
