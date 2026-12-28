@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**132 curated resources · 15 active days · up to 12 per day** · top topic: Python · timestamps in Asia/Manila (PHT).
+**133 curated resources · 15 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -431,3 +431,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[10:07 PHT]** [Article | #devops]: [The 30 seconds Compose made me wait for an already-fine container](https://dev.to/alexgeorgiev17/the-30-seconds-compose-made-me-wait-for-an-already-fine-container-42e3)
   > Adding a healthcheck to gate a Compose dependson added a flat 30 seconds to my app's startup, even though the dependency passed on its first try. Setting the interval to 1 second cut that to about 2.
+
+- **[14:20 PHT]** [Article | #ai]: [I gave an AI agent delete rights in my AWS account. It went for prod 6 times.](https://dev.to/sarvar_04/i-gave-an-ai-agent-delete-rights-in-my-aws-account-it-went-for-prod-6-times-15d0)
+  > An AWS cleanup agent on Amazon Nova Pro and Strands, traced with Sentry from model call to EC2 API and checked against CloudTrail.

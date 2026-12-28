@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-28",
+    "time": "14:20",
+    "category": "Article",
+    "topic": "ai",
+    "title": "I gave an AI agent delete rights in my AWS account. It went for prod 6 times.",
+    "url": "https://dev.to/sarvar_04/i-gave-an-ai-agent-delete-rights-in-my-aws-account-it-went-for-prod-6-times-15d0",
+    "image": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fraw.githubusercontent.com%2Fsimplynadaf%2Faws-cleanup-agent-sentry-tracing%2Fmain%2Fdocs%2Fgithub-cover.png",
+    "videoUrl": "",
+    "sourceId": "5325484",
+    "summary": "An AWS cleanup agent on Amazon Nova Pro and Strands, traced with Sentry from model call to EC2 API and checked against CloudTrail."
+  },
+  {
+    "date": "2026-12-28",
     "time": "10:07",
     "category": "Article",
     "topic": "devops",
