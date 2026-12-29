@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**144 curated resources · 16 active days · up to 12 per day** · top topic: Python · timestamps in Asia/Manila (PHT).
+**145 curated resources · 16 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -469,3 +469,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[12:13 PHT]** [Article | #devops]: [What happens when you resize a running DigitalOcean Droplet](https://dev.to/alexgeorgiev17/what-happens-when-you-resize-a-running-digitalocean-droplet-1jon)
   > I resized a DigitalOcean Droplet while it was still switched on. DigitalOcean powered it off itself, resized it in under three minutes, and left it off, with no manual shutdown step needed.
+
+- **[15:00 PHT]** [Article | #ai]: [How Much AI Does a Toaster Actually Need?](https://dev.to/sylwia-lask/how-much-ai-does-a-toaster-actually-need-4h5m)
+  > In Poland, Christmas is a pretty big deal, and naturally, that means buying presents for everyone....

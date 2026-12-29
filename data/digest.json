@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-29",
+    "time": "15:00",
+    "category": "Article",
+    "topic": "ai",
+    "title": "How Much AI Does a Toaster Actually Need?",
+    "url": "https://dev.to/sylwia-lask/how-much-ai-does-a-toaster-actually-need-4h5m",
+    "image": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Frz5xfhm35xgyfmkyu7xr.png",
+    "videoUrl": "",
+    "sourceId": "5333073",
+    "summary": "In Poland, Christmas is a pretty big deal, and naturally, that means buying presents for everyone...."
+  },
+  {
+    "date": "2026-12-29",
     "time": "12:13",
     "category": "Article",
     "topic": "devops",
