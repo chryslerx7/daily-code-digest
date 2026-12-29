@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**149 curated resources · 17 active days · up to 12 per day** · top topic: Python · timestamps in Asia/Manila (PHT).
+**150 curated resources · 17 active days · up to 12 per day** · top topic: Python · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -486,3 +486,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[01:59 PHT]** [Article | #python]: [I counted every loading screen in a 2009 PS2 game: 124 loads in under 5 hours](https://dev.to/kakeroth/i-counted-every-loading-screen-in-a-2009-ps2-game-124-loads-in-under-5-hours-dm0)
   > Seven minutes into Hanuman: Boy Warrior, a PS2 game Sony released in India in 2009, I said this into...
+
+- **[03:54 PHT]** [Video | #devops]: [Git Explained in 25 Mins | Git and GitHub Tutorial](https://www.youtube.com/watch?v=8944biinHgE)
+  > ► Download the free Git handout here: https://bit. ly/4sPNtBo Git and GitHub explained for beginners and for engineers who use Git every day without fully understanding it.

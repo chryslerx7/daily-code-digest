@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-30",
+    "time": "03:54",
+    "category": "Video",
+    "topic": "devops",
+    "title": "Git Explained in 25 Mins | Git and GitHub Tutorial",
+    "url": "https://www.youtube.com/watch?v=8944biinHgE",
+    "image": "https://i1.ytimg.com/vi/8944biinHgE/hqdefault.jpg",
+    "videoUrl": "https://www.youtube.com/watch?v=8944biinHgE",
+    "sourceId": "8944biinHgE",
+    "summary": "► Download the free Git handout here: https://bit. ly/4sPNtBo Git and GitHub explained for beginners and for engineers who use Git every day without fully understanding it."
+  },
+  {
+    "date": "2026-12-30",
     "time": "01:59",
     "category": "Article",
     "topic": "python",
