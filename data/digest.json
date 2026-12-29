@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-29",
+    "time": "12:13",
+    "category": "Article",
+    "topic": "devops",
+    "title": "What happens when you resize a running DigitalOcean Droplet",
+    "url": "https://dev.to/alexgeorgiev17/what-happens-when-you-resize-a-running-digitalocean-droplet-1jon",
+    "image": "https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fso2tu5bkmhtl9r6jlb6w.png",
+    "videoUrl": "",
+    "sourceId": "5390977",
+    "summary": "I resized a DigitalOcean Droplet while it was still switched on. DigitalOcean powered it off itself, resized it in under three minutes, and left it off, with no manual shutdown step needed."
+  },
+  {
+    "date": "2026-12-29",
     "time": "10:57",
     "category": "Article",
     "topic": "python",
