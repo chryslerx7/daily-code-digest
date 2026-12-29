@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**150 curated resources · 17 active days · up to 12 per day** · top topic: Python · timestamps in Asia/Manila (PHT).
+**151 curated resources · 17 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -489,3 +489,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[03:54 PHT]** [Video | #devops]: [Git Explained in 25 Mins | Git and GitHub Tutorial](https://www.youtube.com/watch?v=8944biinHgE)
   > ► Download the free Git handout here: https://bit. ly/4sPNtBo Git and GitHub explained for beginners and for engineers who use Git every day without fully understanding it.
+
+- **[05:11 PHT]** [Video | #ai]: [NVIDIA's AI Just Made Game Physics Insanely Fast](https://www.youtube.com/watch?v=BsfkD3cw1fU)
+  > ❤️ Check out Lambda here and sign up for their GPU Cloud: https://lambda. com/papers 📝 The paper is available here: https://zhoujingyu.
