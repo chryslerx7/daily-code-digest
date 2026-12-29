@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-30",
+    "time": "06:13",
+    "category": "Article",
+    "topic": "typescript",
+    "title": "Stop Letting LLMs Generate HTML: Declarative GenUI with A2UI, ADK, and React",
+    "url": "https://dev.to/playfulprogramming/stop-letting-llms-generate-html-declarative-genui-with-a2ui-adk-and-react-5f1l",
+    "image": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto/https%3A%2F%2Fblog.delpuppo.net%2Fimages%2Fcovers%2Fstop-letting-llms-generate-html.webp",
+    "videoUrl": "",
+    "sourceId": "5399223",
+    "summary": "Hey folks, How would you show the health of four services in a React application? Probably with a..."
+  },
+  {
+    "date": "2026-12-30",
     "time": "05:11",
     "category": "Video",
     "topic": "ai",

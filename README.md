@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**151 curated resources · 17 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
+**152 curated resources · 17 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -492,3 +492,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[05:11 PHT]** [Video | #ai]: [NVIDIA's AI Just Made Game Physics Insanely Fast](https://www.youtube.com/watch?v=BsfkD3cw1fU)
   > ❤️ Check out Lambda here and sign up for their GPU Cloud: https://lambda. com/papers 📝 The paper is available here: https://zhoujingyu.
+
+- **[06:13 PHT]** [Article | #typescript]: [Stop Letting LLMs Generate HTML: Declarative GenUI with A2UI, ADK, and React](https://dev.to/playfulprogramming/stop-letting-llms-generate-html-declarative-genui-with-a2ui-adk-and-react-5f1l)
+  > Hey folks, How would you show the health of four services in a React application? Probably with a...
