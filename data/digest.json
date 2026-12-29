@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-29",
+    "time": "08:37",
+    "category": "Repo",
+    "topic": "nextjs",
+    "title": "gethomepage/homepage",
+    "url": "https://github.com/gethomepage/homepage",
+    "image": "https://opengraph.githubassets.com/1/gethomepage/homepage",
+    "videoUrl": "",
+    "sourceId": "gethomepage/homepage",
+    "summary": "A highly customizable homepage (or startpage / application dashboard) with Docker and service API integrations."
+  },
+  {
+    "date": "2026-12-29",
     "time": "07:48",
     "category": "Repo",
     "topic": "typescript",
