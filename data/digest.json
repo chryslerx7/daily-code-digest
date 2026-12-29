@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-29",
+    "time": "10:57",
+    "category": "Article",
+    "topic": "python",
+    "title": "I Injected 16 Bugs Into My ML Experiment. The Tests Caught Only 5.",
+    "url": "https://dev.to/necoz/i-injected-16-bugs-into-my-ml-experiment-the-tests-caught-only-5-1nfa",
+    "image": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fwww.pkazantsev.com%2Fwriting%2Fnerv-mutation-testing%2Fcover.png%3Fv%3D20261227",
+    "videoUrl": "",
+    "sourceId": "5385771",
+    "summary": "I planted sixteen plausible defects in my ML experiment. The relevant tests caught five."
+  },
+  {
+    "date": "2026-12-29",
     "time": "09:58",
     "category": "Repo",
     "topic": "node",
