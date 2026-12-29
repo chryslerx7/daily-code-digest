@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-30",
+    "time": "07:43",
+    "category": "Repo",
+    "topic": "nextjs",
+    "title": "melgarafael/DeskcommCRM",
+    "url": "https://github.com/melgarafael/DeskcommCRM",
+    "image": "https://opengraph.githubassets.com/1/melgarafael/DeskcommCRM",
+    "videoUrl": "",
+    "sourceId": "melgarafael/DeskcommCRM",
+    "summary": "Open-source AI sales OS — self-hosted CRM with native AI agents + WhatsApp (WAHA). Open alternative to Kommo, Octadesk & Intercom for any business that sells by chat."
+  },
+  {
+    "date": "2026-12-30",
     "time": "06:13",
     "category": "Article",
     "topic": "typescript",
