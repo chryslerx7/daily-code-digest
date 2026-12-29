@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**141 curated resources · 16 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
+**142 curated resources · 16 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -460,3 +460,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[08:37 PHT]** [Repo | #nextjs]: [gethomepage/homepage](https://github.com/gethomepage/homepage)
   > A highly customizable homepage (or startpage / application dashboard) with Docker and service API integrations.
+
+- **[09:58 PHT]** [Repo | #node]: [CodeGenieApp/serverless-express](https://github.com/CodeGenieApp/serverless-express)
+  > Run Express and other Node. js frameworks on AWS Serverless technologies such as Lambda, API Gateway, Lambda@Edge, and more.

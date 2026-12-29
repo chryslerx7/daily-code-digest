@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-29",
+    "time": "09:58",
+    "category": "Repo",
+    "topic": "node",
+    "title": "CodeGenieApp/serverless-express",
+    "url": "https://github.com/CodeGenieApp/serverless-express",
+    "image": "https://opengraph.githubassets.com/1/CodeGenieApp/serverless-express",
+    "videoUrl": "",
+    "sourceId": "CodeGenieApp/serverless-express",
+    "summary": "Run Express and other Node. js frameworks on AWS Serverless technologies such as Lambda, API Gateway, Lambda@Edge, and more."
+  },
+  {
+    "date": "2026-12-29",
     "time": "08:37",
     "category": "Repo",
     "topic": "nextjs",
