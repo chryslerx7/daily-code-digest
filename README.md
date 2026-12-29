@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**145 curated resources · 16 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
+**146 curated resources · 16 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -472,3 +472,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[15:00 PHT]** [Article | #ai]: [How Much AI Does a Toaster Actually Need?](https://dev.to/sylwia-lask/how-much-ai-does-a-toaster-actually-need-4h5m)
   > In Poland, Christmas is a pretty big deal, and naturally, that means buying presents for everyone....
+
+- **[17:37 PHT]** [Article | #typescript]: [One $120 approval, two refunds. Tracing the retry in Sentry](https://dev.to/gde/one-120-approval-two-refunds-tracing-the-retry-in-sentry-e4e)
+  > This is a submission for the Sentry Agent Tracing Challenge What I Built The first...

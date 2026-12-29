@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-29",
+    "time": "17:37",
+    "category": "Article",
+    "topic": "typescript",
+    "title": "One $120 approval, two refunds. Tracing the retry in Sentry",
+    "url": "https://dev.to/gde/one-120-approval-two-refunds-tracing-the-retry-in-sentry-e4e",
+    "image": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fflc1us9bszfbd1jg5dom.jpg",
+    "videoUrl": "",
+    "sourceId": "5389222",
+    "summary": "This is a submission for the Sentry Agent Tracing Challenge What I Built The first..."
+  },
+  {
+    "date": "2026-12-29",
     "time": "15:00",
     "category": "Article",
     "topic": "ai",
