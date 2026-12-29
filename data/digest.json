@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-29",
+    "time": "20:25",
+    "category": "Repo",
+    "topic": "nextjs",
+    "title": "LibreChat-AI/docs",
+    "url": "https://github.com/LibreChat-AI/docs",
+    "image": "https://opengraph.githubassets.com/1/LibreChat-AI/docs",
+    "videoUrl": "",
+    "sourceId": "LibreChat-AI/docs",
+    "summary": "Official documentation, blog, and changelog for LibreChat. Built with Next."
+  },
+  {
+    "date": "2026-12-29",
     "time": "17:37",
     "category": "Article",
     "topic": "typescript",
