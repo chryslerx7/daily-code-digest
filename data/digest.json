@@ -1,5 +1,17 @@
 [
   {
+    "date": "2026-12-30",
+    "time": "00:35",
+    "category": "Article",
+    "topic": "node",
+    "title": "try/catch Not Catching Async Errors? You Hung Up Too Soon",
+    "url": "https://dev.to/shubhradev/trycatch-not-catching-async-errors-you-hung-up-too-soon-2e0d",
+    "image": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fcfxmingzz8pqyjn7zpxf.png",
+    "videoUrl": "",
+    "sourceId": "5403479",
+    "summary": "Your try/catch is right there, looking very responsible. The async error walks straight past it, the..."
+  },
+  {
     "date": "2026-12-29",
     "time": "20:25",
     "category": "Repo",
