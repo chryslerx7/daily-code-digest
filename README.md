@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**148 curated resources · 17 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
+**149 curated resources · 17 active days · up to 12 per day** · top topic: Python · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -483,3 +483,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[00:35 PHT]** [Article | #node]: [try/catch Not Catching Async Errors? You Hung Up Too Soon](https://dev.to/shubhradev/trycatch-not-catching-async-errors-you-hung-up-too-soon-2e0d)
   > Your try/catch is right there, looking very responsible. The async error walks straight past it, the...
+
+- **[01:59 PHT]** [Article | #python]: [I counted every loading screen in a 2009 PS2 game: 124 loads in under 5 hours](https://dev.to/kakeroth/i-counted-every-loading-screen-in-a-2009-ps2-game-124-loads-in-under-5-hours-dm0)
+  > Seven minutes into Hanuman: Boy Warrior, a PS2 game Sony released in India in 2009, I said this into...
