@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**153 curated resources · 17 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
+**154 curated resources · 17 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -498,3 +498,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[07:43 PHT]** [Repo | #nextjs]: [melgarafael/DeskcommCRM](https://github.com/melgarafael/DeskcommCRM)
   > Open-source AI sales OS — self-hosted CRM with native AI agents + WhatsApp (WAHA). Open alternative to Kommo, Octadesk & Intercom for any business that sells by chat.
+
+- **[09:20 PHT]** [Article | #node]: [My SQL Query Took 121ms. Why Did Node.js Take 1,465ms?](https://dev.to/taqui/my-sql-query-took-121ms-why-did-nodejs-take-1465ms-23l9)
+  > So in my last article, I used a 120ms timer to explain how a server can handle 1,000 requests per...
