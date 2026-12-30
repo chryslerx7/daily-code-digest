@@ -1,5 +1,17 @@
 [
   {
+    "date": "2026-12-31",
+    "time": "00:13",
+    "category": "Video",
+    "topic": "node",
+    "title": "How Are People Making Games Like This?",
+    "url": "https://www.youtube.com/watch?v=-oBIZFzkqIU",
+    "image": "https://i2.ytimg.com/vi/-oBIZFzkqIU/hqdefault.jpg",
+    "videoUrl": "https://www.youtube.com/watch?v=-oBIZFzkqIU",
+    "sourceId": "-oBIZFzkqIU",
+    "summary": "I wanted to know how people are making these games with AI, so I built one myself. Turns out it's not one prompt, but it's a lot of fun."
+  },
+  {
     "date": "2026-12-30",
     "time": "22:21",
     "category": "Article",
