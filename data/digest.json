@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-30",
+    "time": "17:21",
+    "category": "Repo",
+    "topic": "ai",
+    "title": "dragonked2/alphacode",
+    "url": "https://github.com/dragonked2/alphacode",
+    "image": "https://opengraph.githubassets.com/1/dragonked2/alphacode",
+    "videoUrl": "",
+    "sourceId": "dragonked2/alphacode",
+    "summary": "Free MIT AI coding agent — bring Claude, GPT, Gemini, DeepSeek, Ollama +50 more. Swarm mode, 40+ tools, browser & desktop automation, built in Rust."
+  },
+  {
+    "date": "2026-12-30",
     "time": "14:16",
     "category": "Article",
     "topic": "devops",

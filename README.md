@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**156 curated resources · 17 active days · up to 12 per day** · top topic: Python · timestamps in Asia/Manila (PHT).
+**157 curated resources · 17 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -507,3 +507,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[14:16 PHT]** [Article | #devops]: [CI/CD is underrated](https://dev.to/thomasbnt/cicd-is-underrated-40j9)
   > Every CI/CD pipeline runs. Few are really optimized.
+
+- **[17:21 PHT]** [Repo | #ai]: [dragonked2/alphacode](https://github.com/dragonked2/alphacode)
+  > Free MIT AI coding agent — bring Claude, GPT, Gemini, DeepSeek, Ollama +50 more. Swarm mode, 40+ tools, browser & desktop automation, built in Rust.
