@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**154 curated resources · 17 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
+**155 curated resources · 17 active days · up to 12 per day** · top topic: Python · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -501,3 +501,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[09:20 PHT]** [Article | #node]: [My SQL Query Took 121ms. Why Did Node.js Take 1,465ms?](https://dev.to/taqui/my-sql-query-took-121ms-why-did-nodejs-take-1465ms-23l9)
   > So in my last article, I used a 120ms timer to explain how a server can handle 1,000 requests per...
+
+- **[10:40 PHT]** [Repo | #python]: [yujian0815/fnmedia-ext](https://github.com/yujian0815/fnmedia-ext)
+  > 飞牛影视在线扩展 2.

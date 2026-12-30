@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-30",
+    "time": "10:40",
+    "category": "Repo",
+    "topic": "python",
+    "title": "yujian0815/fnmedia-ext",
+    "url": "https://github.com/yujian0815/fnmedia-ext",
+    "image": "https://opengraph.githubassets.com/1/yujian0815/fnmedia-ext",
+    "videoUrl": "",
+    "sourceId": "yujian0815/fnmedia-ext",
+    "summary": "飞牛影视在线扩展 2."
+  },
+  {
+    "date": "2026-12-30",
     "time": "09:20",
     "category": "Article",
     "topic": "node",
