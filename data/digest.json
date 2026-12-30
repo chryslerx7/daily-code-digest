@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-31",
+    "time": "06:04",
+    "category": "Video",
+    "topic": "typescript",
+    "title": "How To Design The Perfect Auth System In The Age of AI",
+    "url": "https://www.youtube.com/watch?v=FbXPaIcpvww",
+    "image": "https://i3.ytimg.com/vi/FbXPaIcpvww/hqdefault.jpg",
+    "videoUrl": "https://www.youtube.com/watch?v=FbXPaIcpvww",
+    "sourceId": "FbXPaIcpvww",
+    "summary": "Permissions are at the core of nearly every project, but most people don’t spend more than a few minutes thinking about them which results in difficult to use and error prone code. In this video I will be covering all the permission systems you need..."
+  },
+  {
+    "date": "2026-12-31",
     "time": "04:46",
     "category": "Video",
     "topic": "ai",

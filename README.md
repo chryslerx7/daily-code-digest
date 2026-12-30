@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**163 curated resources · 18 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
+**164 curated resources · 18 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -530,3 +530,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[04:46 PHT]** [Video | #ai]: [Let's build GPT: from scratch, in code, spelled out.](https://www.youtube.com/watch?v=kCc8FmEb1nY)
   > We build a Generatively Pretrained Transformer (GPT), following the paper "Attention is All You Need" and OpenAI's GPT-2 / GPT-3. We talk about connections to ChatGPT, which has taken the world by storm.
+
+- **[06:04 PHT]** [Video | #typescript]: [How To Design The Perfect Auth System In The Age of AI](https://www.youtube.com/watch?v=FbXPaIcpvww)
+  > Permissions are at the core of nearly every project, but most people don’t spend more than a few minutes thinking about them which results in difficult to use and error prone code. In this video I will be covering all the permission systems you need...
