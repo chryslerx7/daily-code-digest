@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**162 curated resources · 18 active days · up to 12 per day** · top topic: Python · timestamps in Asia/Manila (PHT).
+**163 curated resources · 18 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -527,3 +527,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[03:28 PHT]** [Video | #devops]: [2026 Was Wild: The Software Industry Year in Review](https://www.youtube.com/watch?v=lyDXtUNGtAc)
   > 2026 was probably the most eventful year the software industry ever had: AI agents went from a viral weekend project to starting over 40% of GitHub pull requests, and everything around them shook. This year in review goes month by month through 23...
+
+- **[04:46 PHT]** [Video | #ai]: [Let's build GPT: from scratch, in code, spelled out.](https://www.youtube.com/watch?v=kCc8FmEb1nY)
+  > We build a Generatively Pretrained Transformer (GPT), following the paper "Attention is All You Need" and OpenAI's GPT-2 / GPT-3. We talk about connections to ChatGPT, which has taken the world by storm.

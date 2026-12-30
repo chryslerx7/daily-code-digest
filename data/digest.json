@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-31",
+    "time": "04:46",
+    "category": "Video",
+    "topic": "ai",
+    "title": "Let's build GPT: from scratch, in code, spelled out.",
+    "url": "https://www.youtube.com/watch?v=kCc8FmEb1nY",
+    "image": "https://i4.ytimg.com/vi/kCc8FmEb1nY/hqdefault.jpg",
+    "videoUrl": "https://www.youtube.com/watch?v=kCc8FmEb1nY",
+    "sourceId": "kCc8FmEb1nY",
+    "summary": "We build a Generatively Pretrained Transformer (GPT), following the paper \"Attention is All You Need\" and OpenAI's GPT-2 / GPT-3. We talk about connections to ChatGPT, which has taken the world by storm."
+  },
+  {
+    "date": "2026-12-31",
     "time": "03:28",
     "category": "Video",
     "topic": "devops",
