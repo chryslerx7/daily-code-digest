@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**161 curated resources · 18 active days · up to 12 per day** · top topic: Python · timestamps in Asia/Manila (PHT).
+**162 curated resources · 18 active days · up to 12 per day** · top topic: Python · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -524,3 +524,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[01:40 PHT]** [Article | #python]: [Pixels Are Tokens: My AI Tutor Got Every Answer Right, and Sentry Showed It Wasting 67% of Its Tokens](https://dev.to/pawan003/pixels-are-tokens-my-ai-tutor-got-every-answer-right-and-sentry-showed-it-wasting-67-of-its-g2)
   > This is a submission for the Sentry Agent Tracing Challenge A phone photo of one homework page costs...
+
+- **[03:28 PHT]** [Video | #devops]: [2026 Was Wild: The Software Industry Year in Review](https://www.youtube.com/watch?v=lyDXtUNGtAc)
+  > 2026 was probably the most eventful year the software industry ever had: AI agents went from a viral weekend project to starting over 40% of GitHub pull requests, and everything around them shook. This year in review goes month by month through 23...
