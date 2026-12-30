@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-30",
+    "time": "19:48",
+    "category": "Article",
+    "topic": "typescript",
+    "title": "Why Does MLflow Return Empty Spans? A TypeScript Reproduction",
+    "url": "https://dev.to/gde/why-does-mlflow-return-empty-spans-a-typescript-reproduction-32mj",
+    "image": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fuimgrsvsyoir9725ph91.jpg",
+    "videoUrl": "",
+    "sourceId": "5278121",
+    "summary": "Five traces came back from MLflow. Every one had a request ID."
+  },
+  {
+    "date": "2026-12-30",
     "time": "17:21",
     "category": "Repo",
     "topic": "ai",

@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**157 curated resources · 17 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
+**158 curated resources · 17 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -510,3 +510,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[17:21 PHT]** [Repo | #ai]: [dragonked2/alphacode](https://github.com/dragonked2/alphacode)
   > Free MIT AI coding agent — bring Claude, GPT, Gemini, DeepSeek, Ollama +50 more. Swarm mode, 40+ tools, browser & desktop automation, built in Rust.
+
+- **[19:48 PHT]** [Article | #typescript]: [Why Does MLflow Return Empty Spans? A TypeScript Reproduction](https://dev.to/gde/why-does-mlflow-return-empty-spans-a-typescript-reproduction-32mj)
+  > Five traces came back from MLflow. Every one had a request ID.
