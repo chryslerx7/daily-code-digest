@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**155 curated resources · 17 active days · up to 12 per day** · top topic: Python · timestamps in Asia/Manila (PHT).
+**156 curated resources · 17 active days · up to 12 per day** · top topic: Python · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -504,3 +504,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[10:40 PHT]** [Repo | #python]: [yujian0815/fnmedia-ext](https://github.com/yujian0815/fnmedia-ext)
   > 飞牛影视在线扩展 2.
+
+- **[14:16 PHT]** [Article | #devops]: [CI/CD is underrated](https://dev.to/thomasbnt/cicd-is-underrated-40j9)
+  > Every CI/CD pipeline runs. Few are really optimized.

@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-30",
+    "time": "14:16",
+    "category": "Article",
+    "topic": "devops",
+    "title": "CI/CD is underrated",
+    "url": "https://dev.to/thomasbnt/cicd-is-underrated-40j9",
+    "image": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fmwlp5t2wov5o9kptq0xn.webp",
+    "videoUrl": "",
+    "sourceId": "5404602",
+    "summary": "Every CI/CD pipeline runs. Few are really optimized."
+  },
+  {
+    "date": "2026-12-30",
     "time": "10:40",
     "category": "Repo",
     "topic": "python",
