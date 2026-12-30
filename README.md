@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**160 curated resources · 18 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
+**161 curated resources · 18 active days · up to 12 per day** · top topic: Python · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -521,3 +521,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[00:13 PHT]** [Video | #node]: [How Are People Making Games Like This?](https://www.youtube.com/watch?v=-oBIZFzkqIU)
   > I wanted to know how people are making these games with AI, so I built one myself. Turns out it's not one prompt, but it's a lot of fun.
+
+- **[01:40 PHT]** [Article | #python]: [Pixels Are Tokens: My AI Tutor Got Every Answer Right, and Sentry Showed It Wasting 67% of Its Tokens](https://dev.to/pawan003/pixels-are-tokens-my-ai-tutor-got-every-answer-right-and-sentry-showed-it-wasting-67-of-its-g2)
+  > This is a submission for the Sentry Agent Tracing Challenge A phone photo of one homework page costs...

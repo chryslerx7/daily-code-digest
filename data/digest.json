@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-31",
+    "time": "01:40",
+    "category": "Article",
+    "topic": "python",
+    "title": "Pixels Are Tokens: My AI Tutor Got Every Answer Right, and Sentry Showed It Wasting 67% of Its Tokens",
+    "url": "https://dev.to/pawan003/pixels-are-tokens-my-ai-tutor-got-every-answer-right-and-sentry-showed-it-wasting-67-of-its-g2",
+    "image": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fif4luycine0uwg4bt98e.png",
+    "videoUrl": "",
+    "sourceId": "5378971",
+    "summary": "This is a submission for the Sentry Agent Tracing Challenge A phone photo of one homework page costs..."
+  },
+  {
+    "date": "2026-12-31",
     "time": "00:13",
     "category": "Video",
     "topic": "node",
