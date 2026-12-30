@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-31",
+    "time": "07:41",
+    "category": "Video",
+    "topic": "nextjs",
+    "title": "Forms with React 19 and Next.js",
+    "url": "https://www.youtube.com/watch?v=KhO4VjaYSXU",
+    "image": "https://i4.ytimg.com/vi/KhO4VjaYSXU/hqdefault.jpg",
+    "videoUrl": "https://www.youtube.com/watch?v=KhO4VjaYSXU",
+    "sourceId": "KhO4VjaYSXU",
+    "summary": "Demo of building forms with the Next. js App Router and React 19 to answer questions like: 1."
+  },
+  {
+    "date": "2026-12-31",
     "time": "06:04",
     "category": "Video",
     "topic": "typescript",
