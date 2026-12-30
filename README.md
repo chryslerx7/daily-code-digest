@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**158 curated resources · 17 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
+**159 curated resources · 17 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -513,3 +513,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[19:48 PHT]** [Article | #typescript]: [Why Does MLflow Return Empty Spans? A TypeScript Reproduction](https://dev.to/gde/why-does-mlflow-return-empty-spans-a-typescript-reproduction-32mj)
   > Five traces came back from MLflow. Every one had a request ID.
+
+- **[22:21 PHT]** [Article | #nextjs]: [BAZAAR: Tracing two opposing LLM agents with Sentry caught an ai@7 onSpanEnd bug, a 25% to 44% parser trap, and an 80% sampling drop](https://dev.to/emarc99/bazaar-tracing-two-opposing-llm-agents-with-sentry-caught-an-ai7-onspanend-bug-a-25-to-44-5a7i)
+  > This is a submission for the Sentry Agent Tracing Challenge What I Built BAZAAR pits two...

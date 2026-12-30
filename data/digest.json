@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-30",
+    "time": "22:21",
+    "category": "Article",
+    "topic": "nextjs",
+    "title": "BAZAAR: Tracing two opposing LLM agents with Sentry caught an ai@7 onSpanEnd bug, a 25% to 44% parser trap, and an 80% sampling drop",
+    "url": "https://dev.to/emarc99/bazaar-tracing-two-opposing-llm-agents-with-sentry-caught-an-ai7-onspanend-bug-a-25-to-44-5a7i",
+    "image": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F46gn4dw9w3bpo0eekqpd.jpg",
+    "videoUrl": "",
+    "sourceId": "5351567",
+    "summary": "This is a submission for the Sentry Agent Tracing Challenge What I Built BAZAAR pits two..."
+  },
+  {
+    "date": "2026-12-30",
     "time": "19:48",
     "category": "Article",
     "topic": "typescript",
