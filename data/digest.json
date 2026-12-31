@@ -1,6 +1,18 @@
 [
   {
     "date": "2027-01-01",
+    "time": "03:47",
+    "category": "Video",
+    "topic": "devops",
+    "title": "Give me 5 minutes and I'll show you what really happens when you type a URL and press Enter",
+    "url": "https://www.youtube.com/watch?v=_x1GskHtJxo",
+    "image": "https://i4.ytimg.com/vi/_x1GskHtJxo/hqdefault.jpg",
+    "videoUrl": "https://www.youtube.com/watch?v=_x1GskHtJxo",
+    "sourceId": "_x1GskHtJxo",
+    "summary": "📄 New to IT and not sure where to start? Download my free IT Fundamentals Roadmap: https://bit."
+  },
+  {
+    "date": "2027-01-01",
     "time": "01:54",
     "category": "Article",
     "topic": "python",

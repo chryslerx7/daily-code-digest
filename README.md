@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**173 curated resources · 19 active days · up to 12 per day** · top topic: Python · timestamps in Asia/Manila (PHT).
+**174 curated resources · 19 active days · up to 12 per day** · top topic: Python · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -562,3 +562,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[01:54 PHT]** [Article | #python]: [What Sofia's live transit data really shows](https://dev.to/remdore/what-sofias-live-transit-data-really-shows-1cha)
   > It's the second day of Christmas in Sofia, a public holiday, and I'm watching a map of every tram,...
+
+- **[03:47 PHT]** [Video | #devops]: [Give me 5 minutes and I'll show you what really happens when you type a URL and press Enter](https://www.youtube.com/watch?v=_x1GskHtJxo)
+  > 📄 New to IT and not sure where to start? Download my free IT Fundamentals Roadmap: https://bit.
