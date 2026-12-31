@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**176 curated resources · 19 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
+**177 curated resources · 19 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -571,3 +571,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[05:52 PHT]** [Repo | #typescript]: [farming-labs/farm.js](https://github.com/farming-labs/farm.js)
   > a full-stack, renderer-agnostic framework for the web and agents, with AOT React compiler.
+
+- **[07:40 PHT]** [Repo | #nextjs]: [glincker/thesvg](https://github.com/glincker/thesvg)
+  > The open SVG brand library: 8,100+ brand logos and cloud icons (AWS, Azure, GCP) as official SVG. Search, copy, ship via npm, CDN, CLI, React, Vue, Svelte, Figma, VS Code, Raycast and MCP.

@@ -1,6 +1,18 @@
 [
   {
     "date": "2027-01-01",
+    "time": "07:40",
+    "category": "Repo",
+    "topic": "nextjs",
+    "title": "glincker/thesvg",
+    "url": "https://github.com/glincker/thesvg",
+    "image": "https://opengraph.githubassets.com/1/glincker/thesvg",
+    "videoUrl": "",
+    "sourceId": "glincker/thesvg",
+    "summary": "The open SVG brand library: 8,100+ brand logos and cloud icons (AWS, Azure, GCP) as official SVG. Search, copy, ship via npm, CDN, CLI, React, Vue, Svelte, Figma, VS Code, Raycast and MCP."
+  },
+  {
+    "date": "2027-01-01",
     "time": "05:52",
     "category": "Repo",
     "topic": "typescript",
