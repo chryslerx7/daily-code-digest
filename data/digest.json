@@ -1,5 +1,17 @@
 [
   {
+    "date": "2027-01-01",
+    "time": "00:29",
+    "category": "Video",
+    "topic": "node",
+    "title": "Does Your Framework Still Matter?",
+    "url": "https://www.youtube.com/watch?v=rhPdfVTA2r0",
+    "image": "https://i3.ytimg.com/vi/rhPdfVTA2r0/hqdefault.jpg",
+    "videoUrl": "https://www.youtube.com/watch?v=rhPdfVTA2r0",
+    "sourceId": "rhPdfVTA2r0",
+    "summary": "The web framework era is ending as the industry shifts away from React, Vue, and Angular. Learn why modern development is changing."
+  },
+  {
     "date": "2026-12-31",
     "time": "22:33",
     "category": "Repo",
