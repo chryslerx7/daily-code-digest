@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-31",
+    "time": "14:13",
+    "category": "Repo",
+    "topic": "devops",
+    "title": "Dokploy/dokploy",
+    "url": "https://github.com/Dokploy/dokploy",
+    "image": "https://opengraph.githubassets.com/1/Dokploy/dokploy",
+    "videoUrl": "",
+    "sourceId": "Dokploy/dokploy",
+    "summary": "Open Source Alternative to Vercel, Netlify and Heroku."
+  },
+  {
+    "date": "2026-12-31",
     "time": "10:38",
     "category": "Repo",
     "topic": "python",

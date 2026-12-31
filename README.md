@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**167 curated resources · 18 active days · up to 12 per day** · top topic: Python · timestamps in Asia/Manila (PHT).
+**168 curated resources · 18 active days · up to 12 per day** · top topic: Python · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -542,3 +542,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[10:38 PHT]** [Repo | #python]: [unslothai/unsloth](https://github.com/unslothai/unsloth)
   > Run and train LLMs and diffusion models locally. Supports GGUF, MLX, Qwen4, DeepSeek-V4.
+
+- **[14:13 PHT]** [Repo | #devops]: [Dokploy/dokploy](https://github.com/Dokploy/dokploy)
+  > Open Source Alternative to Vercel, Netlify and Heroku.
