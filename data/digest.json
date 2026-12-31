@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-31",
+    "time": "09:02",
+    "category": "Article",
+    "topic": "node",
+    "title": "The Job That Vanishes After COMMIT: Postgres Queues, QStash and Upstash Workflow, Hands-On",
+    "url": "https://dev.to/polliog/the-job-that-vanishes-after-commit-postgres-queues-qstash-and-upstash-workflow-hands-on-2g7",
+    "image": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Ffrnc3xio1rv6jq7iw1ud.png",
+    "videoUrl": "",
+    "sourceId": "5371806",
+    "summary": "Last January I replaced Redis with a Postgres job queue and wrote about it. Most of the discussion..."
+  },
+  {
+    "date": "2026-12-31",
     "time": "07:41",
     "category": "Video",
     "topic": "nextjs",

@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**165 curated resources · 18 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
+**166 curated resources · 18 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -536,3 +536,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[07:41 PHT]** [Video | #nextjs]: [Forms with React 19 and Next.js](https://www.youtube.com/watch?v=KhO4VjaYSXU)
   > Demo of building forms with the Next. js App Router and React 19 to answer questions like: 1.
+
+- **[09:02 PHT]** [Article | #node]: [The Job That Vanishes After COMMIT: Postgres Queues, QStash and Upstash Workflow, Hands-On](https://dev.to/polliog/the-job-that-vanishes-after-commit-postgres-queues-qstash-and-upstash-workflow-hands-on-2g7)
+  > Last January I replaced Redis with a Postgres job queue and wrote about it. Most of the discussion...
