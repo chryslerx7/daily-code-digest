@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**172 curated resources · 19 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
+**173 curated resources · 19 active days · up to 12 per day** · top topic: Python · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -559,3 +559,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[00:29 PHT]** [Video | #node]: [Does Your Framework Still Matter?](https://www.youtube.com/watch?v=rhPdfVTA2r0)
   > The web framework era is ending as the industry shifts away from React, Vue, and Angular. Learn why modern development is changing.
+
+- **[01:54 PHT]** [Article | #python]: [What Sofia's live transit data really shows](https://dev.to/remdore/what-sofias-live-transit-data-really-shows-1cha)
+  > It's the second day of Christmas in Sofia, a public holiday, and I'm watching a map of every tram,...
