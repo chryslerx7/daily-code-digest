@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-31",
+    "time": "22:33",
+    "category": "Repo",
+    "topic": "nextjs",
+    "title": "lingdojo/kana-dojo",
+    "url": "https://github.com/lingdojo/kana-dojo",
+    "image": "https://opengraph.githubassets.com/1/lingdojo/kana-dojo",
+    "videoUrl": "",
+    "sourceId": "lingdojo/kana-dojo",
+    "summary": "Aesthetic, minimalist platform for learning Japanese inspired by Duolingo and Monkeytype, built with Next. js and sponsored by Vercel."
+  },
+  {
+    "date": "2026-12-31",
     "time": "20:13",
     "category": "Repo",
     "topic": "typescript",
