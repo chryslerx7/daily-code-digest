@@ -1,6 +1,18 @@
 [
   {
     "date": "2027-01-01",
+    "time": "05:52",
+    "category": "Repo",
+    "topic": "typescript",
+    "title": "farming-labs/farm.js",
+    "url": "https://github.com/farming-labs/farm.js",
+    "image": "https://opengraph.githubassets.com/1/farming-labs/farm.js",
+    "videoUrl": "",
+    "sourceId": "farming-labs/farm.js",
+    "summary": "a full-stack, renderer-agnostic framework for the web and agents, with AOT React compiler."
+  },
+  {
+    "date": "2027-01-01",
     "time": "04:55",
     "category": "Video",
     "topic": "ai",
