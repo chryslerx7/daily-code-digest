@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**169 curated resources · 18 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
+**170 curated resources · 18 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -548,3 +548,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[17:27 PHT]** [Video | #ai]: [This Free AI Just Made AI Subscriptions Look Ridiculous](https://www.youtube.com/watch?v=9cAkSBXcPUk)
   > ❤️ Check out Lambda here and sign up for their GPU Cloud: https://lambda. com/papers 📝 Qwen 4 35B is available here: https://huggingface.
+
+- **[20:13 PHT]** [Repo | #typescript]: [ChenyCHENYU/Robot_Admin](https://github.com/ChenyCHENYU/Robot_Admin)
+  > Robot Admin，从容开工，随业务成长。以 Vue 3、TypeScript 和 Naive UI 打磨界面，搭配 Bun + Vite 带来流畅的开发体验。55 个业务组件、8 个专属生态包，让常用功能拿来就用，复杂需求也有清晰的起点。从单体到 Monorepo、MicroApp 与模块联邦，为不同规模的项目准备合适的架构方案。MIT 开源，持续打磨——让好想法更快成为好作品。
