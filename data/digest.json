@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-31",
+    "time": "10:38",
+    "category": "Repo",
+    "topic": "python",
+    "title": "unslothai/unsloth",
+    "url": "https://github.com/unslothai/unsloth",
+    "image": "https://opengraph.githubassets.com/1/unslothai/unsloth",
+    "videoUrl": "",
+    "sourceId": "unslothai/unsloth",
+    "summary": "Run and train LLMs and diffusion models locally. Supports GGUF, MLX, Qwen4, DeepSeek-V4."
+  },
+  {
+    "date": "2026-12-31",
     "time": "09:02",
     "category": "Article",
     "topic": "node",

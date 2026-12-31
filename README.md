@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**166 curated resources · 18 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
+**167 curated resources · 18 active days · up to 12 per day** · top topic: Python · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -539,3 +539,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[09:02 PHT]** [Article | #node]: [The Job That Vanishes After COMMIT: Postgres Queues, QStash and Upstash Workflow, Hands-On](https://dev.to/polliog/the-job-that-vanishes-after-commit-postgres-queues-qstash-and-upstash-workflow-hands-on-2g7)
   > Last January I replaced Redis with a Postgres job queue and wrote about it. Most of the discussion...
+
+- **[10:38 PHT]** [Repo | #python]: [unslothai/unsloth](https://github.com/unslothai/unsloth)
+  > Run and train LLMs and diffusion models locally. Supports GGUF, MLX, Qwen4, DeepSeek-V4.
