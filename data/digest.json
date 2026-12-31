@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-31",
+    "time": "17:27",
+    "category": "Video",
+    "topic": "ai",
+    "title": "This Free AI Just Made AI Subscriptions Look Ridiculous",
+    "url": "https://www.youtube.com/watch?v=9cAkSBXcPUk",
+    "image": "https://i2.ytimg.com/vi/9cAkSBXcPUk/hqdefault.jpg",
+    "videoUrl": "https://www.youtube.com/watch?v=9cAkSBXcPUk",
+    "sourceId": "9cAkSBXcPUk",
+    "summary": "❤️ Check out Lambda here and sign up for their GPU Cloud: https://lambda. com/papers 📝 Qwen 4 35B is available here: https://huggingface."
+  },
+  {
+    "date": "2026-12-31",
     "time": "14:13",
     "category": "Repo",
     "topic": "devops",

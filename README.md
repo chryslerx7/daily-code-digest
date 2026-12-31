@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**168 curated resources · 18 active days · up to 12 per day** · top topic: Python · timestamps in Asia/Manila (PHT).
+**169 curated resources · 18 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -545,3 +545,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[14:13 PHT]** [Repo | #devops]: [Dokploy/dokploy](https://github.com/Dokploy/dokploy)
   > Open Source Alternative to Vercel, Netlify and Heroku.
+
+- **[17:27 PHT]** [Video | #ai]: [This Free AI Just Made AI Subscriptions Look Ridiculous](https://www.youtube.com/watch?v=9cAkSBXcPUk)
+  > ❤️ Check out Lambda here and sign up for their GPU Cloud: https://lambda. com/papers 📝 Qwen 4 35B is available here: https://huggingface.
