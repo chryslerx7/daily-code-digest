@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**174 curated resources · 19 active days · up to 12 per day** · top topic: Python · timestamps in Asia/Manila (PHT).
+**175 curated resources · 19 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -565,3 +565,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[03:47 PHT]** [Video | #devops]: [Give me 5 minutes and I'll show you what really happens when you type a URL and press Enter](https://www.youtube.com/watch?v=_x1GskHtJxo)
   > 📄 New to IT and not sure where to start? Download my free IT Fundamentals Roadmap: https://bit.
+
+- **[04:55 PHT]** [Video | #ai]: [Building makemore Part 5: Building a WaveNet](https://www.youtube.com/watch?v=t3YJ5hKiMQ0)
+  > We take the 2-layer MLP from previous video and make it deeper with a tree-like structure, arriving at a convolutional neural network architecture similar to the WaveNet (2016) from DeepMind. In the WaveNet paper, the same hierarchical architecture...

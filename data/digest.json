@@ -1,6 +1,18 @@
 [
   {
     "date": "2027-01-01",
+    "time": "04:55",
+    "category": "Video",
+    "topic": "ai",
+    "title": "Building makemore Part 5: Building a WaveNet",
+    "url": "https://www.youtube.com/watch?v=t3YJ5hKiMQ0",
+    "image": "https://i1.ytimg.com/vi/t3YJ5hKiMQ0/hqdefault.jpg",
+    "videoUrl": "https://www.youtube.com/watch?v=t3YJ5hKiMQ0",
+    "sourceId": "t3YJ5hKiMQ0",
+    "summary": "We take the 2-layer MLP from previous video and make it deeper with a tree-like structure, arriving at a convolutional neural network architecture similar to the WaveNet (2016) from DeepMind. In the WaveNet paper, the same hierarchical architecture..."
+  },
+  {
+    "date": "2027-01-01",
     "time": "03:47",
     "category": "Video",
     "topic": "devops",
