@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**180 curated resources · 19 active days · up to 12 per day** · top topic: Python · timestamps in Asia/Manila (PHT).
+**181 curated resources · 19 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -583,3 +583,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[14:48 PHT]** [Article | #devops]: [My AI agent said it cleared two queues. It never made the call.](https://dev.to/aws-builders/my-ai-agent-said-it-cleared-two-queues-it-never-made-the-call-5bg)
   > CloudTrail and a live re-read caught 44 of 52 bad agent reports. One LLM judge for conclusions caught the other 8.
+
+- **[17:48 PHT]** [Repo | #ai]: [pbakaus/impeccable](https://github.com/pbakaus/impeccable)
+  > The design vocabulary for your coding agent. Steer with polish and bolder, review with critique and audit, catch AI slop before it ships.

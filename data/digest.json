@@ -1,6 +1,18 @@
 [
   {
     "date": "2027-01-01",
+    "time": "17:48",
+    "category": "Repo",
+    "topic": "ai",
+    "title": "pbakaus/impeccable",
+    "url": "https://github.com/pbakaus/impeccable",
+    "image": "https://opengraph.githubassets.com/1/pbakaus/impeccable",
+    "videoUrl": "",
+    "sourceId": "pbakaus/impeccable",
+    "summary": "The design vocabulary for your coding agent. Steer with polish and bolder, review with critique and audit, catch AI slop before it ships."
+  },
+  {
+    "date": "2027-01-01",
     "time": "14:48",
     "category": "Article",
     "topic": "devops",
