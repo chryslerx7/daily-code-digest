@@ -1,6 +1,18 @@
 [
   {
     "date": "2027-01-01",
+    "time": "14:48",
+    "category": "Article",
+    "topic": "devops",
+    "title": "My AI agent said it cleared two queues. It never made the call.",
+    "url": "https://dev.to/aws-builders/my-ai-agent-said-it-cleared-two-queues-it-never-made-the-call-5bg",
+    "image": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fraw.githubusercontent.com%2Fsimplynadaf%2Fagent-auditor%2Fmain%2Fdocs%2Fgithub-cover.png",
+    "videoUrl": "https://youtu.be/p8EqibBONAE",
+    "sourceId": "5223230",
+    "summary": "CloudTrail and a live re-read caught 44 of 52 bad agent reports. One LLM judge for conclusions caught the other 8."
+  },
+  {
+    "date": "2027-01-01",
     "time": "10:42",
     "category": "Video",
     "topic": "python",
