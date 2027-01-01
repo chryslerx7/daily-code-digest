@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**187 curated resources · 20 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
+**188 curated resources · 20 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -606,3 +606,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[05:19 PHT]** [Video | #ai]: [What Anthropic Just Slipped Onto Your Computer](https://www.youtube.com/watch?v=wcggb08BiX4)
   > ❤️ Check out Lambda here and sign up for their GPU Cloud: https://lambda. com/papers Sources: https://support.
+
+- **[06:14 PHT]** [Repo | #typescript]: [hatchet-dev/hatchet](https://github.com/hatchet-dev/hatchet)
+  > 🪓 An orchestration engine for background tasks, AI agents, and durable workflows

@@ -1,6 +1,18 @@
 [
   {
     "date": "2027-01-02",
+    "time": "06:14",
+    "category": "Repo",
+    "topic": "typescript",
+    "title": "hatchet-dev/hatchet",
+    "url": "https://github.com/hatchet-dev/hatchet",
+    "image": "https://opengraph.githubassets.com/1/hatchet-dev/hatchet",
+    "videoUrl": "",
+    "sourceId": "hatchet-dev/hatchet",
+    "summary": "🪓 An orchestration engine for background tasks, AI agents, and durable workflows"
+  },
+  {
+    "date": "2027-01-02",
     "time": "05:19",
     "category": "Video",
     "topic": "ai",
