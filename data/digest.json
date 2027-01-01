@@ -1,6 +1,18 @@
 [
   {
     "date": "2027-01-01",
+    "time": "22:58",
+    "category": "Article",
+    "topic": "nextjs",
+    "title": "2026: The Ship Log — Verifiable Engineering Archive with Live Gemini Q&A & Solana Devnet Memo",
+    "url": "https://dev.to/raja_rajak/2026-the-ship-log-verifiable-engineering-archive-with-live-gemini-qa-solana-devnet-memo-1g52",
+    "image": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Ffod3l47sy8a0wb4xpgvs.png",
+    "videoUrl": "",
+    "sourceId": "5425626",
+    "summary": "This is a submission for the DEV New Year Challenge: Build Your 2026 Archive. What I..."
+  },
+  {
+    "date": "2027-01-01",
     "time": "20:42",
     "category": "Repo",
     "topic": "typescript",
