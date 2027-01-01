@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**183 curated resources · 19 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
+**184 curated resources · 20 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -592,3 +592,8 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[22:58 PHT]** [Article | #nextjs]: [2026: The Ship Log — Verifiable Engineering Archive with Live Gemini Q&A & Solana Devnet Memo](https://dev.to/raja_rajak/2026-the-ship-log-verifiable-engineering-archive-with-live-gemini-qa-solana-devnet-memo-1g52)
   > This is a submission for the DEV New Year Challenge: Build Your 2026 Archive. What I...
+
+### 2027-01-02
+
+- **[00:45 PHT]** [Repo | #node]: [gitify-app/gitify](https://github.com/gitify-app/gitify)
+  > Git notifications on your menu bar. Available on macOS, Windows & Linux.

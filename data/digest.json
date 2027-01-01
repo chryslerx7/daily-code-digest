@@ -1,5 +1,17 @@
 [
   {
+    "date": "2027-01-02",
+    "time": "00:45",
+    "category": "Repo",
+    "topic": "node",
+    "title": "gitify-app/gitify",
+    "url": "https://github.com/gitify-app/gitify",
+    "image": "https://opengraph.githubassets.com/1/gitify-app/gitify",
+    "videoUrl": "",
+    "sourceId": "gitify-app/gitify",
+    "summary": "Git notifications on your menu bar. Available on macOS, Windows & Linux."
+  },
+  {
     "date": "2027-01-01",
     "time": "22:58",
     "category": "Article",
