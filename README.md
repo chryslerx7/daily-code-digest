@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**188 curated resources · 20 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
+**189 curated resources · 20 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -609,3 +609,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[06:14 PHT]** [Repo | #typescript]: [hatchet-dev/hatchet](https://github.com/hatchet-dev/hatchet)
   > 🪓 An orchestration engine for background tasks, AI agents, and durable workflows
+
+- **[07:46 PHT]** [Video | #nextjs]: [Self-Hosting Next.js](https://www.youtube.com/watch?v=sIVL4JMqRfc)
+  > Learn how to deploy Next. js, Postgres, and Nginx to a $4 VPS with Docker.

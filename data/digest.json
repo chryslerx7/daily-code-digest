@@ -1,6 +1,18 @@
 [
   {
     "date": "2027-01-02",
+    "time": "07:46",
+    "category": "Video",
+    "topic": "nextjs",
+    "title": "Self-Hosting Next.js",
+    "url": "https://www.youtube.com/watch?v=sIVL4JMqRfc",
+    "image": "https://i4.ytimg.com/vi/sIVL4JMqRfc/hqdefault.jpg",
+    "videoUrl": "https://www.youtube.com/watch?v=sIVL4JMqRfc",
+    "sourceId": "sIVL4JMqRfc",
+    "summary": "Learn how to deploy Next. js, Postgres, and Nginx to a $4 VPS with Docker."
+  },
+  {
+    "date": "2027-01-02",
     "time": "06:14",
     "category": "Repo",
     "topic": "typescript",
