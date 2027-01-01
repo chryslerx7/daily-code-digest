@@ -1,6 +1,18 @@
 [
   {
     "date": "2027-01-01",
+    "time": "10:42",
+    "category": "Video",
+    "topic": "python",
+    "title": "Python itertools - The key to mastering iteration",
+    "url": "https://www.youtube.com/watch?v=1p7xa_BHYDs",
+    "image": "https://i2.ytimg.com/vi/1p7xa_BHYDs/hqdefault.jpg",
+    "videoUrl": "https://www.youtube.com/watch?v=1p7xa_BHYDs",
+    "sourceId": "1p7xa_BHYDs",
+    "summary": "The key to iteration in Python A key feature of Python is it's incredible support for lazy iteration. Defining and consuming lazy sequences in Python are easy."
+  },
+  {
+    "date": "2027-01-01",
     "time": "09:23",
     "category": "Video",
     "topic": "node",

@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**178 curated resources · 19 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
+**179 curated resources · 19 active days · up to 12 per day** · top topic: Python · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -577,3 +577,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[09:23 PHT]** [Video | #node]: [Is This A Good Idea?](https://www.youtube.com/watch?v=pjwAeBBAF98)
   > This is a discussion on the general public now having agents pushed on them. What kind of issues will they face?
+
+- **[10:42 PHT]** [Video | #python]: [Python itertools - The key to mastering iteration](https://www.youtube.com/watch?v=1p7xa_BHYDs)
+  > The key to iteration in Python A key feature of Python is it's incredible support for lazy iteration. Defining and consuming lazy sequences in Python are easy.
