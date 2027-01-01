@@ -1,6 +1,18 @@
 [
   {
     "date": "2027-01-02",
+    "time": "05:19",
+    "category": "Video",
+    "topic": "ai",
+    "title": "What Anthropic Just Slipped Onto Your Computer",
+    "url": "https://www.youtube.com/watch?v=wcggb08BiX4",
+    "image": "https://i4.ytimg.com/vi/wcggb08BiX4/hqdefault.jpg",
+    "videoUrl": "https://www.youtube.com/watch?v=wcggb08BiX4",
+    "sourceId": "wcggb08BiX4",
+    "summary": "❤️ Check out Lambda here and sign up for their GPU Cloud: https://lambda. com/papers Sources: https://support."
+  },
+  {
+    "date": "2027-01-02",
     "time": "03:46",
     "category": "Article",
     "topic": "devops",

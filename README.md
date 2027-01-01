@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**186 curated resources · 20 active days · up to 12 per day** · top topic: Python · timestamps in Asia/Manila (PHT).
+**187 curated resources · 20 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -603,3 +603,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[03:46 PHT]** [Article | #devops]: [Stale Feature Flags: Seven Tills Took 10% Off. One Took It Personally](https://dev.to/thethirdcup/stale-feature-flags-seven-tills-took-10-off-one-took-it-personally-15gf)
   > On New Year's Day, the owner switched on one thing: 10% off. Seven tills took 10% off.
+
+- **[05:19 PHT]** [Video | #ai]: [What Anthropic Just Slipped Onto Your Computer](https://www.youtube.com/watch?v=wcggb08BiX4)
+  > ❤️ Check out Lambda here and sign up for their GPU Cloud: https://lambda. com/papers Sources: https://support.
