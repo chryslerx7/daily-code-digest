@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**181 curated resources · 19 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
+**182 curated resources · 19 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -586,3 +586,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[17:48 PHT]** [Repo | #ai]: [pbakaus/impeccable](https://github.com/pbakaus/impeccable)
   > The design vocabulary for your coding agent. Steer with polish and bolder, review with critique and audit, catch AI slop before it ships.
+
+- **[20:42 PHT]** [Repo | #typescript]: [harrisiirak/cron-parser](https://github.com/harrisiirak/cron-parser)
+  > Typescript library for parsing crontab instructions

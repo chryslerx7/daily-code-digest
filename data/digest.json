@@ -1,6 +1,18 @@
 [
   {
     "date": "2027-01-01",
+    "time": "20:42",
+    "category": "Repo",
+    "topic": "typescript",
+    "title": "harrisiirak/cron-parser",
+    "url": "https://github.com/harrisiirak/cron-parser",
+    "image": "https://opengraph.githubassets.com/1/harrisiirak/cron-parser",
+    "videoUrl": "",
+    "sourceId": "harrisiirak/cron-parser",
+    "summary": "Typescript library for parsing crontab instructions"
+  },
+  {
+    "date": "2027-01-01",
     "time": "17:48",
     "category": "Repo",
     "topic": "ai",
