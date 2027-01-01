@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**185 curated resources · 20 active days · up to 12 per day** · top topic: Python · timestamps in Asia/Manila (PHT).
+**186 curated resources · 20 active days · up to 12 per day** · top topic: Python · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -600,3 +600,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[02:12 PHT]** [Repo | #python]: [vinta/awesome-python](https://github.com/vinta/awesome-python)
   > The definitive list that answers "I want to do X in Python, which tool should I use?
+
+- **[03:46 PHT]** [Article | #devops]: [Stale Feature Flags: Seven Tills Took 10% Off. One Took It Personally](https://dev.to/thethirdcup/stale-feature-flags-seven-tills-took-10-off-one-took-it-personally-15gf)
+  > On New Year's Day, the owner switched on one thing: 10% off. Seven tills took 10% off.
