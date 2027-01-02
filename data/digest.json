@@ -1,6 +1,18 @@
 [
   {
     "date": "2027-01-02",
+    "time": "17:10",
+    "category": "Repo",
+    "topic": "ai",
+    "title": "tolkonepiu/best-of-mcp-servers",
+    "url": "https://github.com/tolkonepiu/best-of-mcp-servers",
+    "image": "https://opengraph.githubassets.com/1/tolkonepiu/best-of-mcp-servers",
+    "videoUrl": "",
+    "sourceId": "tolkonepiu/best-of-mcp-servers",
+    "summary": "🏆 A ranked list of MCP servers. Updated weekly."
+  },
+  {
+    "date": "2027-01-02",
     "time": "14:03",
     "category": "Repo",
     "topic": "devops",
