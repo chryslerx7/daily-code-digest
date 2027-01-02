@@ -1,6 +1,18 @@
 [
   {
     "date": "2027-01-02",
+    "time": "21:45",
+    "category": "Article",
+    "topic": "nextjs",
+    "title": "Building Granthas 📚",
+    "url": "https://dev.to/crimsoncodie09/building-granthas-45hm",
+    "image": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fdpv84d5oo6rvd9bp91te.jpg",
+    "videoUrl": "",
+    "sourceId": "5400553",
+    "summary": "GranthaPulse is an active-recall reading studio built for Track 01 (Read More Books) of the Sarvam AI..."
+  },
+  {
+    "date": "2027-01-02",
     "time": "19:23",
     "category": "Repo",
     "topic": "typescript",
