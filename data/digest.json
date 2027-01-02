@@ -1,6 +1,18 @@
 [
   {
     "date": "2027-01-02",
+    "time": "09:13",
+    "category": "Repo",
+    "topic": "node",
+    "title": "OpenRunner/clash-freenode",
+    "url": "https://github.com/OpenRunner/clash-freenode",
+    "image": "https://opengraph.githubassets.com/1/OpenRunner/clash-freenode",
+    "videoUrl": "",
+    "sourceId": "OpenRunner/clash-freenode",
+    "summary": "订阅地址🚀 免费共享♻️ 定期更新✨ 科学上网🌈 请勿滥用🚫一键订阅📪SSR/CLASH/V2RAY"
+  },
+  {
+    "date": "2027-01-02",
     "time": "07:46",
     "category": "Video",
     "topic": "nextjs",
