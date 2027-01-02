@@ -1,6 +1,18 @@
 [
   {
     "date": "2027-01-02",
+    "time": "14:03",
+    "category": "Repo",
+    "topic": "devops",
+    "title": "vilaca/awesome-k8s-tools",
+    "url": "https://github.com/vilaca/awesome-k8s-tools",
+    "image": "https://opengraph.githubassets.com/1/vilaca/awesome-k8s-tools",
+    "videoUrl": "",
+    "sourceId": "vilaca/awesome-k8s-tools",
+    "summary": "List of container/k8s tools."
+  },
+  {
+    "date": "2027-01-02",
     "time": "10:41",
     "category": "Article",
     "topic": "python",
