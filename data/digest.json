@@ -1,6 +1,18 @@
 [
   {
     "date": "2027-01-02",
+    "time": "19:23",
+    "category": "Repo",
+    "topic": "typescript",
+    "title": "Effect-TS/effect",
+    "url": "https://github.com/Effect-TS/effect",
+    "image": "https://opengraph.githubassets.com/1/Effect-TS/effect",
+    "videoUrl": "",
+    "sourceId": "Effect-TS/effect",
+    "summary": "Production-ready TypeScript for the AI era."
+  },
+  {
+    "date": "2027-01-02",
     "time": "17:10",
     "category": "Repo",
     "topic": "ai",

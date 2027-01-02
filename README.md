@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**193 curated resources · 20 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
+**194 curated resources · 20 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -624,3 +624,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[17:10 PHT]** [Repo | #ai]: [tolkonepiu/best-of-mcp-servers](https://github.com/tolkonepiu/best-of-mcp-servers)
   > 🏆 A ranked list of MCP servers. Updated weekly.
+
+- **[19:23 PHT]** [Repo | #typescript]: [Effect-TS/effect](https://github.com/Effect-TS/effect)
+  > Production-ready TypeScript for the AI era.
