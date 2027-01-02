@@ -1,6 +1,18 @@
 [
   {
     "date": "2027-01-02",
+    "time": "10:41",
+    "category": "Article",
+    "topic": "python",
+    "title": "How to Read Python MLflow Expectations in TypeScript Without Losing false",
+    "url": "https://dev.to/gde/how-to-read-python-mlflow-expectations-in-typescript-without-losing-false-hhn",
+    "image": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fongzin82066qz8dqfikv.jpg",
+    "videoUrl": "",
+    "sourceId": "5278124",
+    "summary": "A Python test writes false as the expected answer. A second line writes true as feedback."
+  },
+  {
+    "date": "2027-01-02",
     "time": "09:13",
     "category": "Repo",
     "topic": "node",

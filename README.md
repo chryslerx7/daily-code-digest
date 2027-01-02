@@ -2,7 +2,7 @@
 
 Automatically curates high-demand industry learning resources across **AI, TypeScript, Next.js, Node.js, Python, and DevOps**. Every day a scheduled GitHub Actions workflow picks fresh articles, videos, and repositories from keyless public sources, then syncs both this log and the [dailydev-digest.netlify.app](https://dailydev-digest.netlify.app/) — no API keys, no duplicates.
 
-**190 curated resources · 20 active days · up to 12 per day** · top topic: AI · timestamps in Asia/Manila (PHT).
+**191 curated resources · 20 active days · up to 12 per day** · top topic: Python · timestamps in Asia/Manila (PHT).
 
 ## Daily Log
 
@@ -615,3 +615,6 @@ Automatically curates high-demand industry learning resources across **AI, TypeS
 
 - **[09:13 PHT]** [Repo | #node]: [OpenRunner/clash-freenode](https://github.com/OpenRunner/clash-freenode)
   > 订阅地址🚀 免费共享♻️ 定期更新✨ 科学上网🌈 请勿滥用🚫一键订阅📪SSR/CLASH/V2RAY
+
+- **[10:41 PHT]** [Article | #python]: [How to Read Python MLflow Expectations in TypeScript Without Losing false](https://dev.to/gde/how-to-read-python-mlflow-expectations-in-typescript-without-losing-false-hhn)
+  > A Python test writes false as the expected answer. A second line writes true as feedback.
